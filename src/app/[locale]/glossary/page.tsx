@@ -1,9 +1,9 @@
+import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GlossaryExplorer } from "@/components/glossary/GlossaryExplorer";
 
 /**
- * /glossary — searchable bilingual term cards.
+ * /glossary — Pillar 01: searchable bilingual term cards.
  * Consumes: src/data/glossary/*.
  */
 export default async function GlossaryPage({
@@ -17,28 +17,35 @@ export default async function GlossaryPage({
   const c = await getTranslations({ locale: rawLocale, namespace: "common" });
 
   return (
-    <div className="relative overflow-x-clip">
-      <div aria-hidden className="grid-bg absolute inset-x-0 top-0 h-96" />
-      <div
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-96 bg-gradient-to-b from-amber-500/10 to-transparent"
-      />
-      <section className="relative mx-auto max-w-6xl px-4 pb-20 pt-24 sm:px-6 sm:pb-28 sm:pt-32">
-        <SectionHeading eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
+    <div className="mx-auto max-w-6xl px-4 pt-8 pb-20 sm:px-6 sm:pt-10 sm:pb-24">
+      <header className="mb-8 border-b border-line pb-6 sm:mb-10">
+        <p className="text-xs font-semibold tracking-wide text-brand">{t("eyebrow")}</p>
+        <h1 className="font-editorial mt-2 text-3xl font-bold tracking-tight text-ink-main sm:text-4xl">
+          {t("title")}
+        </h1>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-body sm:text-base">
+          {t("subtitle")}
+        </p>
+      </header>
 
-        <div className="mt-12">
-          <GlossaryExplorer
-            labels={{
-              searchPlaceholder: c("searchPlaceholder"),
-              all: t("allCategories"),
-              analogy: c("analogy"),
-              related: c("related"),
-              noResults: c("noResults"),
-              terms: c("terms"),
-            }}
-          />
-        </div>
-      </section>
+      <Suspense
+        fallback={
+          <div className="rounded-2xl border border-line bg-card p-8 text-center text-sm text-ink-muted">
+            {c("searchPlaceholder")}
+          </div>
+        }
+      >
+        <GlossaryExplorer
+          labels={{
+            searchPlaceholder: c("searchPlaceholder"),
+            all: t("allCategories"),
+            analogy: c("analogy"),
+            related: c("related"),
+            noResults: c("noResults"),
+            terms: c("terms"),
+          }}
+        />
+      </Suspense>
     </div>
   );
 }

@@ -1,24 +1,65 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   KAAVOSH DESIGN SYSTEM
-   Dark, premium, motion-first. Fonts switch by document direction:
-   RTL (fa) → Vazirmatn, LTR (en) → Inter. Variables are injected by
-   next/font in src/app/[locale]/layout.tsx.
+   KAAVOSH EDITORIAL KNOWLEDGE ATLAS — DUAL-THEME DESIGN SYSTEM
+   Light (default): Warm archival paper (#FAF9F6) + deep ink (#14171F) + lapis accent (#1D4ED8)
+   Dark (.dark):    Deep obsidian slate (#0B0D12) + crisp off-white (#F1F3F8) + sky accent (#60A5FA)
+   Fonts: RTL (fa) → Vazirmatn | LTR (en) → Plus Jakarta Sans + Fraunces display + Geist Mono
    ──────────────────────────────────────────────────────────────────────────── */
 
+:root {
+  --surface-canvas: #faf9f6;
+  --surface-card: #ffffff;
+  --surface-subtle: #f2f0eb;
+  --surface-elevated: #ffffff;
+  --ink-primary: #14171f;
+  --ink-secondary: #3b4252;
+  --ink-muted: #5b6375;
+  --border-hairline: #e5e2da;
+  --border-strong: #d3cec2;
+  --accent-primary: #1d4ed8;
+  --accent-primary-hover: #1e40af;
+  --accent-soft: #eff6ff;
+  color-scheme: light;
+}
+
+.dark {
+  --surface-canvas: #0b0d12;
+  --surface-card: #12151e;
+  --surface-subtle: #181c28;
+  --surface-elevated: #161a25;
+  --ink-primary: #f1f3f8;
+  --ink-secondary: #c5ccdb;
+  --ink-muted: #8b95ab;
+  --border-hairline: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --accent-primary: #60a5fa;
+  --accent-primary-hover: #93c5fd;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  color-scheme: dark;
+}
+
 @theme inline {
-  --font-sans: var(--font-inter), var(--font-vazir), ui-sans-serif, system-ui,
+  --font-sans: var(--font-jakarta), var(--font-vazir), ui-sans-serif, system-ui,
     sans-serif;
+  --font-display: var(--font-fraunces), var(--font-vazir), Georgia, serif;
   --font-mono: var(--font-mono-custom), ui-monospace, SFMono-Regular, Menlo,
     monospace;
 
-  --color-ink: #05060a;
-  --color-ink-2: #0a0c14;
-  --color-paper: #f4f5fa;
+  --color-canvas: var(--surface-canvas);
+  --color-card: var(--surface-card);
+  --color-subtle: var(--surface-subtle);
+  --color-elevated: var(--surface-elevated);
+  --color-ink-main: var(--ink-primary);
+  --color-ink-body: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--border-hairline);
+  --color-line-strong: var(--border-strong);
+  --color-brand: var(--accent-primary);
 
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-marquee-reverse: marquee-reverse 46s linear infinite;
+  --animate-marquee: marquee 42s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 48s linear infinite;
   --animate-float: float 7s ease-in-out infinite;
   --animate-float-slow: float 11s ease-in-out infinite;
   --animate-pulse-soft: pulse-soft 3.2s ease-in-out infinite;
@@ -46,13 +87,13 @@
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-14px);
+    transform: translateY(-10px);
   }
 }
 @keyframes pulse-soft {
   0%,
   100% {
-    opacity: 0.55;
+    opacity: 0.6;
   }
   50% {
     opacity: 1;
@@ -66,54 +107,69 @@ html {
 }
 
 body {
-  background: var(--color-ink);
-  color: #eceef6;
+  background: var(--surface-canvas);
+  color: var(--ink-primary);
   max-width: 100%;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 [dir="rtl"] body {
-  font-family: var(--font-vazir), var(--font-inter), ui-sans-serif, system-ui,
+  font-family: var(--font-vazir), var(--font-jakarta), ui-sans-serif, system-ui,
     sans-serif;
 }
 [dir="ltr"] body {
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+[dir="ltr"] .font-editorial {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+[dir="rtl"] .font-editorial {
+  font-family: var(--font-vazir), ui-sans-serif, system-ui, sans-serif;
 }
 
 ::selection {
-  background: #6366f1aa;
-  color: white;
+  background: color-mix(in oklab, var(--accent-primary) 28%, transparent);
+  color: var(--ink-primary);
 }
 
-/* Slim dark scrollbar */
+/* Adaptive slim scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
 }
 ::-webkit-scrollbar-track {
-  background: #05060a;
+  background: var(--surface-canvas);
 }
 ::-webkit-scrollbar-thumb {
-  background: #262a3a;
+  background: var(--border-strong);
   border-radius: 8px;
-  border: 2px solid #05060a;
+  border: 2px solid var(--surface-canvas);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3a4056;
+  background: var(--ink-muted);
 }
 
-/* ── Reusable surface utilities ─────────────────────────────────────────── */
+/* ── Reusable dual-theme utilities ──────────────────────────────────────── */
 
 @utility glass {
-  background: color-mix(in oklab, #12141f 72%, transparent);
+  background: color-mix(in oklab, var(--surface-canvas) 86%, transparent);
   backdrop-filter: blur(14px);
-  border: 1px solid color-mix(in oklab, white 8%, transparent);
+  border-color: var(--border-hairline);
 }
 
 @utility text-gradient {
-  background: linear-gradient(100deg, #a5b4fc 0%, #67e8f9 45%, #c4b5fd 100%);
+  background: linear-gradient(105deg, #1d4ed8 0%, #0f766e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .text-gradient {
+  background: linear-gradient(105deg, #93c5fd 0%, #5eead4 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -121,20 +177,14 @@ body {
 
 @utility grid-bg {
   background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(to right, color-mix(in oklab, var(--ink-primary) 4.5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--ink-primary) 4.5%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
   mask-image: radial-gradient(
-    ellipse 90% 70% at 50% 30%,
-    black 40%,
+    ellipse 85% 65% at 50% 25%,
+    black 35%,
     transparent 100%
   );
-}
-
-@utility noise-layer {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.05;
-  mix-blend-mode: overlay;
 }
 
 @utility no-scrollbar {
@@ -144,7 +194,6 @@ body {
   }
 }
 
-/* Respect users who prefer less motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

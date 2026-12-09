@@ -6,8 +6,8 @@ import { NumberTicker } from "@/components/motion/NumberTicker";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 /**
- * STATS SECTION — real numbers pulled from the data files, counted
- * up as you scroll. Consumed by: landing page.
+ * STATS SECTION — real numbers pulled from the live data registry,
+ * presented in an editorial hairline strip with tabular numerals.
  */
 export function StatsSection({
   stats,
@@ -18,28 +18,24 @@ export function StatsSection({
   const locale = useLocale();
 
   return (
-    <section className="relative py-16 sm:py-24 lg:py-28">
+    <section className="relative border-t border-line py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
 
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-14 sm:gap-4 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-2 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card sm:mt-14 lg:grid-cols-4 lg:divide-x lg:divide-y-0 rtl:lg:divide-x-reverse">
           {stats.map((s, i) => (
             <motion.div
               key={s.label}
-              initial={{ opacity: 0, y: 30, scale: 0.96 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.6, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="relative min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-center sm:p-6"
+              transition={{ duration: 0.45, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="flex min-w-0 flex-col items-center justify-center px-4 py-7 text-center sm:px-6 sm:py-9"
             >
-              <div
-                aria-hidden
-                className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
-              />
-              <p className="text-3xl font-extrabold tracking-tight text-gradient sm:text-5xl">
+              <p className="font-editorial text-3xl font-bold tracking-tight text-ink-main tabular-nums sm:text-5xl">
                 <NumberTicker value={s.value} locale={locale} />
               </p>
-              <p className="mt-2 text-xs text-white/55 sm:text-sm">{s.label}</p>
+              <p className="mt-2.5 text-xs font-medium text-ink-muted sm:text-sm">{s.label}</p>
             </motion.div>
           ))}
         </div>

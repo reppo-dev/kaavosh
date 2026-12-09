@@ -1,0 +1,32 @@
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { DomainsDirectory } from "@/components/domains/DomainsDirectory";
+
+/**
+ * DOMAINS DIRECTORY PAGE — /[locale]/domains
+ * Central catalog of all live and upcoming knowledge domains.
+ */
+export default async function DomainsPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "domainsPage" });
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 pt-8 pb-20 sm:px-6 sm:pt-10 sm:pb-24">
+      <header className="mb-8 border-b border-line pb-6 sm:mb-10">
+        <p className="text-xs font-semibold tracking-wide text-brand">{t("eyebrow")}</p>
+        <h1 className="font-editorial mt-2 text-3xl font-bold tracking-tight text-ink-main sm:text-4xl">
+          {t("title")}
+        </h1>
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-body sm:text-base">
+          {t("subtitle")}
+        </p>
+      </header>
+
+      <DomainsDirectory />
+    </div>
+  );
+}

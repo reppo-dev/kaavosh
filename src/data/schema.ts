@@ -52,7 +52,77 @@ export type IconName =
   | 'messages-square'
   | 'route'
   | 'sparkles'
-  | 'code-2';
+  | 'code-2'
+  | 'flask-conical'
+  | 'bar-chart-3'
+  | 'cpu'
+  | 'gamepad-2'
+  | 'layers'
+  | 'circuit-board'
+  | 'blocks'
+  | 'trophy'
+  | 'landmark'
+  | 'stethoscope'
+  | 'palette'
+  | 'briefcase'
+  | 'utensils'
+  | 'music'
+  | 'wrench'
+  | 'compass'
+  | 'dumbbell'
+  | 'activity'
+  | 'flame'
+  | 'snowflake'
+  | 'swords'
+  | 'target'
+  | 'waves'
+  | 'gauge'
+  | 'mountain'
+  | 'medal'
+  | 'heart-pulse'
+  | 'flag'
+  | 'trending-up'
+  | 'piggy-bank'
+  | 'receipt'
+  | 'scale'
+  | 'coins'
+  | 'building-2'
+  | 'percent'
+  | 'wallet'
+  | 'pie-chart'
+  | 'shield-alert'
+  | 'file-spreadsheet'
+  | 'line-chart'
+  | 'pill'
+  | 'microscope'
+  | 'dna'
+  | 'brain'
+  | 'syringe'
+  | 'scan-line'
+  | 'shield-plus'
+  | 'clipboard-check'
+  | 'thermometer'
+  | 'apple'
+  | 'pen-tool'
+  | 'type'
+  | 'grid-3x3'
+  | 'eye'
+  | 'component'
+  | 'mouse-pointer-click'
+  | 'ruler'
+  | 'box'
+  | 'printer'
+  | 'wand-2'
+  | 'kanban'
+  | 'megaphone'
+  | 'handshake'
+  | 'gavel'
+  | 'file-text'
+  | 'users'
+  | 'truck'
+  | 'git-branch'
+  | 'lightbulb'
+  | 'shield-check';
 
 /** Which built-in animated explainer (pure SVG/CSS, no video files) a stage/question uses. */
 export type VisualKind =
@@ -91,6 +161,54 @@ export type VisualKind =
   | 'sql-query'
   | 'heap-sift'
   | 'array-ops'
+  | 'test-pyramid'
+  | 'etl-pipeline'
+  | 'os-memory'
+  | 'game-loop'
+  | 'message-queue'
+  | 'rag-pipeline'
+  | 'embedded-io'
+  | 'blockchain-consensus'
+  | 'football-half-space'
+  | 'training-zones'
+  | 'progressive-overload'
+  | 'basketball-pick-roll'
+  | 'curling-house-hammer'
+  | 'fencing-priority'
+  | 'f1-undercut-drs'
+  | 'climbing-grades-energy'
+  | 'compound-interest'
+  | 'three-statements'
+  | 'yield-curve'
+  | 'bond-price-yield'
+  | 'risk-return-frontier'
+  | 'option-payoff'
+  | 'central-bank-transmission'
+  | 'valuation-multiples'
+  | 'drug-half-life'
+  | 'immune-response'
+  | 'diagnostic-matrix'
+  | 'cardiac-cycle'
+  | 'glucose-insulin-curve'
+  | 'sleep-architecture'
+  | 'clinical-trial-funnel'
+  | 'oxygen-hemoglobin'
+  | 'visual-hierarchy'
+  | 'grid-spacing-system'
+  | 'typography-anatomy'
+  | 'color-contrast-wcag'
+  | 'gestalt-principles'
+  | 'ux-laws-fitts-hick'
+  | 'motion-easing-curves'
+  | 'architectural-section-light'
+  | 'unit-economics-ltv-cac'
+  | 'funnel-vs-growth-loop'
+  | 'retention-cohort-curve'
+  | 'rice-prioritization'
+  | 'okr-cascade-alignment'
+  | 'cap-table-vesting-cliff'
+  | 'supply-chain-bullwhip'
+  | 'negotiation-zopa-batna'
   | 'none';
 
 /* ───────────────────────────── Learning Paths ───────────────────────────── */
@@ -210,16 +328,22 @@ export interface InterviewField {
 
 /* ─────────────────────────────── Glossary ───────────────────────────────── */
 
+export type GlossarySpotlight = 'niche' | 'olympic-winter' | 'olympic-summer' | 'arisf';
+
 export interface GlossaryTerm {
   /** English term, e.g. "State". Doubles as the lookup key. */
   term: string;
   /** Persian equivalent, e.g. "وضعیت". */
   fa: string;
-  /** Category id — must exist in src/data/glossary/categories.ts */
+  /** Category id — must exist in the domain's glossary categories. */
   category: string;
   definition: Localized;
   /** Everyday analogy (their favorite teaching pattern). */
   analogy?: Localized;
+  /** Real-world sentence showing how insiders use the term. */
+  inConversation?: Localized;
+  /** Optional editorial tag for lesser-known / Olympic / ARISF disciplines. */
+  spotlight?: GlossarySpotlight;
   /** Related term keys. */
   related: string[];
 }
@@ -248,4 +372,86 @@ export interface SiteConfig {
   name: Localized;
   tagline: Localized;
   description: Localized;
+}
+
+/* ──────────────────────── Multi-Domain Architecture ─────────────────────── */
+
+export type DomainStatus = 'live' | 'upcoming';
+
+export type DomainCluster =
+  | 'tech'
+  | 'sports'
+  | 'business'
+  | 'science'
+  | 'creative'
+  | 'lifestyle';
+
+export interface InsiderPhrase {
+  term: string;
+  faTerm: string;
+  plainMeaning: Localized;
+  analogy: Localized;
+  inConversation: Localized;
+}
+
+export interface DomainPillarSummary {
+  glossaryCount: number;
+  pathsCount: number;
+  questionsCount: number;
+  explainersCount: number;
+}
+
+export interface DomainPlannedPillar {
+  key: 'glossary' | 'paths' | 'questions' | 'explainers';
+  title: Localized;
+  description: Localized;
+  highlights: Localized[];
+}
+
+export type DomainDisclaimerKind = 'medical' | 'financial' | 'legal';
+
+export interface KnowledgeDomain {
+  slug: string;
+  status: DomainStatus;
+  cluster: DomainCluster;
+  icon: IconName;
+  accent: AccentToken;
+  title: Localized;
+  shortTitle: Localized;
+  tagline: Localized;
+  description: Localized;
+  audience: Localized;
+  subDisciplines: Localized[];
+  samplePhrases: InsiderPhrase[];
+  /** Live counts when status === 'live'; zeroed for upcoming domains. */
+  metrics: DomainPillarSummary;
+  /** Structured preview of the 4 universal pillars for this domain. */
+  plannedPillars: DomainPlannedPillar[];
+  /** Optional educational disclaimer banner shown on high-stakes domains (Medicine/Finance/Law). */
+  disclaimerKind?: DomainDisclaimerKind;
+}
+
+export interface ExplainerGroupConfig {
+  id: string;
+  label: Localized;
+  accent: AccentToken;
+  ids: Exclude<VisualKind, 'none'>[];
+}
+
+export interface DomainContentBundle {
+  domainSlug: string;
+  glossaryTerms: GlossaryTerm[];
+  glossaryCategories: GlossaryCategory[];
+  learningPaths: LearningPath[];
+  questionFields: InterviewField[];
+  explainerIds: Exclude<VisualKind, 'none'>[];
+  explainerGroups: ExplainerGroupConfig[];
+  questionLevelLabels?: {
+    junior: Localized;
+    mid: Localized;
+    senior: Localized;
+  };
+  enableSpotlightFilter?: boolean;
+  spotlightFilterLabel?: Localized;
+  spotlightBadgeLabel?: Localized;
 }

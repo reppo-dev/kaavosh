@@ -1,24 +1,18 @@
-import { getTranslations } from "next-intl/server";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Hero } from "@/components/landing/Hero";
-import { MarqueeStrip } from "@/components/landing/MarqueeStrip";
-import { PathsPreview } from "@/components/landing/PathsPreview";
-import { HowItWorks } from "@/components/landing/HowItWorks";
+import { DomainAtlasSection } from "@/components/landing/DomainAtlasSection";
+import { FourPillarsSection } from "@/components/landing/FourPillarsSection";
 import { ExplainerShowcase } from "@/components/landing/ExplainerShowcase";
-import { InterviewTeaser } from "@/components/landing/InterviewTeaser";
 import { StatsSection } from "@/components/landing/StatsSection";
 import { FaqSection } from "@/components/landing/FaqSection";
 import { CtaSection } from "@/components/landing/CtaSection";
-import { learningPaths } from "@/data/paths";
-import { interviewFields } from "@/data/interview";
-import { explainerMeta } from "@/data/explainers";
-import type { Locale } from "@/lib/i18n-helpers";
+import { getAggregatedLiveMetrics } from "@/data/domains/bundles";
 
 /**
- * LANDING PAGE — every section animates on scroll with a motif
- * that matches its content (typed terminal for hero, drawing line
- * for how-it-works, live SVGs for explainers, counters for stats).
- * Consumes: paths, interview, glossary and explainer data files.
+ * LANDING PAGE — editorial multi-domain knowledge atlas entry.
+ * Showcases the universal Jargon Translator, all live domains,
+ * upcoming discipline directory, four universal pillars, live SVG explainers,
+ * verified content counts, FAQ, and workspace entry CTA.
  */
 export default async function LandingPage({
   params,
@@ -26,29 +20,24 @@ export default async function LandingPage({
   params: Promise<{ locale: string }>;
 }) {
   const { locale: rawLocale } = await params;
-  const locale = (rawLocale === "en" ? "en" : "fa") as Locale;
   setRequestLocale(rawLocale);
   const t = await getTranslations({ locale: rawLocale, namespace: "landing.stats" });
 
-  const stageCount = learningPaths.reduce((n, p) => n + p.stages.length, 0);
-  const questionCount = interviewFields.reduce((n, f) => n + f.questions.length, 0);
-  const explainerCount = Object.values(explainerMeta).filter((e) => e.id !== "none").length;
+  const totals = getAggregatedLiveMetrics();
 
   const stats = [
-    { value: learningPaths.length, label: t("statsPaths") },
-    { value: stageCount, label: t("statsStages") },
-    { value: questionCount, label: t("statsQuestions") },
-    { value: explainerCount, label: t("statsAnimations") },
+    { value: totals.glossaryCount, label: t("statsTerms") },
+    { value: totals.pathsCount, label: t("statsPaths") },
+    { value: totals.questionsCount, label: t("statsQuestions") },
+    { value: totals.explainersCount, label: t("statsAnimations") },
   ];
 
   return (
     <>
       <Hero />
-      <MarqueeStrip locale={locale} />
-      <PathsPreview />
-      <HowItWorks />
+      <DomainAtlasSection />
+      <FourPillarsSection />
       <ExplainerShowcase />
-      <InterviewTeaser />
       <StatsSection stats={stats} />
       <FaqSection />
       <CtaSection />

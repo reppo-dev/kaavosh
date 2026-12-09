@@ -43,16 +43,16 @@ export function ResourceChip({
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex items-center gap-2.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2 transition hover:border-white/20 hover:bg-white/[0.08]"
+      className="group flex items-center gap-2.5 rounded-xl border border-line bg-subtle/60 px-3 py-2 transition hover:border-line-strong hover:bg-subtle"
     >
-      <Icon className="size-4 shrink-0 text-white/45 transition group-hover:text-white/80" />
-      <span className="min-w-0 flex-1 truncate text-sm text-white/80 transition group-hover:text-white">
+      <Icon className="size-4 shrink-0 text-ink-muted transition group-hover:text-brand" />
+      <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink-main transition group-hover:text-brand">
         {pick(title, locale)}
       </span>
-      <span className="hidden shrink-0 rounded-full bg-white/[0.06] px-2 py-0.5 text-[10px] text-white/45 sm:inline">
+      <span className="hidden shrink-0 text-[11px] font-medium text-ink-muted sm:inline">
         {typeLabel}
       </span>
-      <ExternalLink className="size-3.5 shrink-0 text-white/25 transition group-hover:text-white/70" />
+      <ExternalLink className="size-3.5 shrink-0 text-ink-muted transition group-hover:text-ink-main" />
     </a>
   );
 }

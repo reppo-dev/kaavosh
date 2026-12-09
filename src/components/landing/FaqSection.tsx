@@ -9,8 +9,7 @@ import { faqItems } from "@/data/faq";
 import { pick, type Locale } from "@/lib/i18n-helpers";
 
 /**
- * FAQ SECTION — accordion with a rotating plus icon.
- * Consumed by: landing page.
+ * FAQ SECTION — clean dual-theme editorial accordion.
  */
 export function FaqSection() {
   const t = useTranslations("landing.faq");
@@ -18,39 +17,31 @@ export function FaqSection() {
   const [open, setOpen] = useState<string | null>(faqItems[0].id);
 
   return (
-    <section className="relative py-16 sm:py-24 lg:py-28">
+    <section className="relative border-t border-line py-16 sm:py-24">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <SectionHeading eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
 
-        <div className="mt-10 space-y-3 sm:mt-12">
-          {faqItems.map((item, i) => {
+        <div className="mt-10 divide-y divide-line rounded-2xl border border-line bg-card sm:mt-12">
+          {faqItems.map((item) => {
             const isOpen = open === item.id;
             return (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.5, delay: i * 0.06 }}
-                className={`overflow-hidden rounded-xl border transition-colors ${
-                  isOpen
-                    ? "border-indigo-500/30 bg-indigo-500/[0.06]"
-                    : "border-white/10 bg-white/[0.03]"
-                }`}
-              >
+              <div key={item.id} className="transition-colors">
                 <button
+                  type="button"
                   onClick={() => setOpen(isOpen ? null : item.id)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-start sm:gap-4 sm:px-5 sm:py-4"
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-start transition hover:bg-subtle/60 sm:px-6 sm:py-5"
                 >
-                  <span className="min-w-0 flex-1 text-sm font-bold text-white/85 sm:text-base">
+                  <span className="min-w-0 flex-1 text-sm font-bold text-ink-main sm:text-base">
                     {pick(item.question, locale)}
                   </span>
                   <motion.span
                     animate={{ rotate: isOpen ? 45 : 0 }}
-                    transition={{ duration: 0.25 }}
-                    className={`flex size-7 shrink-0 items-center justify-center rounded-full ring-1 ${
-                      isOpen ? "bg-indigo-500/20 ring-indigo-400/40 text-indigo-300" : "ring-white/15 text-white/50"
+                    transition={{ duration: 0.22 }}
+                    className={`flex size-7 shrink-0 items-center justify-center rounded-lg border transition-colors ${
+                      isOpen
+                        ? "border-brand/30 bg-brand/10 text-brand"
+                        : "border-line bg-subtle text-ink-muted"
                     }`}
                   >
                     <Plus className="size-4" />
@@ -62,15 +53,16 @@ export function FaqSection() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3, ease: "easeOut" }}
+                      transition={{ duration: 0.25, ease: "easeOut" }}
+                      className="overflow-hidden"
                     >
-                      <p className="px-4 pb-4 text-sm leading-relaxed text-white/60 sm:px-5 sm:pb-5">
+                      <p className="px-5 pb-5 text-sm leading-relaxed text-ink-body sm:px-6 sm:pb-6">
                         {pick(item.answer, locale)}
                       </p>
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </motion.div>
+              </div>
             );
           })}
         </div>

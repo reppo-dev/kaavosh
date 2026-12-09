@@ -162,18 +162,6 @@
     "am": "**نکته:** Error Boundaries در ری‌اکت ۱۶ معرفی شدند و در ری‌اکت ۱۸ و ۱۹ نیز همچنان کاربرد دارند.\n\n**مرزهای خطا (Error Boundaries)** کامپوننت‌هایی هستند که خطاهای جاوااسکریپت را در هر جای درخت کامپوننت‌های فرزند خود شکار می‌کنند، آن‌ها را لاگ می‌گیرند و به‌جای کرش شدن کل برنامه یک رابط کاربری جایگزین (Fallback UI) نمایش می‌دهند.\n\nیک کامپوننت کلاسی با تعریف این متدها به Error Boundary تبدیل می‌شود:\n- `static getDerivedStateFromError(error)` — برای به‌روزرسانی state و نمایش Fallback UI.\n- `componentDidCatch(error, info)` — برای گزارش و لاگ کردن خطا.\n\n```jsx harmony\n    class ErrorBoundary extends React.Component {\n      constructor(props) {\n        super(props);\n        this.state = { hasError: false };\n      }\n\n      static getDerivedStateFromError(error) {\n        // Update state so the next render will show the fallback UI\n        return { hasError: true };\n      }\n\n      componentDidCatch(error, info) {\n        // Log error to an error reporting service\n        console.error('Error caught by boundary:', error, info);\n        logErrorToMyService(error, info);\n      }\n\n      render() {\n        if (this.state.hasError) {\n          // Render custom fallback UI\n          return Something went wrong.;\n        }\n        return this.props.children;\n      }\n    }\n    ```\n\nنحوه استفاده:\n\n```jsx harmony\n    <ErrorBoundary>\n      <MyWidget />\n    </ErrorBoundary>\n    ```\n\n**نکته:** در حال حاضر Error Boundaries همچنان نیازمند کامپوننت کلاسی هستند (یا استفاده از بسته آماده `react-error-boundary`)."
   },
   {
-    "en": "Is it good to use `setState()` in `componentWillMount()` method?",
-    "q": "استفاده از setState در componentWillMount خوب است؟",
-    "qa": "**⚠️ منسوخ:** `componentWillMount()` در React 17+ حذف شده و فقط برای اپ‌های قدیمی مرتبط است. از نظر فنی هم setState اینجا ایمن نبود چون رندر سمت سرور دوباره اجرا می‌شد.",
-    "am": "**⚠️ منسوخ‌شده:** متد `componentWillMount()` در ری‌اکت ۱۷ به بعد حذف شده و تنها مربوط به کدهای قدیمی است.\n\nدلایل حذف این متد:\n- ایجاد مشکلات در رندر سمت سرور (SSR).\n- سردرگمی درباره محل مناسب عملیات ناهمگام.\n- ناسازگاری با رندر هم‌روند (Concurrent Rendering).\n\n**جایگزین مدرن:** برای آثار جانبی و مقداردهی ناهمگام در کلاس‌ها از `componentDidMount()` (و در کامپوننت‌های تابعی از `useEffect`) استفاده کنید:\n\n```jsx harmony\n    componentDidMount() {\n      axios.get(`api/todos`)\n        .then((result) => {\n          this.setState({\n            messages: [...result.data]\n          })\n        })\n    }\n    ```"
-  },
-  {
-    "en": "What is the difference between constructor and getInitialState?",
-    "q": "تفاوت constructor و getInitialState چیست؟",
-    "qa": "با کلاس‌های ES6 در **constructor** مقدار‌دهی می‌کنید؛ `getInitialState()` فقط مال `React.createClass()` قدیمی است.",
-    "am": "در کلاس‌های ES6، وضعیت اولیه در `constructor` تنظیم می‌شود، در حالی که در API قدیمی `React.createClass()` از متد `getInitialState()` استفاده می‌شد.\n\n**با کلاس ES6:**\n\n```javascript\n    class MyComponent extends React.Component {\n      constructor(props) {\n        super(props);\n        this.state = {\n          /* initial state */\n        };\n      }\n    }\n    ```\n\n**با `React.createClass()` (قدیمی):**\n\n```javascript\n    const MyComponent = React.createClass({\n      getInitialState() {\n        return {\n          /* initial state */\n        };\n      },\n    });\n    ```\n\n**نکته:** `React.createClass()` از ری‌اکت ۱۶ حذف شده است."
-  },
-  {
     "en": "Does the statics object work with ES6 classes in React?",
     "q": "آیا statics با کلاس‌های ES6 در React کار می‌کند؟",
     "qa": "نه، `statics` فقط مال `React.createClass()` است؛ در کلاس‌های ES6 مستقیم static می‌نویسید.",
@@ -184,12 +172,6 @@
     "q": "چطور بدون ES6 کامپوننت کلاسی React ساخت؟",
     "qa": "از ماژول `create-react-class` استفاده می‌شود؛ defaultProps با `getDefaultProps()` و state اولیه با `getInitialState()` تعریف می‌شود.",
     "am": "در محیط‌های بدون ES6 می‌توان از ماژول `create-react-class` استفاده کرد که در آن مقادیر پیش‌فرض با `getDefaultProps()` و state اولیه با `getInitialState()` تعریف می‌شوند:\n\n```javascript\n    var Greeting = createReactClass({\n      getDefaultProps: function () {\n        return {\n          name: \"Jhohn\",\n        };\n      },\n      getInitialState: function () {\n        return { message: this.props.message };\n      },\n      handleClick: function () {\n        console.log(this.state.message);\n      },\n      render: function () {\n        return Hello, {this.props.name};\n      },\n    });\n    ```\n\n**نکته:** در `createReactClass` اتصال خودکار (`autobinding`) برای متدها انجام می‌شود و نیازی به `.bind(this)` نیست."
-  },
-  {
-    "en": "What are React Mixins?",
-    "q": "Mixins در React چیستند؟",
-    "qa": "**⚠️ منسوخ:** Mixins میراث قدیمی‌اند و در React مدرن استفاده نمی‌شوند؛ قبلاً برای اشتراک منطق با `React.createClass()` بودند ولی مشکلاتی مثل تداخل نام و ردیابی دشوار state داشتند.",
-    "am": "**⚠️ منسوخ‌شده:** Mixinها روشی قدیمی در `React.createClass()` هستند و در ری‌اکت مدرن نباید استفاده شوند.\n\nMixinها برای اشتراک منطق میان کامپوننت‌ها به کار می‌رفتند اما باعث مشکلات جدی مانند وابستگی‌های ضمنی، تداخل نام‌ها و پیچیدگی تصاعدی می‌شدند. نمونه رایج قدیمی آن `PureRenderMixin` بود:\n\n```javascript\n    const PureRenderMixin = require(\"react-addons-pure-render-mixin\");\n\n    const Button = React.createClass({\n      mixins: [PureRenderMixin],\n      // ...\n    });\n    ```\n\n**جایگزین‌های مدرن:**\n- **`React.memo()`** برای بهینه‌سازی رندر کامپوننت‌های تابعی.\n- **هوک‌های سفارشی (Custom Hooks)** برای اشتراک‌گذاری منطق وضعیت‌دار.\n- **ترکیب کامپوننت‌ها (Composition)** و در موارد خاص HOCها یا Render Props:\n\n```javascript\n    // Modern equivalent using React.memo\n    const Button = React.memo(({ onClick, label }) => (\n      {label}\n    ));\n    ```"
   },
   {
     "en": "How do you decide between using React state, context, and external state managers?",
@@ -336,12 +318,6 @@
     "am": "پارامترهای کوئری (Query/Search Parameters) بخش `?key=value&key2=value2` در URL هستند. برخلاف پارامترهای مسیر (Route Params)، بخشی از تعریف `path` نیستند و با هوک **`useSearchParams`** (که معادل API مرورگر `URLSearchParams` است) خوانده و به‌روزرسانی می‌شوند.\n\n```jsx\n     import { useSearchParams } from \"react-router-dom\";\n\n     function ProductList() {\n       // URL: /products?category=shoes&sort=price&page=2\n       const [searchParams, setSearchParams] = useSearchParams();\n\n       const category = searchParams.get(\"category\"); // \"shoes\"\n       const sort = searchParams.get(\"sort\");           // \"price\"\n       const page = Number(searchParams.get(\"page\") ?? \"1\"); // params are always strings\n\n       function handleSortChange(nextSort) {\n         // Updates the URL (?sort=...) and triggers a re-render with the new value\n         setSearchParams((prev) => {\n           prev.set(\"sort\", nextSort);\n           return prev;\n         });\n       }\n\n       return (\n         \n           <select value={sort ?? \"\"} onChange={(e) => handleSortChange(e.target.value)}>\n             <option value=\"price\">Price</option>\n             <option value=\"rating\">Rating</option>\n           </select>\n           {/* render products filtered by category, sorted by sort, paginated by page */}\n         \n       );\n     }\n     ```\n\nنکات کلیدی:\n\n- `useSearchParams()` آرایه‌ای به شکل `[searchParams, setSearchParams]` مشابه `useState` برمی‌گرداند؛ `searchParams` یک نمونهٔ فقط‌خواندنی از `URLSearchParams` (دارای `.get()`، `.getAll()`، `.has()`) است و `setSearchParams()` URL را به‌روزرسانی کرده و باعث رندر مجدد می‌شود.\n- به‌طور پیش‌فرض تغییر پارامترهای جستجو یک ورودی جدید در تاریخچه اضافه می‌کند؛ برای جلوگیری از شلوغ شدن تاریخچهٔ بازگشت/جلو (مثل جستجوی زنده هنگام تایپ) گزینهٔ `{ replace: true }` را ارسال کنید.\n- پارامترهای کوئری برای **وضعیت UI اختیاری، غیرسلسله‌مراتبی و قابل اشتراک‌گذاری** (فیلترها، مرتب‌سازی، صفحه‌بندی، متن جستجو) ایده‌آل هستند.\n- برخلاف پارامترهای مسیر، نبودن یک پارامتر کوئری باعث 404 نمی‌شود؛ `searchParams.get(\"missing\")` صرفاً `null` برمی‌گرداند، بنابراین همیشه مقادیر پیش‌فرض مناسب در نظر بگیرید."
   },
   {
-    "en": "Why are String Refs legacy?",
-    "q": "چرا String Refs میراثی است؟",
-    "qa": "اگر با ری‌اکت قدیمی کار کرده باشید، `ref={'textInput'}` و دسترسی با `this.refs.textInput` را به یاد دارید — String Refs منسوخ شد چون باعث مشکلات ترکیب‌پذیری و عملکرد می‌شد؛ امروز callback ref یا `createRef`/`useRef` است.",
-    "am": "در نسخه‌های قدیمی‌تر React یک API وجود داشت که در آن ویژگی `ref` یک رشته بود (مثل `ref={'textInput'}`) و گرهٔ DOM از طریق `this.refs.textInput` خوانده می‌شد. این روش به‌دلیل مشکلات زیر منسوخ محسوب می‌شود و در **React v16** کنار گذاشته شد:\n\n1. React را مجبور می‌کرد _کامپوننت در حال اجرا را ردیابی کند_؛ این کار ماژول React را دارای وضعیت می‌کرد و در صورت تکرار ماژول React در باندل باعث خطاهای عجیب می‌شد.\n2. _قابل ترکیب (Composable) نبودند_ — اگر یک کتابخانه روی فرزند ارسالی ref می‌گذاشت، کاربر نمی‌توانست ref دیگری روی آن بگذارد، در حالی که Callback Refها به‌راحتی ترکیب می‌شوند.\n3. _با ابزارهای تحلیل ایستا_ مثل Flow و TypeScript به‌خوبی کار نمی‌کردند.\n4. در الگوی «Render Callback» (مثلاً `<DataGrid renderRow={this.renderRow} />`) مطابق انتظار اغلب توسعه‌دهندگان عمل نمی‌کردند:\n\n   ```jsx harmony\n      class MyComponent extends Component {\n        renderRow = (index) => {\n          // This won't work. Ref will get attached to DataTable rather than MyComponent:\n          return ;\n\n          // This would work though! Callback refs are awesome.\n          return  (this[\"input-\" + index] = input)} />;\n        };\n\n        render() {\n          return (\n            <DataTable data={this.props.data} renderRow={this.renderRow} />\n          );\n        }\n      }\n      ```"
-  },
-  {
     "en": "How are error boundaries handled in React v15?",
     "q": "error boundary ها در React v15 چطور هندل می‌شدند؟",
     "qa": "**⚠️ قدیمی:** این سوال فقط جنبه‌ی تاریخی دارد؛ React v15 خیلی قدیمی است (۲۰۱۶) و error boundary اصلاً نداشت — خطا کل درخت را می‌انداخت.",
@@ -358,18 +334,6 @@
     "q": "تغییرات state را چطور گوش می‌دهید؟",
     "qa": "متد `componentDidUpdate` هنگام تغییر state صدا زده می‌شود؛ مقایسه‌ی state و props قبلی با فعلی می‌گوید آیا تغییر معنادار بوده است.",
     "am": "در کامپوننت‌های کلاسی، متد چرخهٔ حیات `componentDidUpdate` هنگام تغییر وضعیت یا props فراخوانی می‌شود. می‌توانید مقادیر قبلی `prevState` و `prevProps` را با `this.state` و `this.props` فعلی مقایسه کنید تا ببینید آیا تغییر معناداری رخ داده است یا خیر:\n\n```\n    componentDidUpdate(object prevProps, object prevState)\n    ```\n\n**نکته:** در نسخه‌های قدیمی‌تر React از `componentWillUpdate(nextProps, nextState)` نیز استفاده می‌شد که در نسخه‌های جدید منسوخ شده است (و در کامپوننت‌های تابعی از `useEffect` استفاده می‌شود)."
-  },
-  {
-    "en": "How to use TypeScript in `create-react-app` application?",
-    "q": "TypeScript را در اپ create-react-app چطور استفاده می‌کنید؟",
-    "qa": "از react-scripts@3.3.0 به بعد می‌توانید با `--template [template-name]` اپ جدید بسازید: `npx create-react-app my-app --template typescript`.",
-    "am": "از نسخهٔ `react-scripts@3.3.0+` به بعد، می‌توانید پروژهٔ جدید را به‌صورت اختیاری از یک قالب (Template) با افزودن `--template [template-name]` به دستور ساخت ایجاد کنید. اگر قالبی انتخاب نکنید، پروژه با قالب پایه ساخته می‌شود. نام پکیج قالب‌ها به شکل `cra-template-[template-name]` است و کافی است بخش `[template-name]` را بنویسید.\n\nبرای استفاده از TypeScript کافی است `--template typescript` را به دستور ساخت اضافه کنید:\n\n```bash\n         npx create-react-app my-app --template typescript\n         ```\n\nدر نسخه‌های `react-scripts@2.1.0` تا `react-scripts@3.2.x`، پشتیبانی داخلی TypeScript با ارسال گزینهٔ `--typescript` فعال می‌شد:\n\n```bash\n         npx create-react-app my-app --typescript\n\n         # or\n\n         yarn create react-app my-app --typescript\n         ```\n\nدر نسخه‌های قدیمی‌تر `react-scripts`، هنگام ساخت پروژه باید گزینهٔ `--scripts-version` را برابر `react-scripts-ts` قرار می‌دادید که خط لولهٔ استاندارد `create-react-app` را برای TypeScript سازگار می‌کرد.\n\nساختار پوشه‌های پروژه به شکل زیر خواهد بود:\n\n```\n         my-app/\n         ├─ .gitignore\n         ├─ images.d.ts\n         ├─ node_modules/\n         ├─ public/\n         ├─ src/\n         │  └─ ...\n         ├─ package.json\n         ├─ tsconfig.json\n         ├─ tsconfig.prod.json\n         ├─ tsconfig.test.json\n         └─ tslint.json\n         ```"
-  },
-  {
-    "en": "Why should not call setState in componentWillUnmount?",
-    "q": "چرا نباید در componentWillUnmount setState کرد؟",
-    "qa": "چون بعد از unmount، کامپوننت هرگز دوباره mount نمی‌شود؛ setState در آن لحظه بی‌معنا و نشانه‌ی باگ است.",
-    "am": "نباید `setState()` را در `componentWillUnmount()` فراخوانی کنید، زیرا به محض اینکه یک نمونهٔ کامپوننت آن‌مانت (Unmount) شود، دیگر هرگز دوباره مانت نخواهد شد و وضعیت جدید هیچ‌گاه رندر نمی‌شود."
   },
   {
     "en": "What are the features of create react app?",
@@ -714,28 +678,10 @@
     "am": "شیء `history` دو متد اصلی برای ناوبری دارد:\n1. **`push()`**: مسیر جدیدی را به انتهای آرایه تاریخچه اضافه می‌کند (کاربر می‌تواند با دکمه Back برگردد).\n2. **`replace()`**: مسیر فعلی در تاریخچه را با مسیر جدید جایگزین می‌کند (بدون افزودن ورودی جدید)."
   },
   {
-    "en": "How to get query parameters in React Router v4?",
-    "q": "در React Router v4 query parameter ها را چطور می‌گیرید؟",
-    "qa": "پارس query string از React Router v4 حذف شد؛ باید خودتان با `URLSearchParams` یا کتابخانه‌ی کمکی پارس کنید.",
-    "am": "در React Router v4 تجزیه رشته‌های کوئری (query strings) از هسته کتابخانه حذف شد تا توسعه‌دهندگان کتابخانه دلخواه خود را انتخاب کنند. روش رایج استفاده از بسته `query-string` است:\n\n```javascript\n    const queryString = require(\"query-string\");\n    const parsed = queryString.parse(props.location.search);\n    ```\n\nهمچنین می‌توانید از API بومی `URLSearchParams` استفاده کنید:\n\n```javascript\n    const params = new URLSearchParams(props.location.search);\n    const foo = params.get(\"name\");\n    ```\n\n(برای مرورگرهای بسیار قدیمی مانند IE11 نیاز به polyfill دارد.)"
-  },
-  {
-    "en": "How to pass params to history.push method in React Router v4?",
-    "q": "پارامترها را به history.push در React Router v4 چطور می‌دهید؟",
-    "qa": "موقع ناوبری می‌توانید props را به آبجکت `history` بدهید:",
-    "am": "هنگام ناوبری با `history.push()` می‌توانید پارامترهای کوئری را از طریق ویژگی `search` (یا شیء مکان) ارسال کنید:\n\n```javascript\n    this.props.history.push({\n      pathname: \"/template\",\n      search: \"?name=sudheer\",\n      state: { detail: response.data },\n    });\n    ```"
-  },
-  {
     "en": "How to implement default or NotFound page?",
     "q": "صفحه‌ی default یا NotFound را چطور پیاده می‌کنید؟",
     "qa": "`<Switch>` اولین `<Route>` مطابق را رندر می‌کند و `<Route>` بدون path همیشه match می‌شود؛ فقط path را حذف کنید.",
     "am": "کامپوننت `<Switch>` اولین `<Route>` منطبق را رندر می‌کند. یک `<Route>` بدون ویژگی `path` همیشه منطبق می‌شود؛ بنابراین کافی است آن را در انتهای `<Switch>` بدون `path` قرار دهید:\n\n```jsx harmony\n    <Switch>\n      <Route exact path=\"/\" component={Home} />\n      <Route path=\"/user\" component={User} />\n      <Route component={NotFound} />\n    </Switch>\n    ```"
-  },
-  {
-    "en": "How to get history on React Router v4?",
-    "q": "در React Router v4 آبجکت history را چطور می‌گیرید؟",
-    "qa": "مراحل گرفتن آبجکت `history` در React Router v4:",
-    "am": "مراحل دسترسی به شیء `history` در React Router v4:\n\n1. ماژولی (مثلاً `history.js`) بسازید که شیء `history` را صادر کند:\n\n   ```javascript\n        import { createBrowserHistory } from \"history\";\n\n        export default createBrowserHistory({\n          /* pass a configuration object here if needed */\n        });\n        ```\n\n2. از کامپوننت `<Router>` به‌جای روترهای پیش‌ساخته استفاده کرده و `history` را به آن بدهید:\n\n   ```jsx harmony\n        import { Router } from \"react-router-dom\";\n        import history from \"./history\";\n        import App from \"./App\";\n\n        ReactDOM.render(\n          <Router history={history}>\n            \n          </Router>,\n          holder\n        );\n        ```\n\n3. اکنون در هر جای پروژه می‌توانید از `history.push()` استفاده کنید:\n\n   ```javascript\n        // some-other-file.js\n        import history from \"./history\";\n\n        history.push(\"/go-here\");\n        ```"
   },
   {
     "en": "How to perform automatic redirect after login?",
@@ -990,12 +936,6 @@
     "am": "**Flow** یک ابزار **بررسی نوع ایستا (Static Type Checker)** ساخت فیسبوک برای جاوااسکریپت است که خطاهای نوع، از جمله خطاهای مربوط به `null` و `undefined`، را پیش از اجرا کشف می‌کند."
   },
   {
-    "en": "What is the difference between Flow and PropTypes?",
-    "q": "تفاوت Flow و PropTypes چیست؟",
-    "qa": "**Flow** ابزار **تحلیل ایستا** با سوپرمجموعه‌ی زبان است؛ **PropTypes** فقط در runtime چک می‌کند و فقط propsها را.",
-    "am": "**Flow** یک ابزار تحلیل ایستاست که با افزودن حاشیه‌نویسی نوع (Type Annotations) به کل کد، خطاها را در زمان کامپایل کشف می‌کند.\n\n**PropTypes** یک بررسی‌کننده ساده در زمان اجرا (runtime) است که صرفاً نوع props ورودی به کامپوننت‌های ری‌اکت را بررسی می‌کند. برای بررسی جامع‌تر در سطح کل پروژه، TypeScript (یا Flow) گزینه مناسب‌تری است."
-  },
-  {
     "en": "How to use Font Awesome icons in React?",
     "q": "آیکون‌های Font Awesome را در React چطور استفاده می‌کنید؟",
     "qa": "این مراحل برای گنجاندن Font Awesome در React دنبال می‌شود:",
@@ -1068,12 +1008,6 @@
     "am": "کافی است گزینه `enableReinitialize: true` را به تنظیمات فرم اضافه کنید:\n\n```javascript\n     const InitializeFromStateForm = reduxForm({\n       form: \"initializeFromState\",\n       enableReinitialize: true,\n     })(UserEdit);\n     ```\n\nبا این تنظیم، هر زمان prop مربوط به `initialValues` تغییر کند، مقادیر فرم نیز به‌روزرسانی می‌شوند."
   },
   {
-    "en": "How React PropTypes allow different types for one prop?",
-    "q": "React PropTypes چطور برای یک prop چند نوع را مجاز می‌کند؟",
-    "qa": "از متد `oneOfType()` در `PropTypes` استفاده می‌شود.",
-    "am": "از متد `PropTypes.oneOfType()` استفاده می‌شود. برای مثال تعریف ویژگی `height` که می‌تواند رشته یا عدد باشد:\n\n```javascript\n     Component.propTypes = {\n       size: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),\n     };\n     ```"
-  },
-  {
     "en": "Can I import an SVG file as react component?",
     "q": "می‌شود فایل SVG را به‌عنوان کامپوننت React import کرد؟",
     "qa": "بله، SVG را مستقیم به‌عنوان کامپوننت import کنید نه فایل؛ از `react-scripts@2.0.0` به بعد در دسترس است.",
@@ -1128,12 +1062,6 @@
     "am": "بزرگ‌ترین تفاوت مفهومی میان Flux و Redux در جریان داده است:\n\n```\n     Flux:\n\n     View\n      ↓\n     Action\n      ↓\n     Dispatcher\n      ↓\n     Multiple Stores\n      ↓\n     View\n     ```\n\nدر برابر:\n\n```\n     Redux:\n\n     View\n      ↓\n     Action\n      ↓\n     Middleware\n      ↓\n     Reducer\n      ↓\n     Single Store\n      ↓\n     View\n     ```\n\nدر Flux هر اکشن از طریق یک **Dispatcher** واحد به **چندین Store** ارسال می‌شود که هرکدام بخش state و منطق تغییر خود را دارند. Redux به‌جای Dispatcher از **Middleware** (برای آثار جانبی) و **توابع خالص Reducer** (برای به‌روزرسانی state) استفاده می‌کند که همگی به یک **Store واحد** به‌عنوان تنها منبع حقیقت متصل‌اند.\n\n| Flux | Redux |\n| --- | --- |\n| State تغییرپذیر (mutable) است | State تغییرناپذیر (immutable) است |\n| Store هم داده و هم منطق تغییر را نگه می‌دارد | Store و منطق تغییر (Reducer) از هم جدا هستند |\n| چندین Store مختلف وجود دارد | تنها یک Store واحد وجود دارد |\n| Storeها مسطح و مستقل از هم هستند | یک Store واحد با Reducerهای سلسله‌مراتبی |\n| دارای یک Dispatcher یگانه (singleton) است | مفهومی به نام Dispatcher وجود ندارد |\n| کامپوننت‌ها مستقیماً به Store مشترک می‌شوند | کامپوننت‌ها از طریق `connect` یا هوک‌های `react-redux` متصل می‌شوند |"
   },
   {
-    "en": "What are the benefits of React Router V4?",
-    "q": "سودهای React Router V4 کدام‌اند؟",
-    "qa": "مزایای اصلی ماژول React Router V4:",
-    "am": "مزایای اصلی React Router نسخه ۴:\n1. رابط کاملاً مبتنی بر کامپوننت: خود روتر و مسیرها (`<Route>`) مانند کامپوننت‌های عادی ری‌اکت در درخت قرار می‌گیرند.\n2. مدیریت خودکار history توسط کامپوننت‌های روتر (مانند `<BrowserRouter>`).\n3. کاهش حجم باندل با نصب تنها پکیج مخصوص پلتفرم موردنظر (`react-router-dom` برای وب یا `react-router-native` برای موبایل)."
-  },
-  {
     "en": "Can you describe about componentDidCatch lifecycle method signature?",
     "q": "امضای متد componentDidCatch چیست؟",
     "qa": "**componentDidCatch** بعد از پرتاب خطا توسط کامپوننت فرزند فراخوانی می‌شود؛ دو پارامتر می‌گیرد: خطا و اطلاعات کامپوننت.",
@@ -1144,12 +1072,6 @@
     "q": "در چه سناریوهایی error boundary خطا را نمی‌گیرد؟",
     "qa": "مواردی که error boundary کار نمی‌کند:",
     "am": "مواردی که **Error Boundaries** خطاهای آن‌ها را شکار نمی‌کنند:\n1. درون **Event Handler**ها (برای این موارد از `try/catch` معمولی استفاده کنید).\n2. کدهای ناهمگام مانند callbackهای `setTimeout` یا `requestAnimationFrame`.\n3. حین رندر سمت سرور (SSR).\n4. خطاهایی که درون خود کامپوننت Error Boundary رخ می‌دهند (نه در فرزندان آن)."
-  },
-  {
-    "en": "What is the behavior of uncaught errors in react 16?",
-    "q": "رفتار خطاهای uncaught در React 16 چیست؟",
-    "qa": "**نکته:** از React 16 معرفی شد و در ۱۸/۱۹ هم ادامه دارد: خطای uncaught که توسط هیچ error boundary گرفته نشود، کل درخت کامپوننت را unmount می‌کند.",
-    "am": "**نکته:** این رفتار از ری‌اکت ۱۶ معرفی شده و در ری‌اکت ۱۸ و ۱۹ نیز ادامه دارد.\n\nدر ری‌اکت ۱۶ به بعد، هر خطایی که توسط هیچ Error Boundary گرفته نشود، باعث **unmount شدن کل درخت کامپوننت ری‌اکت** می‌شود. دلیل این تصمیم آن است که نمایش ندادن UI بهتر از نمایش دادن یک رابط کاربری خراب و نادرست (مثلاً مبلغ اشتباه در یک اپلیکیشن پرداخت) است.\n\n**بهترین روش:** همیشه اپلیکیشن یا بخش‌های کلیدی آن را در Error Boundary بپیچید:\n\n```jsx\n     <ErrorBoundary fallback={<ErrorPage />}>\n       \n     </ErrorBoundary>\n     ```"
   },
   {
     "en": "What is the proper placement for error boundaries?",
@@ -1818,12 +1740,6 @@
     "am": "**انتقال Ref (Ref Forwarding)** قابلیتی است که به یک کامپوننت اجازه می‌دهد `ref` دریافتی از والد را به یکی از عناصر یا کامپوننت‌های فرزند داخلی خود منتقل کند:\n\n```jsx harmony\n   const ButtonElement = React.forwardRef((props, ref) => (\n     \n       {props.children}\n     \n   ));\n\n   // Create ref to the DOM button:\n   const ref = React.createRef();\n   {\"Forward Ref\"};\n   ```"
   },
   {
-    "en": "Which is preferred option with in callback refs and findDOMNode()?",
-    "q": "callback ref یا findDOMNode کدام ترجیح دارد؟",
-    "qa": "_callback ref_ نسبت به `findDOMNode()` ترجیح دارد؛ چون `findDOMNode()` مانع بهبودهای آینده‌ی React می‌شود.",
-    "am": "استفاده از **Callback Refs** (یا `useRef`/`createRef`) بر `findDOMNode()` ارجحیت دارد، زیرا `findDOMNode()` منسوخ و در ری‌اکت ۱۹ حذف شده و مانع بهینه‌سازی‌های داخلی ری‌اکت می‌شد.\n\nروش قدیمی (`findDOMNode`):\n\n```javascript\n   class MyComponent extends Component {\n     componentDidMount() {\n       findDOMNode(this).scrollIntoView();\n     }\n\n     render() {\n       return ;\n     }\n   }\n   ```\n\nروش پیشنهادی:\n\n```javascript\n   class MyComponent extends Component {\n     constructor(props) {\n       super(props);\n       this.node = createRef();\n     }\n     componentDidMount() {\n       this.node.current.scrollIntoView();\n     }\n\n     render() {\n       return ;\n     }\n   }\n   ```"
-  },
-  {
     "en": "How to create props proxy for HOC component?",
     "q": "props proxy برای کامپوننت HOC چطور ساخته می‌شود؟",
     "qa": "با الگوی **props proxy** می‌توانید propsهای پاس‌داده به کامپوننت را اضافه/ویرایش کنید:",
@@ -1924,24 +1840,6 @@
     "q": "روش‌های ممکن به‌روزرسانی آبجکت‌ها در state چیست؟",
     "qa": "۱. **فراخوانی `setState()` با آبجکتی که با state ادغام می‌شود:**",
     "am": "روش‌های به‌روزرسانی اشیا در state بدون جهش مستقیم (immutably):\n\n1. **ارسال شیء جدید به `setState()`:**\n   - با `Object.assign()`:\n     ```javascript\n          const user = Object.assign({}, this.state.user, { age: 42 });\n          this.setState({ user });\n          ```\n   - با عملگر **spread (`...`)**:\n     ```javascript\n          const user = { ...this.state.user, age: 42 };\n          this.setState({ user });\n          ```\n\n2. **ارسال تابع به‌روزرسان به `setState()`:**\n   ```javascript\n        this.setState((prevState) => ({\n          user: {\n            ...prevState.user,\n            age: 42,\n          },\n        }));\n        ```"
-  },
-  {
-    "en": "What are the approaches to include polyfills in your create-react-app?",
-    "q": "روش‌های گنجاندن polyfill ها در create-react-app چیست؟",
-    "qa": "دو رویکرد برای گنجاندن polyfillها در create-react-app:",
-    "am": "دو روش برای افزودن polyfill در پروژه‌های `create-react-app`:\n\n1. **ایمپورت دستی از `core-js`:**\n   نصب `core-js` و ایمپورت ویژگی‌های موردنیاز در ابتدای `index.js`:\n\n   ```javascript\n        import \"core-js/fn/array/find\";\n        import \"core-js/fn/array/includes\";\n        import \"core-js/fn/number/is-nan\";\n        ```\n\n2. **استفاده از سرویس CDN (مانند Polyfill service):**\n   درج اسکریپت در `index.html`:\n\n   ```html\n        <script src=\"https://cdn.polyfill.io/v2/polyfill.min.js?features=default,Array.prototype.includes\"></script>\n        ```"
-  },
-  {
-    "en": "How to use https instead of http in create-react-app?",
-    "q": "در create-react-app چطور https را به‌جای http استفاده می‌کنید؟",
-    "qa": "فقط از پیکربندی `HTTPS=true` استفاده کنید؛ در بخش scripts در package.json ویرایش می‌کنید:",
-    "am": "کافی است متغیر محیطی `HTTPS=true` را در اسکریپت `start` فایل `package.json` تنظیم کنید:\n\n```json\n    \"scripts\": {\n      \"start\": \"set HTTPS=true && react-scripts start\"\n    }\n    ```\n\nیا در خط فرمان اجرا کنید: `HTTPS=true npm start` (در ویندوز `set HTTPS=true && npm start`)."
-  },
-  {
-    "en": "How to avoid using relative path imports in create-react-app?",
-    "q": "در create-react-app چطور از import نسبی دوری می‌کنید؟",
-    "qa": "فایل `.env` در ریشه‌ی پروژه بسازید و مسیر import را بنویسید:",
-    "am": "می‌توانید فایل `.env` در ریشه پروژه بسازید و `NODE_PATH` را تنظیم کنید (یا در نسخه‌های جدیدتر از `jsconfig.json`/`tsconfig.json` با `baseUrl` استفاده نمایید):\n\n```\n    NODE_PATH=src/app\n    ```\n\nپس از راه‌اندازی مجدد سرور توسعه، می‌توانید ماژول‌های داخل `src/app` را بدون مسیرهای نسبی (`../../`) ایمپورت کنید."
   },
   {
     "en": "How to define constants in React?",
@@ -2110,12 +2008,6 @@
     "q": "هدف متد renderToNodeStream چیست؟",
     "qa": "متد `ReactDOMServer#renderToNodeStream` HTML را در سرور تولید و در درخواست اولیه markup را می‌فرستد برای سریع‌ترشدن اولین paint.",
     "am": "متد `ReactDOMServer.renderToNodeStream` (و جایگزین مدرن آن `renderToPipeableStream` در ری‌اکت ۱۸+) HTML را به‌صورت جریانی (stream) در سمت سرور تولید و ارسال می‌کند تا صفحه سریع‌تر بارگذاری شود و خزنده‌های موتورهای جست‌وجو (SEO) راحت‌تر محتوا را بخوانند. **نکته:** این متد فقط در محیط سرور (Node.js) قابل اجراست."
-  },
-  {
-    "en": "How do you get redux scaffolding using create-react-app?",
-    "q": "با create-react-app چطور redux scaffolding می‌گیرید؟",
-    "qa": "تیم Redux قالب‌های رسمی redux+js یا redux+typescript برای create-react-app ارائه کرده؛ پروژه‌ی تولیدشده شامل…",
-    "am": "تیم Redux قالب‌های رسمی برای `create-react-app` ارائه کرده است که شامل Redux Toolkit، React-Redux، Store پیکربندی‌شده، `<Provider>` و یک مثال شمارنده هستند:\n\n1. **قالب جاوااسکریپت:**\n```js\n    npx create-react-app my-app --template redux\n    ```\n2. **قالب تایپ‌اسکریپت:**\n```js\n    npx create-react-app my-app --template redux-typescript\n    ```"
   },
   {
     "en": "Explain one-way data flow of React and its benefits",
@@ -2430,12 +2322,6 @@
     "am": "React Router v6 چهار کامپوننت `<Router>` زیر را ارائه می‌دهد:\n\n1. `<BrowserRouter>`: از HTML5 History API برای برنامه‌های وب استاندارد استفاده می‌کند.\n2. `<HashRouter>`: از مسیریابی مبتنی بر هش (`#`) برای سرورهای ایستا استفاده می‌کند.\n3. `<MemoryRouter>`: از مسیریابی درون‌حافظه‌ای برای تست و محیط‌های غیرمرورگری استفاده می‌کند.\n4. `<StaticRouter>`: مسیریابی ایستا برای رندر سمت سرور (SSR) فراهم می‌کند.\n\nکامپوننت‌های بالا به‌ترتیب نمونه‌های history از نوع _browser_، _hash_، _memory_ و _static_ می‌سازند. React Router v6 ویژگی‌ها و متدهای نمونهٔ `history` مرتبط با روتر شما را از طریق Context در شیء `router` در دسترس قرار می‌دهد."
   },
   {
-    "en": "How do you programmatically navigate using React Router v4?",
-    "q": "در React Router v4 ناوبری برنامه‌نویسی‌شده چطور انجام می‌شود؟",
-    "qa": "سه روش مختلف برای ناوبری برنامه‌نویسی‌شده در کامپوننت‌ها:",
-    "am": "سه روش مختلف برای پیاده‌سازی ناوبری/مسیریابی برنامه‌نویسانه (Programmatic Navigation) در کامپوننت‌ها در React Router v4 وجود دارد:\n\n1. **استفاده از تابع مرتبهٔ بالای `withRouter()`:**\n\n   تابع `withRouter()` شیء `history` را به‌عنوان prop به کامپوننت تزریق می‌کند. این شیء متدهای `push()` و `replace()` را فراهم می‌کند و نیازی به استفادهٔ مستقیم از Context ندارد.\n\n   ```jsx harmony\n        import { withRouter } from \"react-router-dom\"; // this also works with 'react-router-native'\n\n        const Button = withRouter(({ history }) => (\n           {\n              history.push(\"/new-location\");\n            }}\n          >\n            {\"Click Me!\"}\n          \n        ));\n        ```\n\n2. **استفاده از کامپوننت `<Route>` و الگوی Render Props:**\n\n   کامپوننت `<Route>` همان پراپ‌های `withRouter()` را ارسال می‌کند، بنابراین می‌توانید از طریق prop `history` به متدهای آن دسترسی داشته باشید.\n\n   ```jsx harmony\n        import { Route } from \"react-router-dom\";\n\n        const Button = () => (\n          <Route\n            render={({ history }) => (\n               {\n                  history.push(\"/new-location\");\n                }}\n              >\n                {\"Click Me!\"}\n              \n            )}\n          />\n        );\n        ```\n\n3. **استفاده از Context:**\n\n   این گزینه توصیه نمی‌شود و به‌عنوان یک API ناپایدار در نظر گرفته می‌شود.\n\n   ```jsx harmony\n        const Button = (props, context) => (\n           {\n              context.history.push(\"/new-location\");\n            }}\n          >\n            {\"Click Me!\"}\n          \n        );\n\n        Button.contextTypes = {\n          history: React.PropTypes.shape({\n            push: React.PropTypes.func.isRequired,\n          }),\n        };\n        ```"
-  },
-  {
     "en": "Why you get Router may have only one child element warning?",
     "q": "چرا هشدار Router may have only one child element می‌گیرید؟",
     "qa": "باید Routeهایتان را در `<Switch>` بپیچید چون `<Switch>` یکتا است و فقط یک route را انحصاری رندر می‌کند.",
@@ -2506,12 +2392,6 @@
     "q": "چطور آپدیت‌های غیرضروری setState را جلوگیری می‌کنید؟",
     "qa": "مقدار فعلی state را با مقدار موجود مقایسه و تصمیم می‌گیرید رندر شود یا نه؛ اگر یکی باشند آپدیت لازم نیست.",
     "am": "می‌توانید مقدار جدید وضعیت را با مقدار فعلی مقایسه کرده و تصمیم بگیرید که آیا صفحه باید دوباره رندر شود یا خیر. اگر مقادیر یکسان باشند، کافی است **`null`** برگردانید تا از رندر مجدد جلوگیری شود؛ در غیر این صورت وضعیت جدید را برگردانید.\n\nبرای مثال، اطلاعات پروفایل کاربر به شکل زیر به‌صورت شرطی به‌روزرسانی می‌شود:\n\n```jsx\n     getUserProfile = (user) => {\n       const latestAddress = user.address;\n       this.setState((state) => {\n         if (state.address === latestAddress) {\n           return null;\n         } else {\n           return { title: latestAddress };\n         }\n       });\n     };\n     ```"
-  },
-  {
-    "en": "How do you render Array, Strings and Numbers in React 16 Version?",
-    "q": "آرایه، رشته و عدد را در React 16 چطور رندر می‌کنید؟",
-    "qa": "**نکته:** این سوال به React 16 اشاره دارد ولی در ۱۸/۱۹ هم معتبر است؛ هر سه نوع قابل رندر مستقیم در JSX هستند.",
-    "am": "**نکته:** این سوال به React 16 اشاره دارد، اما این ویژگی‌ها در نسخه‌های فعلی React (18/19) همچنان معتبرند.\n\n**آرایه‌ها:** از React 16 به بعد، می‌توانید چند المان هم‌سطح را بدون المان پوشاننده از طریق برگرداندن آرایه یا استفاده از Fragmentها رندر کنید.\n\n**رویکرد آرایه:**\n\n```jsx\n     const ReactJSDevs = () => {\n       return [\n         John,\n         Jackie,\n         Jordan,\n       ];\n     };\n     ```\n\n**رویکرد Fragment (ترجیح داده‌شده):**\n\n```jsx\n     const ReactJSDevs = () => {\n       return (\n         <>\n           John\n           Jackie\n           Jordan\n         </>\n       );\n     };\n     ```\n\nهمچنین می‌توانید این آرایه از آیتم‌ها را در یک کامپوننت آرایه‌ای دیگر ادغام کنید:\n\n```jsx\n     const JSDevs = () => {\n       return (\n         \n           Brad\n           Brodge\n           <ReactJSDevs />\n           Brandon\n         \n       );\n     };\n     ```\n\n**رشته‌ها و اعداد:** همچنین می‌توانید نوع رشته و عدد را مستقیماً از متد رندر برگردانید:\n\n```jsx\n     render() {\n      return 'Welcome to ReactJS questions';\n     }\n     // Number\n     render() {\n      return 2018;\n     }\n     ```"
   },
   {
     "en": "What rules need to be followed for hooks?",

@@ -74,4 +74,28 @@ export const glossaryCategories: GlossaryCategory[] = [
     accent: "indigo",
     title: { fa: "فرهنگ مهندسی و رفتاری", en: "Engineering & Behavioral" },
   },
+  {
+    id: "testing",
+    icon: "flask-conical",
+    accent: "emerald",
+    title: { fa: "تست و تضمین کیفیت", en: "Testing & QA" },
+  },
+  {
+    id: "data-engineering",
+    icon: "bar-chart-3",
+    accent: "cyan",
+    title: { fa: "مهندسی و علم داده", en: "Data Engineering" },
+  },
+  {
+    id: "systems-gamedev",
+    icon: "cpu",
+    accent: "lime",
+    title: { fa: "سیستمی، سیستم‌عامل و بازی‌سازی", en: "Systems, OS & Game Dev" },
+  },
+  {
+    id: "web3-embedded",
+    icon: "blocks",
+    accent: "violet",
+    title: { fa: "بلاکچین، Web3 و نهفته", en: "Web3 & Embedded IoT" },
+  },
 ];

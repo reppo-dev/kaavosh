@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Briefcase } from "lucide-react";
+import { ArrowLeft, Briefcase, Clock } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { RoadmapTimeline } from "@/components/paths/RoadmapTimeline";
 import { iconRegistry } from "@/components/icons/registry";
@@ -50,39 +50,36 @@ export default async function PathDetailPage({
   const Icon = iconRegistry[path.icon];
 
   return (
-    <div className="relative overflow-x-clip">
-      <div aria-hidden className="grid-bg absolute inset-x-0 top-0 h-[420px]" />
-      <div
-        aria-hidden
-        className={`absolute inset-x-0 top-0 h-[420px] bg-gradient-to-b ${a.bgSofter} to-transparent`}
-      />
+    <div className="mx-auto max-w-6xl px-4 pt-8 pb-20 sm:px-6 sm:pt-10 sm:pb-24">
+      <Link
+        href="/paths"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted transition hover:text-ink-main"
+      >
+        <ArrowLeft className="size-3.5 rtl:rotate-180" />
+        {t("backToPaths")}
+      </Link>
 
-      <section className="relative mx-auto max-w-6xl px-4 pb-20 pt-24 sm:px-6 sm:pb-28 sm:pt-28">
-        {/* breadcrumb */}
-        <Link
-          href="/paths"
-          className="inline-flex items-center gap-1.5 text-sm text-white/50 transition hover:text-white"
-        >
-          <ArrowLeft className="size-4 rtl:rotate-180" />
-          {t("backToPaths")}
-        </Link>
-
-        {/* hero */}
-        <div className="mt-6 flex flex-col gap-5 sm:mt-8 sm:flex-row sm:items-start sm:gap-6">
-          <span className={`flex size-14 shrink-0 items-center justify-center rounded-2xl sm:size-16 ${a.bgSoft} ring-1 ${a.border} ${a.glowShadow}`}>
+      {/* Path hero header card */}
+      <header className="mt-5 rounded-2xl border border-line bg-card p-6 shadow-sm sm:p-8">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
+          <span
+            className={`flex size-14 shrink-0 items-center justify-center rounded-2xl sm:size-16 ${a.bgSoft} ring-1 ${a.border}`}
+          >
             <Icon className={`size-7 sm:size-8 ${a.text}`} />
           </span>
           <div className="min-w-0 flex-1">
-            <h1 className="break-words text-2xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+            <h1 className="font-editorial break-words text-2xl font-bold tracking-tight text-ink-main sm:text-4xl">
               {pick(path.title, locale)}
             </h1>
-            <p className={`mt-2 text-base font-semibold sm:text-lg ${a.textSoft}`}>{pick(path.tagline, locale)}</p>
-            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/60 sm:mt-4 sm:text-base">
+            <p className={`mt-1.5 text-sm font-semibold sm:text-base ${a.text}`}>
+              {pick(path.tagline, locale)}
+            </p>
+            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-body sm:text-base">
               {pick(path.description, locale)}
             </p>
-            <div className="mt-5 flex flex-wrap items-start gap-x-6 gap-y-2 text-sm text-white/55">
-              <span className="inline-flex items-center gap-1.5">
-                <span className={`size-2 shrink-0 rounded-full ${a.solid}`} />
+            <div className="mt-4 flex flex-wrap items-start gap-x-6 gap-y-2 border-t border-line pt-4 text-xs text-ink-muted sm:text-sm">
+              <span className="inline-flex items-center gap-1.5 font-medium text-ink-body">
+                <Clock className={`size-4 shrink-0 ${a.text}`} />
                 {pick(path.totalDuration, locale)}
               </span>
               <span className="inline-flex items-start gap-1.5">
@@ -92,30 +89,32 @@ export default async function PathDetailPage({
             </div>
           </div>
         </div>
+      </header>
 
-        {/* roadmap */}
-        <div className="mt-16">
-          <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{t("roadmapTitle")}</h2>
-          <p className="mt-1.5 text-sm text-white/45">{t("roadmapSubtitle")}</p>
+      {/* Roadmap */}
+      <section className="mt-12">
+        <h2 className="font-editorial text-2xl font-bold tracking-tight text-ink-main sm:text-3xl">
+          {t("roadmapTitle")}
+        </h2>
+        <p className="mt-1.5 text-sm text-ink-muted">{t("roadmapSubtitle")}</p>
 
-          <RoadmapTimeline
-            path={path}
-            labels={{
-              stageLabel: t("stageLabel"),
-              ofLabel: t("ofLabel"),
-              duration: c("duration"),
-              skills: c("skills"),
-              resources: c("resources"),
-              topics: c("topics"),
-              typeDocs: rt("docs"),
-              typeVideo: rt("video"),
-              typeCourse: rt("course"),
-              typeBook: rt("book"),
-              typeInteractive: rt("interactive"),
-              typeRoadmap: rt("roadmap"),
-            }}
-          />
-        </div>
+        <RoadmapTimeline
+          path={path}
+          labels={{
+            stageLabel: t("stageLabel"),
+            ofLabel: t("ofLabel"),
+            duration: c("duration"),
+            skills: c("skills"),
+            resources: c("resources"),
+            topics: c("topics"),
+            typeDocs: rt("docs"),
+            typeVideo: rt("video"),
+            typeCourse: rt("course"),
+            typeBook: rt("book"),
+            typeInteractive: rt("interactive"),
+            typeRoadmap: rt("roadmap"),
+          }}
+        />
       </section>
     </div>
   );

@@ -49,52 +49,49 @@ export default async function InterviewFieldPage({
   const Icon = iconRegistry[f.icon];
 
   return (
-    <div className="relative overflow-x-clip">
-      <div aria-hidden className="grid-bg absolute inset-x-0 top-0 h-96" />
-      <div
-        aria-hidden
-        className={`absolute inset-x-0 top-0 h-96 ${a.bgSofter} bg-gradient-to-b to-transparent`}
-      />
-      <section className="relative mx-auto max-w-4xl px-4 pb-20 pt-24 sm:px-6 sm:pb-28 sm:pt-28">
-        <Link
-          href="/interview"
-          className="inline-flex items-center gap-1.5 text-sm text-white/50 transition hover:text-white"
-        >
-          <ArrowLeft className="size-4 rtl:rotate-180" />
-          {t("backToFields")}
-        </Link>
+    <div className="mx-auto max-w-4xl px-4 pt-8 pb-20 sm:px-6 sm:pt-10 sm:pb-24">
+      <Link
+        href="/interview"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted transition hover:text-ink-main"
+      >
+        <ArrowLeft className="size-3.5 rtl:rotate-180" />
+        {t("backToFields")}
+      </Link>
 
-        <div className="mt-6 flex flex-col items-start gap-4 sm:mt-8 sm:flex-row sm:gap-5">
-          <span className={`flex size-12 shrink-0 items-center justify-center rounded-2xl sm:size-14 ${a.bgSoft} ring-1 ${a.border} ${a.glowShadow}`}>
+      <header className="mt-5 rounded-2xl border border-line bg-card p-6 shadow-sm sm:p-7">
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:gap-5">
+          <span
+            className={`flex size-12 shrink-0 items-center justify-center rounded-2xl sm:size-14 ${a.bgSoft} ring-1 ${a.border}`}
+          >
             <Icon className={`size-6 sm:size-7 ${a.text}`} />
           </span>
           <div className="min-w-0 flex-1">
-            <h1 className="break-words text-2xl font-extrabold tracking-tight sm:text-4xl">
+            <h1 className="font-editorial break-words text-2xl font-bold tracking-tight text-ink-main sm:text-3xl">
               {pick(f.title, locale)}
             </h1>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/55">
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-body">
               {pick(f.description, locale)}
             </p>
-            <p className="mt-2 text-xs text-white/40">
+            <p className={`mt-2.5 text-xs font-bold tabular-nums ${a.text}`}>
               {toLocaleNumber(f.questions.length, locale)} {t("questionsIn")}
             </p>
           </div>
         </div>
+      </header>
 
-        <div className="mt-12">
-          <InterviewList
-            questions={f.questions}
-            accent={f.accent}
-            labels={{
-              quickAnswer: c("quickAnswer"),
-              stepByStep: c("stepByStep"),
-              followUps: c("followUps"),
-              codeExample: c("codeExample"),
-              visualExplainer: c("visualExplainer"),
-            }}
-          />
-        </div>
-      </section>
+      <div className="mt-8">
+        <InterviewList
+          questions={f.questions}
+          accent={f.accent}
+          labels={{
+            quickAnswer: c("quickAnswer"),
+            stepByStep: c("stepByStep"),
+            followUps: c("followUps"),
+            codeExample: c("codeExample"),
+            visualExplainer: c("visualExplainer"),
+          }}
+        />
+      </div>
     </div>
   );
 }

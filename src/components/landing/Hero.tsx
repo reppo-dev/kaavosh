@@ -1,181 +1,248 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useTranslations, useLocale } from "next-intl";
-import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowLeft, ArrowRight, Mouse } from "lucide-react";
+import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { ArrowLeft, ArrowRight, RefreshCw } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { LogoMark } from "@/components/layout/LogoMark";
+import { knowledgeDomains } from "@/data/domains";
+import { getAggregatedLiveMetrics } from "@/data/domains/bundles";
+import { iconRegistry } from "@/components/icons/registry";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
+import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
+import { accents } from "@/lib/theme";
+import { pick, toLocaleNumber, type Locale } from "@/lib/i18n-helpers";
+
+const FEATURED_SLUGS = ["programming", "sports", "finance", "medicine", "design", "business"] as const;
 
 /**
- * HERO — staggered masked headline, typed terminal, floating orbs.
- * Consumed by: landing page (first section, full viewport).
+ * EDITORIAL HERO — 2-column balanced proposition + Interactive Multi-Domain
+ * Jargon Translator showing how Kaavosh turns intimidating insider jargon
+ * from ANY discipline into plain human language and everyday analogies.
  */
 export function Hero() {
   const t = useTranslations("hero");
-  const locale = useLocale();
+  const c = useTranslations("common");
+  const locale = useLocale() as Locale;
   const Arrow = locale === "fa" ? ArrowLeft : ArrowRight;
 
-  const { scrollYProgress } = useScroll();
-  const orbY1 = useTransform(scrollYProgress, [0, 1], [0, 160]);
-  const orbY2 = useTransform(scrollYProgress, [0, 1], [0, -120]);
-  const fade = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+  const featuredDomains = FEATURED_SLUGS.map((slug) =>
+    knowledgeDomains.find((d) => d.slug === slug),
+  ).filter((d): d is NonNullable<typeof d> => Boolean(d));
 
-  const lines = [
-    { text: t("terminal.line1"), cls: "text-[#a5b4fc]" },
-    { text: t("terminal.line2"), cls: "text-[#34d399]" },
-    { text: t("terminal.line3"), cls: "text-[#34d399]" },
-    { text: t("terminal.line4"), cls: "text-[#c084fc]" },
-  ];
+  const [selectedSlug, setSelectedSlug] = useState<string>(
+    featuredDomains[0]?.slug ?? "programming",
+  );
+  const [phraseIndex, setPhraseIndex] = useState(0);
 
-  // ── typing effect: type line 1 char by char, then reveal the rest, then loop
-  const [typed, setTyped] = useState("");
-  const [step, setStep] = useState(0);
+  const activeDomain =
+    featuredDomains.find((d) => d.slug === selectedSlug) ?? featuredDomains[0];
+  const phrases = activeDomain.samplePhrases;
+  const phrase = phrases[phraseIndex % phrases.length];
+  const activeAccent = accents[activeDomain.accent];
+  const liveTotals = getAggregatedLiveMetrics();
 
-  useEffect(() => {
-    if (step > 0) return;
-    const full = lines[0].text;
-    let i = 0;
-    const id = setInterval(() => {
-      i += 1;
-      setTyped(full.slice(0, i));
-      if (i >= full.length) {
-        clearInterval(id);
-        setStep(1);
-      }
-    }, 34);
-    return () => clearInterval(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    if (step === 0 || step === lines.length) return;
-    const id = setTimeout(() => setStep((s) => s + 1), step === lines.length - 1 ? 1400 : 650);
-    return () => clearTimeout(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step]);
-
-  useEffect(() => {
-    if (step !== lines.length) return;
-    const id = setTimeout(() => {
-      setStep(0);
-      setTyped("");
-    }, 2600);
-    return () => clearTimeout(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step]);
-
-  const words = [t("titleLine1"), t("titleLine2"), t("titleLine3")];
+  function selectDomain(slug: string) {
+    setSelectedSlug(slug);
+    setPhraseIndex(0);
+  }
 
   return (
-    <section className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden px-4 pt-24 pb-12 sm:px-6 sm:pt-28 sm:pb-16">
-      {/* backdrop */}
-      <div aria-hidden className="grid-bg absolute inset-0" />
-      <motion.div aria-hidden style={{ y: orbY1 }} className="absolute -top-24 start-[8%] size-64 rounded-full bg-indigo-600/20 blur-[110px] sm:size-80" />
-      <motion.div aria-hidden style={{ y: orbY2 }} className="absolute top-1/3 end-[6%] size-72 rounded-full bg-cyan-500/15 blur-[130px] sm:size-96" />
-      <motion.div aria-hidden style={{ y: orbY1 }} className="absolute bottom-0 start-1/3 size-56 rounded-full bg-fuchsia-600/10 blur-[120px] sm:size-72" />
+    <section className="relative overflow-x-clip border-b border-line bg-canvas">
+      <div aria-hidden className="grid-bg pointer-events-none absolute inset-0" />
 
-      <motion.div style={{ opacity: fade }} className="relative z-10 flex w-full max-w-6xl min-w-0 flex-col items-center gap-6 text-center sm:gap-8">
-        {/* badge */}
-        <motion.span
-          initial={{ opacity: 0, y: -14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex max-w-full items-center gap-2 rounded-full bg-white/[0.06] px-3.5 py-1.5 text-xs font-medium text-white/75 ring-1 ring-white/15 sm:px-4"
-        >
-          <span className="size-1.5 shrink-0 animate-pulse-soft rounded-full bg-emerald-400" />
-          <span className="truncate">{t("badge")}</span>
-        </motion.span>
+      <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 sm:pb-24 sm:pt-12 lg:px-8">
+        {/* Quiet editorial top strip inside Hero (keeps Top Bar strictly 3-zone) */}
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
+          <p className="text-xs font-medium text-ink-muted sm:text-sm">
+            {t("kicker")}
+          </p>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <LocaleSwitcher />
+          </div>
+        </div>
 
-        {/* headline — masked line-by-line reveal */}
-        <h1 className="max-w-full text-[clamp(1.85rem,7.2vw,4.6rem)] font-extrabold leading-[1.15] tracking-tight">
-          {words.map((w, i) => (
-            <span key={i} className="block overflow-hidden py-0.5">
-              <motion.span
-                className={`block ${i === 2 ? "text-gradient" : ""}`}
-                initial={{ y: "110%" }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.9, delay: 0.15 + i * 0.14, ease: [0.22, 1, 0.36, 1] }}
+        {/* 2-column balanced hero split */}
+        <div className="grid items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Column 1: Proposition & Primary Action */}
+          <div className="flex flex-col justify-between lg:col-span-6">
+            <div>
+              <h1
+                className="font-editorial text-balance text-3xl font-extrabold leading-[1.2] tracking-tight text-ink-main sm:text-5xl lg:text-[3.35rem]"
               >
-                {w}
-              </motion.span>
-            </span>
-          ))}
-        </h1>
+                <span className="block">{t("titleLine1")}</span>
+                <span className="block">{t("titleLine2")}</span>
+                <span className="text-gradient block">{t("titleLine3")}</span>
+              </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.6 }}
-          className="max-w-2xl text-base leading-relaxed text-white/55 sm:text-lg"
-        >
-          {t("subtitle")}
-        </motion.p>
-
-        {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.75 }}
-          className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
-        >
-          <Link
-            href="/paths"
-            className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-6 py-3 text-sm font-bold text-white shadow-[0_0_40px_-8px_rgba(99,102,241,0.6)] transition hover:shadow-[0_0_54px_-6px_rgba(99,102,241,0.8)] sm:w-auto"
-          >
-            {t("ctaPaths")}
-            <Arrow className="size-4 transition-transform group-hover:translate-x-1 rtl:group-hover:-translate-x-1" />
-          </Link>
-          <Link
-            href="/interview"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white/[0.06] px-6 py-3 text-sm font-bold text-white/85 ring-1 ring-white/15 backdrop-blur transition hover:bg-white/10 sm:w-auto"
-          >
-            {t("ctaInterview")}
-          </Link>
-        </motion.div>
-
-        {/* terminal */}
-        <motion.div
-          initial={{ opacity: 0, y: 30, scale: 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.95, ease: [0.22, 1, 0.36, 1] }}
-          className="w-full min-w-0 max-w-2xl"
-        >
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0a0c14]/90 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] backdrop-blur">
-            <div className="flex items-center justify-between gap-2 border-b border-white/[0.06] px-3.5 py-2.5 sm:px-4">
-              <div className="flex shrink-0 gap-1.5">
-                <span className="size-2.5 rounded-full bg-[#fb7185]/80" />
-                <span className="size-2.5 rounded-full bg-[#fbbf24]/80" />
-                <span className="size-2.5 rounded-full bg-[#34d399]/80" />
-              </div>
-              <span className="min-w-0 truncate font-mono text-[10px] text-white/35">{t("terminal.caption")}</span>
-              <LogoMark className="size-4 shrink-0 opacity-70" />
-            </div>
-            <div dir="ltr" className="space-y-1.5 overflow-x-auto px-4 py-3.5 text-left font-mono text-[11px] leading-relaxed sm:px-5 sm:py-4 sm:text-[13px]">
-              <p className="break-words text-[#a5b4fc]">
-                {typed}
-                {step === 0 && <span className="animate-pulse-soft text-white">▌</span>}
+              <p className="mt-6 max-w-xl text-base leading-[1.8] text-ink-body sm:text-lg">
+                {t("subtitle")}
               </p>
-              {lines.slice(1).map((l, i) => (
-                <p key={i} className={`break-words ${l.cls}`} style={{ opacity: step >= i + 1 ? 1 : 0, transition: "opacity .3s" }}>
-                  {l.text}
-                </p>
-              ))}
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <Link
+                  href="/domains"
+                  className="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                >
+                  {t("ctaPrimary")}
+                  <Arrow className="size-4" />
+                </Link>
+
+                <Link
+                  href="/domains/business"
+                  className="inline-flex items-center gap-2 rounded-lg border border-line bg-card px-5 py-3 text-sm font-semibold text-ink-main whitespace-nowrap shrink-0 transition hover:border-line-strong hover:bg-subtle"
+                >
+                  {locale === "fa" ? "مرور حوزهٔ کسب‌وکار و محصول" : "Explore Business domain"}
+                </Link>
+              </div>
+            </div>
+
+            {/* Clean unboxed live proof strip (zero pill boxes) */}
+            <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-6 text-xs text-ink-muted sm:text-sm">
+              <span className="tabular-nums">
+                <strong className="font-bold text-ink-main">
+                  {toLocaleNumber(liveTotals.glossaryCount, locale)}
+                </strong>{" "}
+                {c("terms")}
+              </span>
+              <span aria-hidden>·</span>
+              <span className="tabular-nums">
+                <strong className="font-bold text-ink-main">
+                  {toLocaleNumber(liveTotals.pathsCount, locale)}
+                </strong>{" "}
+                {locale === "fa" ? "مسیر یادگیری" : "paths"}
+              </span>
+              <span aria-hidden>·</span>
+              <span className="tabular-nums">
+                <strong className="font-bold text-ink-main">
+                  {toLocaleNumber(liveTotals.questionsCount, locale)}
+                </strong>{" "}
+                {c("questions")}
+              </span>
+              <span aria-hidden>·</span>
+              <span className="tabular-nums">
+                <strong className="font-bold text-ink-main">
+                  {toLocaleNumber(liveTotals.explainersCount, locale)}
+                </strong>{" "}
+                {locale === "fa" ? "تصویرسازی" : "visuals"}
+              </span>
             </div>
           </div>
-        </motion.div>
-      </motion.div>
 
-      {/* scroll hint — placed in flow on small screens to avoid overlapping the terminal */}
-      <motion.div
-        style={{ opacity: fade }}
-        className="relative z-10 mt-8 flex flex-col items-center gap-1.5 text-white/40 sm:mt-10"
-      >
-        <span className="text-[11px]">{t("scrollHint")}</span>
-        <motion.div animate={{ y: [0, 7, 0] }} transition={{ duration: 1.8, repeat: Infinity }}>
-          <Mouse className="size-4" />
-        </motion.div>
-      </motion.div>
+          {/* Column 2: Interactive Live Jargon Translator */}
+          <div className="flex flex-col lg:col-span-6">
+            <div className="flex h-full flex-col rounded-2xl border border-line bg-card p-5 shadow-xs sm:p-7">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-xs font-semibold text-ink-muted">
+                  {t("translatorLabel")}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setPhraseIndex((n) => (n + 1) % phrases.length)}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-subtle/70 px-3 py-1.5 text-xs font-medium text-ink-body transition hover:border-line-strong hover:text-ink-main whitespace-nowrap shrink-0"
+                >
+                  <RefreshCw className="size-3.5" />
+                  {t("nextTerm")}
+                </button>
+              </div>
+
+              {/* Domain selector segmented buttons (balanced 2×3 grid for 6 live domains) */}
+              <div
+                role="tablist"
+                aria-label={t("translatorLabel")}
+                className="mt-4 grid grid-cols-2 gap-1 rounded-xl bg-subtle p-1 sm:grid-cols-3"
+              >
+                {featuredDomains.map((d) => {
+                  const Icon = iconRegistry[d.icon];
+                  const active = d.slug === activeDomain.slug;
+                  return (
+                    <button
+                      key={d.slug}
+                      role="tab"
+                      type="button"
+                      aria-selected={active}
+                      onClick={() => selectDomain(d.slug)}
+                      className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-[11px] font-semibold whitespace-nowrap transition ${
+                        active
+                          ? "bg-card text-ink-main shadow-xs"
+                          : "text-ink-muted hover:text-ink-main"
+                      }`}
+                    >
+                      <Icon className="size-3.5 shrink-0" />
+                      <span>{pick(d.shortTitle, locale)}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Term display */}
+              <div className="mt-6 flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-4">
+                <h2
+                  dir="ltr"
+                  className="font-mono text-xl font-bold tracking-tight text-ink-main sm:text-2xl"
+                >
+                  {phrase.term}
+                </h2>
+                {locale === "fa" && (
+                  <span className={`text-sm font-bold ${activeAccent.text}`}>
+                    {phrase.faTerm}
+                  </span>
+                )}
+              </div>
+
+              {/* Structured human breakdown (whitespace + hairlines, zero nested boxes) */}
+              <div className="mt-5 flex-1 space-y-5">
+                <div>
+                  <p className="text-xs font-semibold text-ink-muted">
+                    {t("plainMeaning")}
+                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-main">
+                    {pick(phrase.plainMeaning, locale)}
+                  </p>
+                </div>
+
+                <div className="border-t border-line pt-4">
+                  <p className={`text-xs font-semibold ${activeAccent.text}`}>
+                    {c("analogy")}
+                  </p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-body">
+                    {pick(phrase.analogy, locale)}
+                  </p>
+                </div>
+
+                <div className="border-t border-line pt-4">
+                  <p className="text-xs font-semibold text-ink-muted">
+                    {t("inConversation")}
+                  </p>
+                  <p className="mt-1.5 text-sm italic leading-relaxed text-ink-body">
+                    {pick(phrase.inConversation, locale)}
+                  </p>
+                </div>
+              </div>
+
+              {/* Footer link to the selected domain */}
+              <div className="mt-6 flex items-center justify-between border-t border-line pt-4 text-xs">
+                <span className="text-ink-muted">
+                  {pick(activeDomain.title, locale)}
+                </span>
+                <Link
+                  href={`/domains/${activeDomain.slug}`}
+                  className={`inline-flex items-center gap-1.5 font-semibold whitespace-nowrap ${activeAccent.text} hover:underline`}
+                >
+                  {activeDomain.status === "live"
+                    ? locale === "fa"
+                      ? "ورود به حوزه"
+                      : "Open domain"
+                    : locale === "fa"
+                      ? "پیش‌نمایش حوزه"
+                      : "Preview domain"}
+                  <Arrow className="size-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

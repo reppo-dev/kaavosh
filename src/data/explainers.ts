@@ -426,6 +426,582 @@ export const explainerMeta: Record<VisualKind, ExplainerMeta> = {
       en: "Array and string questions in the algorithms field",
     },
   },
+  "test-pyramid": {
+    id: "test-pyramid",
+    title: { fa: "هرم تست نرم‌افزار", en: "The software testing pyramid" },
+    caption: {
+      fa: "پایهٔ پهن از تست‌های واحدِ سریع، لایهٔ میانی یکپارچگی و نوک باریک از تست‌های سراسری (E2E).",
+      en: "A wide base of fast unit tests, integration in the middle, and a lean top of end-to-end tests.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های QA و تست نرم‌افزار",
+      en: "QA & software testing path and interview questions",
+    },
+  },
+  "etl-pipeline": {
+    id: "etl-pipeline",
+    title: { fa: "خط لولهٔ داده (ETL / Lakehouse)", en: "ETL & lakehouse data pipeline" },
+    caption: {
+      fa: "داده از منابع خام استخراج، پالایش و اعتبارسنجی شده و در انبار داده آمادهٔ تحلیل می‌شود.",
+      en: "Raw data is extracted, cleaned and validated, then loaded into an analytics-ready lakehouse.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های مهندسی و علم داده",
+      en: "Data engineering & analytics path and questions",
+    },
+  },
+  "os-memory": {
+    id: "os-memory",
+    title: { fa: "حافظهٔ مجازی و جدول صفحات", en: "Virtual memory & page tables" },
+    caption: {
+      fa: "هر پردازه فضای حافظهٔ ایزوله می‌بیند و MMU صفحات مجازی را به فریم‌های رم فیزیکی نگاشت می‌کند.",
+      en: "Each process sees isolated virtual memory while the MMU translates pages to physical RAM frames.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های برنامه‌نویسی سیستمی و سیستم‌عامل",
+      en: "Systems programming & OS path and questions",
+    },
+  },
+  "game-loop": {
+    id: "game-loop",
+    title: { fa: "چرخهٔ فریم بازی (Game Loop)", en: "The real-time game loop" },
+    caption: {
+      fa: "شصت بار در ثانیه: دریافت ورودی، به‌روزرسانی فیزیک با Δt و رندر فریم بعدی روی GPU.",
+      en: "Sixty times a second: poll input, step physics with Δt, and render the next frame on the GPU.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های بازی‌سازی (Game Dev)",
+      en: "Game development path and questions",
+    },
+  },
+  "message-queue": {
+    id: "message-queue",
+    title: { fa: "صف پیام و Pub/Sub", en: "Message queues & pub/sub" },
+    caption: {
+      fa: "تولیدکننده پیام را در صف می‌گذارد و فوراً برمی‌گردد؛ مصرف‌کننده‌ها مستقل پردازش و تایید می‌کنند.",
+      en: "Producers enqueue and return immediately; consumers process and acknowledge at their own pace.",
+    },
+    usedIn: {
+      fa: "سوال‌های بک‌اند، Kafka/RabbitMQ و طراحی سیستم",
+      en: "Backend, Kafka/RabbitMQ and system-design questions",
+    },
+  },
+  "rag-pipeline": {
+    id: "rag-pipeline",
+    title: { fa: "خط لولهٔ RAG و جست‌وجوی برداری", en: "The RAG & vector retrieval pipeline" },
+    caption: {
+      fa: "پرسش برداری می‌شود، اسناد مرتبط از دیتابیس برداری بازیابی می‌شوند و LLM پاسخ مستند می‌سازد.",
+      en: "The query is embedded, top-K chunks are retrieved from a vector DB, and the LLM generates a grounded answer.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های هوش مصنوعی و LLM",
+      en: "AI/ML & LLM engineering path and questions",
+    },
+  },
+  "embedded-io": {
+    id: "embedded-io",
+    title: { fa: "وقفهٔ سخت‌افزاری، DMA و RTOS", en: "Hardware ISR, DMA & RTOS pipeline" },
+    caption: {
+      fa: "حسگر وقفه می‌فرستد، DMA داده را بدون درگیری CPU در بافر می‌گذارد و تسک RTOS در مهلت قطعی پردازش می‌کند.",
+      en: "Sensors raise an ISR, DMA buffers data zero-copy, and the RTOS task processes within its deadline.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های سیستم‌های نهفته، فریم‌ور و IoT",
+      en: "Embedded systems, firmware & IoT path and questions",
+    },
+  },
+  "blockchain-consensus": {
+    id: "blockchain-consensus",
+    title: { fa: "زنجیرهٔ هش بلوک‌ها و اجماع", en: "Hash-linked blocks & consensus" },
+    caption: {
+      fa: "هر بلوک هش بلوک قبلی و ریشهٔ مرکل تراکنش‌ها را نگه می‌دارد تا تغییر تاریخچه ناممکن شود.",
+      en: "Each block embeds the previous hash and transaction Merkle root, making history tamper-evident.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های بلاکچین، Web3 و قرارداد هوشمند",
+      en: "Blockchain, Web3 & smart contracts path and questions",
+    },
+  },
+  "football-half-space": {
+    id: "football-half-space",
+    title: { fa: "پنج کریدور زمین، نیم‌فضا و xG", en: "5-channel pitch geometry, half-space & xG" },
+    caption: {
+      fa: "مقایسهٔ زندهٔ حمله از کنار خط، نیم‌فضا و مرکز — ببینید چرا نیم‌فضا بیشترین xG را خلق می‌کند.",
+      en: "Toggle wide wing, half-space, and central channels to see why half-spaces generate the highest xG.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های تاکتیک فوتبال و تحلیل مسابقه",
+      en: "Football tactics & match reading path and questions",
+    },
+  },
+  "training-zones": {
+    id: "training-zones",
+    title: { fa: "نواحی ۵گانه ضربان قلب و ترکیب سوخت", en: "5 heart-rate zones, fuel mix & LT2" },
+    caption: {
+      fa: "بین Zone 1 تا Zone 5 جابه‌جا شوید تا تغییر سهم چربی در برابر کربوهیدرات و مرز آستانه لاکتات را ببینید.",
+      en: "Inspect Zones 1–5 to see fat vs carbohydrate fueling shifts and where Lactate Threshold sits.",
+    },
+    usedIn: {
+      fa: "مسیرهای استقامت، دویدن، دوچرخه‌سواری و شنا",
+      en: "Endurance, running, cycling & swimming paths and questions",
+    },
+  },
+  "progressive-overload": {
+    id: "progressive-overload",
+    title: { fa: "اضافه‌بار تدریجی، دیلود و سوپرکامپنسیشن", en: "Progressive overload, deload & supercompensation" },
+    caption: {
+      fa: "مقایسهٔ موج تمرینی هوشمند با هفتهٔ دیلود در برابر فشار بی‌وقفهٔ بدون ریکاوری.",
+      en: "Compare a smart periodized wave with a Week-5 deload against nonstop grinding and burnout.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های تمرین قدرتی و عضله‌سازی",
+      en: "Strength training & hypertrophy path and questions",
+    },
+  },
+  "basketball-pick-roll": {
+    id: "basketball-pick-roll",
+    title: { fa: "پیک‌اند‌رول بسکتبال و واکنش‌های دفاعی", en: "Basketball pick & roll coverages" },
+    caption: {
+      fa: "تفاوت دفاع Drop، Switch و Hedge را زنده ببینید و انتخاب هوشمندانهٔ حمله مقابل هرکدام را بخوانید.",
+      en: "Toggle Drop, Switch, and Hedge coverages to see how offenses exploit each defensive reaction.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های بسکتبال، والیبال و ورزش‌های سالنی",
+      en: "Basketball, volleyball & court-sports path and questions",
+    },
+  },
+  "curling-house-hammer": {
+    id: "curling-house-hammer",
+    title: { fa: "کرلینگ: خانه، همر و فیزیک جاروکشیدن", en: "Curling house, hammer & sweeping physics" },
+    caption: {
+      fa: "جاروکشیدن را روشن و خاموش کنید تا اثر ذوب میکروسکوپی یخ بر مسافت و پیچش سنگ را ببینید.",
+      en: "Toggle sweeping ON vs OFF to see how micro-melting pebbled ice extends glide and straightens curl.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های المپیک زمستانی و کرلینگ",
+      en: "Winter Olympics & curling path and questions",
+    },
+  },
+  "fencing-priority": {
+    id: "fencing-priority",
+    title: { fa: "شمشیربازی: فلوره، اپه و سابر + حق تقدم", en: "Fencing weapons (Foil, Épée, Sabre) & priority" },
+    caption: {
+      fa: "اسلحه را عوض کنید تا ناحیهٔ هدف مجاز بدن و قانون حق تقدم (Right of Way) را مقایسه کنید.",
+      en: "Switch between Foil, Épée, and Sabre to compare valid metallic target zones and Right of Way rules.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های شمشیربازی، رزمی و رشته‌های دقتی",
+      en: "Fencing, combat & precision sports paths and questions",
+    },
+  },
+  "f1-undercut-drs": {
+    id: "f1-undercut-drs",
+    title: { fa: "فرمول ۱: آندرکات، اوورکات و DRS", en: "Formula 1 undercut, overcut & DRS" },
+    caption: {
+      fa: "بین استراتژی پیت‌استاپ زودتر، دیرتر و بازشدن بالچه DRS در فاصلهٔ زیر ۱ ثانیه جابه‌جا شوید.",
+      en: "Switch between early Undercut, clean-air Overcut, and sub-1.0s DRS flap activation.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های فرمول ۱، موتور اسپرت و دوچرخه‌سواری",
+      en: "Formula 1, motorsport & pro cycling path and questions",
+    },
+  },
+  "climbing-grades-energy": {
+    id: "climbing-grades-energy",
+    title: { fa: "سنگ‌نوردی ورزشی: بولدر، سرطناب و سیستم انرژی", en: "Sport climbing formats & energy systems" },
+    caption: {
+      fa: "بولدرینگ (V-Scale)، سرطناب ۱۵ متری و سرعت را از نظر درجهٔ سختی و سوخت ATP-PC تا هوازی مقایسه کنید.",
+      en: "Compare Bouldering, 15m Lead, and Speed walls across grading scales and ATP-PC to aerobic fueling.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های سنگ‌نوردی و ورزش‌های خاص (ARISF)",
+      en: "Lesser-known, Olympic & ARISF sports path and questions",
+    },
+  },
+  "compound-interest": {
+    id: "compound-interest",
+    title: { fa: "سود مرکب، قانون ۷۲ و رشد نمایی", en: "Compound interest & Rule of 72" },
+    caption: {
+      fa: "نرخ بازده سالانه را بین ۴٪، ۸٪ و ۱۲٪ عوض کنید تا تفاوت رشد مرکب با سود ساده در ۳۰ سال را ببینید.",
+      en: "Toggle 4%, 8%, and 12% annual returns to compare exponential compounding against simple interest over 30 years.",
+    },
+    usedIn: {
+      fa: "مسیر مالی شخصی، سرمایه‌گذاری بلندمدت و بودجه‌بندی",
+      en: "Personal finance, budgeting & long-term wealth path and questions",
+    },
+  },
+  "three-statements": {
+    id: "three-statements",
+    title: { fa: "پیوند سه صورت مالی (IS، CFS و BS)", en: "Three financial statements linkage" },
+    caption: {
+      fa: "بین فروش نقدی، فروش نسیه و استهلاک ۱۰ دلاری جابه‌جا شوید تا اثر زنده روی سود، نقدینگی و ترازنامه را ببینید.",
+      en: "Switch between cash sale, credit sale, and $10 depreciation to trace live flows across Income, Cash Flow, and Balance Sheet.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های حسابداری و تحلیل صورت‌های مالی",
+      en: "Accounting & financial statement reading path and questions",
+    },
+  },
+  "yield-curve": {
+    id: "yield-curve",
+    title: { fa: "منحنی بازده اوراق: عادی، مسطح و معکوس", en: "Sovereign yield curve regimes" },
+    caption: {
+      fa: "حالت‌های رونق، گذار و معکوس‌شدن بازده ۲ساله و ۱۰ساله را مقایسه کنید و علت هشدار رکود را بفهمید.",
+      en: "Toggle Normal, Flat, and Inverted regimes to see how the 2Y–10Y spread signals macro shifts and recessions.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های اقتصاد کلان، اوراق قرضه و بانک‌های مرکزی",
+      en: "Macroeconomics, central banks & fixed-income paths and questions",
+    },
+  },
+  "bond-price-yield": {
+    id: "bond-price-yield",
+    title: { fa: "الاکلنگ قیمت و بازده اوراق + دیرش (Duration)", en: "Bond price vs yield seesaw & duration" },
+    caption: {
+      fa: "شوک نرخ بهره (−۲٪ تا +۲٪) را امتحان کنید و ببینید چرا اوراق ۱۰ساله بسیار بیشتر از ۲ساله نوسان می‌کند.",
+      en: "Apply rate shocks from −2% to +2% to see the inverse price-yield seesaw and why 10Y bonds swing far more than 2Y bonds.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های درآمد ثابت، اوراق قرضه و ریسک نرخ بهره",
+      en: "Fixed income, bond math & interest-rate risk path and questions",
+    },
+  },
+  "risk-return-frontier": {
+    id: "risk-return-frontier",
+    title: { fa: "مرز کارا، تنوع‌بخشی و نسبت شارپ", en: "Efficient frontier & Sharpe ratio" },
+    caption: {
+      fa: "تک‌سهم پرریسک را با سبد ۶۰/۴۰ و سبد بهینهٔ مرز کارا مقایسه کنید و اثر کاهش همبستگی را ببینید.",
+      en: "Compare a single stock against a 60/40 mix and the max-Sharpe efficient frontier to see diversification in action.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های تئوری پورتفو، مدیریت ریسک و دارایی‌ها",
+      en: "Portfolio theory, diversification & risk management paths and questions",
+    },
+  },
+  "option-payoff": {
+    id: "option-payoff",
+    title: { fa: "نمودار سود و زیان اختیار معامله (Options)", en: "Option payoff hockey-stick diagrams" },
+    caption: {
+      fa: "بین اختیار خرید (Long Call)، اختیار فروش (Long Put) و Covered Call جابه‌جا شوید تا نقطه سر‌به‌سر و سقف سود/زیان را ببینید.",
+      en: "Switch between Long Call, Long Put, and Covered Call to inspect breakeven prices, capped losses, and payoff shapes.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های مشتقات، اختیار معامله و پوشش ریسک (Hedging)",
+      en: "Derivatives, options pricing & hedging path and questions",
+    },
+  },
+  "central-bank-transmission": {
+    id: "central-bank-transmission",
+    title: { fa: "زنجیرهٔ انتقال سیاست پولی بانک مرکزی", en: "Central bank monetary transmission" },
+    caption: {
+      fa: "سیاست انقباضی (افزایش نرخ) و انبساطی (کاهش نرخ) را مقایسه کنید و مسیر اثرگذاری از بانک تا تورم را ببینید.",
+      en: "Toggle Hawkish hikes vs Dovish cuts to trace how policy rates cascade through bank credit, demand, and inflation.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های اقتصاد کلان، تورم و سیاست پولی",
+      en: "Macroeconomics, inflation & central bank policy path and questions",
+    },
+  },
+  "valuation-multiples": {
+    id: "valuation-multiples",
+    title: { fa: "پل ارزش شرکت (EV Bridge) و حساسیت DCF", en: "Enterprise value bridge & DCF sensitivity" },
+    caption: {
+      fa: "تفاوت ارزش بازار با ارزش کل شرکت (EV) و تاثیر تغییر نرخ تنزیل WACC روی ارزش ذاتی سهام را زنده ببینید.",
+      en: "Explore how Market Cap + Debt − Cash builds Enterprise Value and how shifting WACC moves DCF intrinsic value.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های ارزش‌گذاری سهام، مالی شرکتی و M&A",
+      en: "Equity valuation, corporate finance & M&A paths and questions",
+    },
+  },
+  "drug-half-life": {
+    id: "drug-half-life",
+    title: { fa: "نیمه‌عمر دارو، دفع نمایی و پنجرهٔ درمانی", en: "Drug half-life, clearance & therapeutic window" },
+    caption: {
+      fa: "داروهای کوتاه‌اثر (۲ ساعت)، کافئین (۵ ساعت) و طولانی‌اثر (۲۴ ساعت) را از نظر سرعت افت غلظت و قانون ۵ نیمه‌عمر مقایسه کنید.",
+      en: "Compare 2h short-acting drugs, 5h caffeine, and 24h long-acting dosing across the therapeutic window.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های داروشناسی، کافئین و تداخلات دارویی",
+      en: "Pharmacology, dosing & caffeine half-life paths and questions",
+    },
+  },
+  "immune-response": {
+    id: "immune-response",
+    title: { fa: "پاسخ ایمنی ذاتی، اولیه و حافظهٔ ثانویه (واکسن)", en: "Innate, primary & secondary immune memory" },
+    caption: {
+      fa: "سرعت و شدت دفاع ذاتی (۰–۱۲ ساعت) را با پاسخ اولیهٔ یک‌هفته‌ای و جهش ۱۰۰ برابری سلول‌های خاطره‌ای مقایسه کنید.",
+      en: "Compare 0–12h innate defense, 7-day primary antibody ramp, and the rapid 1–3 day secondary memory surge.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های سیستم ایمنی، عفونت‌ها و واکسن‌ها",
+      en: "Immune system, vaccines & infectious disease path and questions",
+    },
+  },
+  "diagnostic-matrix": {
+    id: "diagnostic-matrix",
+    title: { fa: "ماتریس ۲×۲ تست تشخیصی: حساسیت، ویژگی و تلهٔ PPV", en: "2×2 diagnostic matrix: sensitivity, specificity & PPV" },
+    caption: {
+      fa: "ببینید چرا تست دقیق ۹۵٪ در غربالگری بیماری نادر (شیوع ۰٫۱٪) می‌تواند ۹۸٪ مثبت کاذب تولید کند!",
+      en: "Toggle screening, confirmation, and a 0.1% rare-disease trap to see how base rates transform PPV.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های برگهٔ آزمایش و پزشکی مبتنی بر شواهد (EBM)",
+      en: "Lab report literacy & evidence-based medicine paths and questions",
+    },
+  },
+  "cardiac-cycle": {
+    id: "cardiac-cycle",
+    title: { fa: "چرخهٔ قلبی: سیستول، دیاستول و موج فشار خون", en: "Cardiac cycle: systole, diastole & blood pressure" },
+    caption: {
+      fa: "انقباض بطن چپ (۱۲۰)، استراحت و خون‌رسانی کرونری (۸۰) و فشار خون بالا (۱۵۰/۹۵) را روی موج سرخرگی ببینید.",
+      en: "Toggle systole (120), diastole (80), and hypertension (150/95) to inspect chamber pumping and arterial waves.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های قلب، ریه، فشار خون و دستگاه‌های بدن",
+      en: "Heart, lungs, circulation & body systems paths and questions",
+    },
+  },
+  "glucose-insulin-curve": {
+    id: "glucose-insulin-curve",
+    title: { fa: "منحنی ۳ ساعتهٔ قند خون و انسولین پس از غذا", en: "3-hour post-meal glucose & insulin curves" },
+    caption: {
+      fa: "واکنش قند و انسولین را پس از قند ساده، وعدهٔ متعادل پرفیبر/پروتئین و حالت مقاومت به انسولین مقایسه کنید.",
+      en: "Compare refined sugar spikes, balanced fiber/protein meals, and sustained insulin-resistant curves.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های متابولیسم، تغذیهٔ علمی و هورمون‌ها",
+      en: "Metabolism, nutrition & endocrine paths and questions",
+    },
+  },
+  "sleep-architecture": {
+    id: "sleep-architecture",
+    title: { fa: "معماری خواب: هیپنوگرام ۸ ساعته در برابر ۵ ساعته", en: "Sleep architecture: 8h vs 5h hypnogram" },
+    caption: {
+      fa: "ببینید چرا نیمهٔ اول شب پر از خواب عمیق N3 است و بیدارشدن پس از ۵ ساعت حدود ۶۵٪ خواب REM را حذف می‌کند.",
+      en: "Toggle 8h vs 5h sleep to see how early cycles prioritize Deep N3 while cutting the final hours wipes out REM.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های علوم اعصاب، خواب و محور استرس",
+      en: "Neuroscience, sleep & stress physiology path and questions",
+    },
+  },
+  "clinical-trial-funnel": {
+    id: "clinical-trial-funnel",
+    title: { fa: "قیف ۴ مرحله‌ای کارآزمایی بالینی (فاز I تا IV)", en: "Clinical trial phases I–IV attrition funnel" },
+    caption: {
+      fa: "از ایمنی ۲۰ نفرهٔ فاز ۱ تا کارآزمایی تصادفی بزرگ فاز ۳ و پایش بازار فاز ۴ را با نرخ ریزش واقعی ببینید.",
+      en: "Inspect Phase I safety, Phase II signal, Phase III RCT approval, and Phase IV post-market surveillance.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های خواندن پژوهش‌های پزشکی و داروشناسی",
+      en: "Reading medical studies & clinical pharmacology paths and questions",
+    },
+  },
+  "oxygen-hemoglobin": {
+    id: "oxygen-hemoglobin",
+    title: { fa: "منحنی S-شکل اکسیژن-هموگلوبین و اثر بور (Bohr)", en: "Oxygen-hemoglobin dissociation curve & Bohr shift" },
+    caption: {
+      fa: "ببینید چگونه هموگلوبین در ریه اکسیژن را محکم می‌گیرد، در عضلهٔ فعال رها می‌کند و در ارتفاع ۳۵۰۰ متر افت SpO2 می‌یابد.",
+      en: "Toggle sea-level rest, active-muscle Bohr shift, and 3,500m altitude to see how SpO2 and oxygen unloading respond.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های تنفس، خون‌شناسی و طب کوهستان",
+      en: "Cardiorespiratory physiology, hematology & altitude medicine questions",
+    },
+  },
+  "visual-hierarchy": {
+    id: "visual-hierarchy",
+    title: { fa: "سلسله‌مراتب بصری، مقیاس و الگوی نگاه F-Pattern", en: "Visual hierarchy, scale & F-pattern scan" },
+    caption: {
+      fa: "چیدمان تخت بی‌نظم را با سلسله‌مراتب شفاف ۱ ← ۲ ← ۳ و نقشهٔ اسکن F-Pattern مقایسه کنید.",
+      en: "Compare a flat layout with clear 1 → 2 → 3 scale/contrast hierarchy and F-pattern eye scanning.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های مبانی طراحی بصری و ترکیب‌بندی",
+      en: "Visual design fundamentals & composition path and questions",
+    },
+  },
+  "grid-spacing-system": {
+    id: "grid-spacing-system",
+    title: { fa: "شبکهٔ ریسپانسیو ۱۲/۸/۴ ستونه و ریتم ۸ پیکسلی", en: "Responsive 12/8/4 column grids & 8pt spacing" },
+    caption: {
+      fa: "بین دسکتاپ، تبلت و موبایل جابه‌جا شوید تا انطباق ستون‌ها، گاتر و مقیاس ۸پیکسلی را زنده ببینید.",
+      en: "Switch between desktop, tablet, and mobile viewports to inspect column grids and 8pt spacing rhythm.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های سیستم دیزاین، شبکه و طراحی ریسپانسیو",
+      en: "Design systems, layout grids & responsive design paths and questions",
+    },
+  },
+  "typography-anatomy": {
+    id: "typography-anatomy",
+    title: { fa: "آناتومی تایپوگرافی: خط پایه، کرنینگ و Overshoot", en: "Typography anatomy, kerning & optical overshoot" },
+    caption: {
+      fa: "ارتفاع x-Height، اصلاح شکاف نوری حروف AV و علت بلندتر بودن حرف O نسبت به H را ببینید.",
+      en: "Toggle baseline/x-height guides, AV optical kerning, and why curved O extends past flat H.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های تایپوگرافی، صفحه‌آرایی و هنر حروف‌چینی",
+      en: "Typography, editorial systems & type foundry craft path and questions",
+    },
+  },
+  "color-contrast-wcag": {
+    id: "color-contrast-wcag",
+    title: { fa: "تعادل رنگ ۶۰-۳۰-۱۰ و سنجش کنتراست WCAG", en: "60-30-10 color balance & WCAG contrast" },
+    caption: {
+      fa: "نسبت رنگ ۶۰-۳۰-۱۰ را ببینید و خوانایی ۷٫۲:۱ استاندارد AA/AAA را با خطای ۲٫۱:۱ مقایسه کنید.",
+      en: "Explore 60-30-10 color proportions and compare passing 7.2:1 contrast against a failing 2.1:1 pair.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های تئوری رنگ OKLCH، دسترس‌پذیری و سیستم دیزاین",
+      en: "Color theory, WCAG accessibility & design token paths and questions",
+    },
+  },
+  "gestalt-principles": {
+    id: "gestalt-principles",
+    title: { fa: "اصول گشتالت: مجاورت، شباهت، بستار و شکل-زمینه", en: "Gestalt laws: proximity, similarity & closure" },
+    caption: {
+      fa: "ببینید مغز چطور بدون هیچ کادر اضافه‌ای با فاصله، شباهت و سایهٔ پس‌زمینه اطلاعات را گروه‌بندی می‌کند.",
+      en: "Switch between Proximity, Similarity, and Closure/Figure-Ground to see automatic perceptual grouping.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های ادراک بصری، ترکیب‌بندی و طراحی UX",
+      en: "Visual perception, composition & UX research paths and questions",
+    },
+  },
+  "ux-laws-fitts-hick": {
+    id: "ux-laws-fitts-hick",
+    title: { fa: "قوانین تعامل UX: قانون فیتس و قانون هیک", en: "UX interaction laws: Fitts's & Hick's laws" },
+    caption: {
+      fa: "سرعت لمس دکمهٔ ۴۸px در ناحیهٔ شست و تفاوت ۴ گزینهٔ منظم با ۱۶ گزینهٔ شلوغ را مقایسه کنید.",
+      en: "Compare 48px thumb-zone targets vs tiny corners (Fitts's Law) and 4 vs 16 options (Hick's Law).",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های طراحی تعامل (UI)، پژوهش UX و دسترس‌پذیری",
+      en: "UI interaction design, UX research & accessibility paths and questions",
+    },
+  },
+  "motion-easing-curves": {
+    id: "motion-easing-curves",
+    title: { fa: "منحنی‌های حرکت: خطی، Ease-Out و فیزیک فنر", en: "Motion easing curves: linear, ease-out & spring" },
+    caption: {
+      fa: "تفاوت حرکت خشک خطی را با ورود تیز Ease-Out و حرکت زنده و قابل‌توقف فیزیک فنر زنده مقایسه کنید.",
+      en: "Compare robotic linear motion against responsive ease-out curves and interruptible spring physics.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های موشن رابط کاربری و پروتوتایپینگ تعاملی",
+      en: "UI motion design, prototyping & branding paths and questions",
+    },
+  },
+  "architectural-section-light": {
+    id: "architectural-section-light",
+    title: { fa: "مقطع معماری اقلیمی: سایه‌بان، جرم حرارتی و بادگیر", en: "Passive architectural section, sun & Badgir" },
+    caption: {
+      fa: "زاویهٔ آفتاب تابستان و زمستان، گرمایش کف سنگی و تهویهٔ بدون برق بادگیر و کلرستوری را ببینید.",
+      en: "Toggle summer shading overhangs, winter passive thermal-mass heat, and Badgir + clerestory ventilation.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های معماری، طراحی صنعتی و خرد بومی",
+      en: "Architecture, vernacular passive design & spatial craft path and questions",
+    },
+  },
+  "unit-economics-ltv-cac": {
+    id: "unit-economics-ltv-cac",
+    title: { fa: "اقتصاد واحد: نسبت LTV به CAC و دورهٔ بازگشت", en: "Unit economics: LTV:CAC ratio & payback period" },
+    caption: {
+      fa: "کسب‌وکار سالم ۴:۱ با بازگشت ۹ماهه را با بازگشت کند ۲۶ماهه و مدل زیان‌ده ۰٫۸:۱ مقایسه کنید.",
+      en: "Compare scalable 4:1 unit economics (9m payback) against a 26m cash trap and underwater 0.8:1 acquisition.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های معیارهای SaaS، اقتصاد واحد و استراتژی کسب‌وکار",
+      en: "SaaS metrics, unit economics & business models paths and questions",
+    },
+  },
+  "funnel-vs-growth-loop": {
+    id: "funnel-vs-growth-loop",
+    title: { fa: "قیف خطی تبلیغاتی در برابر حلقهٔ رشد مرکب", en: "Linear paid funnel vs compounding growth loops" },
+    caption: {
+      fa: "تفاوت قیف خطیِ وابسته به بودجهٔ دائمی تبلیغات را با حلقه‌های رشد ویروسی و محتوایی/سئو ببینید.",
+      en: "Compare linear ad funnels that stop when spend stops against self-feeding viral and SEO content loops.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های بازاریابی، رشد محصول‌محور (PLG) و استراتژی پلتفرم",
+      en: "Growth marketing, PLG & marketplace strategy paths and questions",
+    },
+  },
+  "retention-cohort-curve": {
+    id: "retention-cohort-curve",
+    title: { fa: "منحنی ماندگاری کوهورت: سطل سوراخ، PMF و NRR خندان", en: "Cohort retention: leaky bucket, PMF & smiling NRR" },
+    caption: {
+      fa: "منحنیِ سقوط به صفر را با تثبیت ۳۸٪ تناسب محصول-بازار و منحنی خندان ۱۲۴٪ NRR مقایسه کنید.",
+      en: "Toggle between zero-PMF decay, a flattening 38% loyal core, and a 124% smiling expansion curve.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های کشف محصول، ماندگاری، ریزش و موفقیت مشتری",
+      en: "Product-market fit, cohort retention & customer success paths and questions",
+    },
+  },
+  "rice-prioritization": {
+    id: "rice-prioritization",
+    title: { fa: "اولویت‌بندی محصول با فرمول RICE", en: "RICE product prioritization scoring" },
+    caption: {
+      fa: "ببینید چگونه دسترسی، اثر، اطمینان و تلاش، بردهای سریع را از شرط‌بندی‌های سنگین و تلهٔ HiPPO تفکیک می‌کنند.",
+      en: "Inspect how Reach, Impact, Confidence, and Effort rank Quick Wins above heavy bets and HiPPO requests.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های مدیریت محصول، کشف و نقشهٔ راه",
+      en: "Product management, discovery & roadmapping path and questions",
+    },
+  },
+  "okr-cascade-alignment": {
+    id: "okr-cascade-alignment",
+    title: { fa: "هم‌راستایی OKR نتیجه‌محور در برابر کارخانهٔ ویژگی", en: "Outcome-driven OKR cascade vs feature factory" },
+    caption: {
+      fa: "تفاوت OKRهای مبتنی بر تغییر رفتار مشتری را با تیک‌زدن خروجی‌های بی‌اثر و هم‌راستایی دوطرفه ببینید.",
+      en: "Compare outcome-focused Key Results and bi-directional alignment against an output-only feature factory.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های عملیات، اجرای استراتژی و رهبری سازمانی",
+      en: "Operations, execution governance & organizational leadership paths and questions",
+    },
+  },
+  "cap-table-vesting-cliff": {
+    id: "cap-table-vesting-cliff",
+    title: { fa: "جدول سهام، وستینگ ۴ساله با کلیف ۱ساله و رقیق‌شدن", en: "Cap table dilution & 4-year vesting cliff" },
+    caption: {
+      fa: "مکانیزم کلیف یک‌ساله و تغییر درصد و ارزش دلاری سهام از تأسیس تا Seed و Series A را زنده ببینید.",
+      en: "Trace the 1-year cliff vesting step and how founder ownership % vs dollar value shifts through Seed and Series A.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های جذب سرمایه، SAFE، استخر سهام و ترم‌شیت",
+      en: "Startup fundraising, SAFEs, cap tables & term sheets path and questions",
+    },
+  },
+  "supply-chain-bullwhip": {
+    id: "supply-chain-bullwhip",
+    title: { fa: "اثر شلاقی زنجیرهٔ تأمین، همگام‌سازی POS و گلوگاه TOC", en: "Supply chain bullwhip effect, POS sync & TOC" },
+    caption: {
+      fa: "ببینید نوسان ۵٪ فروشگاه چطور به ۵۵٪ در کارخانه می‌رسد و اشتراک دادهٔ POS و تمرکز بر گلوگاه چطور مهارش می‌کند.",
+      en: "Toggle Bullwhip distortion, live POS demand sharing, and Theory of Constraints bottleneck focus.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های مدیریت ناب، زنجیرهٔ تأمین و تجارت بین‌الملل",
+      en: "Lean operations, supply chain & international trade paths and questions",
+    },
+  },
+  "negotiation-zopa-batna": {
+    id: "negotiation-zopa-batna",
+    title: { fa: "مذاکرهٔ اصولی: منطقهٔ توافق (ZOPA) و قدرت BATNA", en: "Principled negotiation: ZOPA overlap & BATNA shift" },
+    caption: {
+      fa: "بازهٔ هم‌پوشانی توافق، بن‌بست ZOPA منفی و اثر تقویت جایگزین فروشنده (BATNA) روی اهرم مذاکره را ببینید.",
+      en: "Compare positive ZOPA overlap, negative-ZOPA walk-away deadlocks, and how a stronger BATNA shifts leverage.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های فروش B2B، قیمت‌گذاری، مذاکره و قراردادهای تجاری",
+      en: "B2B sales, pricing, principled negotiation & commercial contracts paths and questions",
+    },
+  },
   none: {
     id: "none",
     title: { fa: "بدون انیمیشن", en: "No animation" },

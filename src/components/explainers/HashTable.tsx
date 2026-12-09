@@ -15,9 +15,9 @@ export function HashTableExplainer() {
     <svg viewBox="0 0 420 230" className="w-full" role="img">
       {/* keys */}
       <rect x="24" y="52" width="64" height="26" rx="8" fill="#12141f" stroke="#6366f1" />
-      <text x="56" y="70" textAnchor="middle" fill="#e2e8f0" fontSize="12">"cat"</text>
+      <text x="56" y="70" textAnchor="middle" fill="#e2e8f0" fontSize="12">{'"cat"'}</text>
       <rect x="24" y="120" width="64" height="26" rx="8" fill="#12141f" stroke="#c084fc" />
-      <text x="56" y="138" textAnchor="middle" fill="#e2e8f0" fontSize="12">"act"</text>
+      <text x="56" y="138" textAnchor="middle" fill="#e2e8f0" fontSize="12">{'"act"'}</text>
 
       {/* hash function */}
       <motion.circle

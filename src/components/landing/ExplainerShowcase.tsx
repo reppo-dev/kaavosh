@@ -1,61 +1,69 @@
-"use client";
-
-import { useTranslations } from "next-intl";
-import { motion } from "motion/react";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { useLocale, useTranslations } from "next-intl";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Link } from "@/i18n/navigation";
+import { Explainer } from "@/components/explainers/registry";
 import { ExplainerFrame } from "@/components/ui/ExplainerFrame";
-import { HttpRequestExplainer } from "@/components/explainers/HttpRequest";
-import { EventLoopExplainer } from "@/components/explainers/EventLoop";
-import { SqlJoinExplainer } from "@/components/explainers/SqlJoin";
+import { explainerMeta } from "@/data/explainers";
+import type { AccentToken, VisualKind } from "@/data/schema";
+import { pick, type Locale } from "@/lib/i18n-helpers";
+
+const SHOWCASE_ITEMS: { kind: VisualKind; accent: AccentToken }[] = [
+  { kind: "http-request", accent: "indigo" },
+  { kind: "event-loop", accent: "cyan" },
+  { kind: "embedded-io", accent: "amber" },
+];
 
 /**
- * EXPLAINER SHOWCASE — three live, code-drawn animations playing
- * right on the landing page. Consumed by: landing page.
+ * EXPLAINER SHOWCASE — live preview of 3 interactive vector explainers
+ * with a direct link to the complete 43-item Visual Explainers gallery.
  */
 export function ExplainerShowcase() {
   const t = useTranslations("landing.explainers");
-
-  const items = [
-    { node: <HttpRequestExplainer />, title: "HTTP", accent: "cyan" as const },
-    { node: <EventLoopExplainer />, title: "Event Loop", accent: "violet" as const },
-    { node: <SqlJoinExplainer />, title: "SQL JOIN", accent: "emerald" as const },
-  ];
+  const locale = useLocale() as Locale;
+  const Arrow = locale === "fa" ? ArrowLeft : ArrowRight;
 
   return (
-    <section className="relative overflow-x-clip py-16 sm:py-24 lg:py-32">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-1/2 h-72 -translate-y-1/2 bg-gradient-to-r from-indigo-600/10 via-transparent to-cyan-500/10 blur-3xl"
-      />
-      <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <SectionHeading eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
+    <section className="border-b border-line bg-subtle/40 py-20 sm:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold text-brand">{t("eyebrow")}</p>
+            <h2 className="font-editorial mt-2 text-balance text-2xl font-extrabold tracking-tight text-ink-main sm:text-4xl">
+              {t("title")}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
+              {t("subtitle")}
+            </p>
+          </div>
 
-        <div className="mt-10 grid gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item, i) => (
-            <motion.div
-              key={item.title}
-              initial={{ opacity: 0, y: 40, rotateX: 8 }}
-              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.8, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className="min-w-0 transition-transform duration-300 md:hover:-translate-y-1.5"
-            >
-              <ExplainerFrame title={item.title} accent={item.accent}>
-                {item.node}
-              </ExplainerFrame>
-            </motion.div>
-          ))}
+          <Link
+            href="/explainers"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand whitespace-nowrap hover:underline"
+          >
+            {t("viewAll")}
+            <Arrow className="size-4" />
+          </Link>
         </div>
 
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5, duration: 0.8 }}
-          className="mt-6 text-center font-mono text-xs text-white/35"
-        >
-          {t("live")}
-        </motion.p>
+        <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          {SHOWCASE_ITEMS.map(({ kind, accent }) => {
+            const meta = explainerMeta[kind];
+            return (
+              <div key={kind} className="flex flex-col">
+                <ExplainerFrame
+                  title={pick(meta.title, locale)}
+                  caption={pick(meta.usedIn, locale)}
+                  accent={accent}
+                >
+                  <Explainer kind={kind} />
+                </ExplainerFrame>
+                <p className="mt-3 text-xs leading-relaxed text-ink-muted">
+                  {pick(meta.caption, locale)}
+                </p>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

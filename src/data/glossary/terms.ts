@@ -38,11 +38,18 @@ import { moreAiTerms2 } from "./terms-more/ai-2";
 import { moreAiTerms3 } from "./terms-more/ai-3";
 import { moreAiTerms4 } from "./terms-more/ai-4";
 import { behavioralTerms } from "./terms-more/behavioral";
+import { behavioralTerms2 } from "./terms-more/behavioral-2";
+import { testingTerms } from "./terms-more/testing";
+import { dataEngineeringTerms } from "./terms-more/data-engineering";
+import { systemsGamedevTerms } from "./terms-more/systems-gamedev";
+import { missingCoreTerms2 } from "./terms-more/missing-core-2";
+import { web3EmbeddedTerms } from "./terms-more/web3-embedded";
+import { languagesEcosystemsTerms } from "./terms-more/languages-ecosystems";
 
 /**
  * DATA FILE — Glossary terms. Consumed by: /glossary searchable cards grid + inline term tooltips.
  * Structure: the 42 core terms below + per-category extension files in terms-more/.
- * Total coverage: 540 terms across 12 categories.
+ * Total coverage: 710 terms across 16 categories.
  */
 const coreGlossaryTerms: GlossaryTerm[] = [
   /* ── fundamentals ─────────────────────────────────────────────── */
@@ -690,4 +697,11 @@ export const glossaryTerms: GlossaryTerm[] = [
   ...moreAiTerms3,
   ...moreAiTerms4,
   ...behavioralTerms,
+  ...behavioralTerms2,
+  ...testingTerms,
+  ...dataEngineeringTerms,
+  ...systemsGamedevTerms,
+  ...missingCoreTerms2,
+  ...web3EmbeddedTerms,
+  ...languagesEcosystemsTerms,
 ];

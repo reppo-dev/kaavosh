@@ -21,7 +21,12 @@ export function toLocaleNumber(n: number, locale: Locale): string {
     : digits;
 }
 
+/** Locale-formatted number with grouping separators: 1908 → "۱٬۹۰۸" / "1,908". */
+export function formatNumber(n: number, locale: Locale): string {
+  return new Intl.NumberFormat(locale === "fa" ? "fa-IR" : "en-US").format(n);
+}
+
 /** Zero-padded stage number: 3 → "03" / "۰۳". */
 export function stageNumber(n: number, locale: Locale): string {
-  return toLocaleNumber(n, locale).padStart(locale === "fa" ? 4 : 2, "0");
+  return toLocaleNumber(n, locale).padStart(2, locale === "fa" ? "۰" : "0");
 }

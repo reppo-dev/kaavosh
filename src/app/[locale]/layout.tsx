@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
-import { Inter, Vazirmatn, Geist_Mono } from "next/font/google";
+import {
+  Fraunces,
+  Geist_Mono,
+  Plus_Jakarta_Sans,
+  Vazirmatn,
+} from "next/font/google";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { dirFor } from "@/lib/theme";
 import { site } from "@/data/site";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
+import { ThemeProvider, themeInitScript } from "@/components/layout/ThemeProvider";
+import { AppShell } from "@/components/layout/AppShell";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import "../globals.css";
 
 /**
- * LOCALE ROOT LAYOUT — sets language, direction (RTL for fa), fonts,
- * motion provider and the shared header/footer chrome.
- * Consumed by: every page under /[locale].
+ * LOCALE ROOT LAYOUT — sets language, direction (RTL for fa), editorial font stack,
+ * dual Light/Dark ThemeProvider (zero-FOUC), and the dual-mode AppShell.
  */
 
 const vazirmatn = Vazirmatn({
@@ -23,9 +27,15 @@ const vazirmatn = Vazirmatn({
   display: "swap",
 });
 
-const inter = Inter({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
@@ -45,13 +55,21 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const loc = locale === "fa" ? "fa" : "en";
   return {
     title: {
-      default: site.name[locale === "fa" ? "fa" : "en"] + " — " + site.tagline[locale === "fa" ? "fa" : "en"],
+      default: `${site.name[loc]} — ${site.tagline[loc]}`,
       template: "%s · Kaavosh",
     },
-    description: site.description[locale === "fa" ? "fa" : "en"],
-    keywords: ["kaavosh", "کاوش", "learning paths", "interview questions"],
+    description: site.description[loc],
+    keywords: [
+      "kaavosh",
+      "کاوش",
+      "knowledge atlas",
+      "glossary",
+      "learning paths",
+      "interview questions",
+    ],
   };
 }
 
@@ -70,16 +88,18 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={dirFor(locale)}
-      className={`${vazirmatn.variable} ${inter.variable} ${mono.variable} h-full overflow-x-clip antialiased`}
+      className={`${vazirmatn.variable} ${jakarta.variable} ${fraunces.variable} ${mono.variable} h-full overflow-x-clip antialiased`}
       suppressHydrationWarning
     >
-      <body className="flex min-h-full flex-col overflow-x-clip bg-ink text-[#eceef6]">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="flex min-h-full flex-col overflow-x-clip bg-canvas text-ink-main">
         <NextIntlClientProvider>
-          <ScrollProgress />
-          <div aria-hidden className="noise-layer pointer-events-none fixed inset-0 z-[70]" />
-          <Header />
-          <main className="min-w-0 flex-1 overflow-x-clip">{children}</main>
-          <Footer />
+          <ThemeProvider>
+            <ScrollProgress />
+            <AppShell>{children}</AppShell>
+          </ThemeProvider>
         </NextIntlClientProvider>
       </body>
     </html>

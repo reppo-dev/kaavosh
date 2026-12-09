@@ -1,24 +1,24 @@
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { LogoMark } from "@/components/layout/LogoMark";
 
 /**
- * 404 INSIDE A LOCALE — friendly, on-brand.
- * Consumed by: Next.js for any unmatched route under /[locale].
+ * 404 INSIDE A LOCALE — clean editorial not-found state for Light & Dark themes.
  */
 export default async function NotFound() {
   const t = await getTranslations("notFound");
 
   return (
-    <div className="relative flex min-h-[70svh] flex-col items-center justify-center gap-6 px-4 text-center">
-      <div aria-hidden className="grid-bg absolute inset-0" />
-      <LogoMark className="relative size-14 animate-float" />
-      <p className="relative font-mono text-6xl font-extrabold text-gradient">404</p>
-      <h1 className="relative text-2xl font-extrabold">{t("title")}</h1>
-      <p className="relative max-w-md text-sm text-white/55">{t("subtitle")}</p>
+    <div className="relative flex min-h-[70svh] flex-col items-center justify-center gap-5 px-4 text-center">
+      <LogoMark className="size-12" />
+      <p className="font-mono text-5xl font-extrabold text-brand tabular-nums">404</p>
+      <h1 className="font-editorial text-2xl font-bold text-ink-main sm:text-3xl">
+        {t("title")}
+      </h1>
+      <p className="max-w-md text-sm leading-relaxed text-ink-body">{t("subtitle")}</p>
       <Link
         href="/"
-        className="relative inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-500 px-6 py-3 text-sm font-bold text-white transition hover:shadow-[0_0_40px_-8px_rgba(99,102,241,0.7)]"
+        className="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:opacity-95"
       >
         {t("cta")}
       </Link>

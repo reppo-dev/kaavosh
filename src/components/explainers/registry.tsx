@@ -35,6 +35,54 @@ import { WidgetTreeExplainer } from "./WidgetTree";
 import { HeapSiftExplainer } from "./HeapSift";
 import { SqlQueryExplainer } from "./SqlQuery";
 import { ArrayOpsExplainer } from "./ArrayOps";
+import { TestPyramidExplainer } from "./TestPyramid";
+import { EtlPipelineExplainer } from "./EtlPipeline";
+import { OsMemoryExplainer } from "./OsMemory";
+import { GameLoopExplainer } from "./GameLoop";
+import { MessageQueueExplainer } from "./MessageQueue";
+import { RagPipelineExplainer } from "./RagPipeline";
+import { EmbeddedIoExplainer } from "./EmbeddedIo";
+import { BlockchainConsensusExplainer } from "./BlockchainConsensus";
+import { FootballHalfSpaceExplainer } from "./sports/FootballHalfSpace";
+import { TrainingZonesExplainer } from "./sports/TrainingZones";
+import { ProgressiveOverloadExplainer } from "./sports/ProgressiveOverload";
+import { BasketballPickRollExplainer } from "./sports/BasketballPickRoll";
+import { CurlingHouseHammerExplainer } from "./sports/CurlingHouseHammer";
+import { FencingPriorityExplainer } from "./sports/FencingPriority";
+import { F1UndercutDrsExplainer } from "./sports/F1UndercutDrs";
+import { ClimbingGradesEnergyExplainer } from "./sports/ClimbingGradesEnergy";
+import { CompoundInterestExplainer } from "./finance/CompoundInterest";
+import { ThreeStatementsExplainer } from "./finance/ThreeStatements";
+import { YieldCurveExplainer } from "./finance/YieldCurve";
+import { BondPriceYieldExplainer } from "./finance/BondPriceYield";
+import { RiskReturnFrontierExplainer } from "./finance/RiskReturnFrontier";
+import { OptionPayoffExplainer } from "./finance/OptionPayoff";
+import { CentralBankTransmissionExplainer } from "./finance/CentralBankTransmission";
+import { ValuationMultiplesExplainer } from "./finance/ValuationMultiples";
+import { DrugHalfLifeExplainer } from "./medicine/DrugHalfLife";
+import { ImmuneResponseExplainer } from "./medicine/ImmuneResponse";
+import { DiagnosticMatrixExplainer } from "./medicine/DiagnosticMatrix";
+import { CardiacCycleExplainer } from "./medicine/CardiacCycle";
+import { GlucoseInsulinCurveExplainer } from "./medicine/GlucoseInsulinCurve";
+import { SleepArchitectureExplainer } from "./medicine/SleepArchitecture";
+import { ClinicalTrialFunnelExplainer } from "./medicine/ClinicalTrialFunnel";
+import { OxygenHemoglobinExplainer } from "./medicine/OxygenHemoglobin";
+import { VisualHierarchyExplainer } from "./design/VisualHierarchy";
+import { GridSpacingSystemExplainer } from "./design/GridSpacingSystem";
+import { TypographyAnatomyExplainer } from "./design/TypographyAnatomy";
+import { ColorContrastWcagExplainer } from "./design/ColorContrastWcag";
+import { GestaltPrinciplesExplainer } from "./design/GestaltPrinciples";
+import { UxLawsFittsHickExplainer } from "./design/UxLawsFittsHick";
+import { MotionEasingCurvesExplainer } from "./design/MotionEasingCurves";
+import { ArchitecturalSectionLightExplainer } from "./design/ArchitecturalSectionLight";
+import { UnitEconomicsLtvCacExplainer } from "./business/UnitEconomicsLtvCac";
+import { FunnelVsGrowthLoopExplainer } from "./business/FunnelVsGrowthLoop";
+import { RetentionCohortCurveExplainer } from "./business/RetentionCohortCurve";
+import { RicePrioritizationExplainer } from "./business/RicePrioritization";
+import { OkrCascadeAlignmentExplainer } from "./business/OkrCascadeAlignment";
+import { CapTableVestingCliffExplainer } from "./business/CapTableVestingCliff";
+import { SupplyChainBullwhipExplainer } from "./business/SupplyChainBullwhip";
+import { NegotiationZopaBatnaExplainer } from "./business/NegotiationZopaBatna";
 
 export const explainerRegistry: Record<VisualKind, React.ComponentType | null> = {
   "http-request": HttpRequestExplainer,
@@ -72,6 +120,54 @@ export const explainerRegistry: Record<VisualKind, React.ComponentType | null> =
   "sql-query": SqlQueryExplainer,
   "heap-sift": HeapSiftExplainer,
   "array-ops": ArrayOpsExplainer,
+  "test-pyramid": TestPyramidExplainer,
+  "etl-pipeline": EtlPipelineExplainer,
+  "os-memory": OsMemoryExplainer,
+  "game-loop": GameLoopExplainer,
+  "message-queue": MessageQueueExplainer,
+  "rag-pipeline": RagPipelineExplainer,
+  "embedded-io": EmbeddedIoExplainer,
+  "blockchain-consensus": BlockchainConsensusExplainer,
+  "football-half-space": FootballHalfSpaceExplainer,
+  "training-zones": TrainingZonesExplainer,
+  "progressive-overload": ProgressiveOverloadExplainer,
+  "basketball-pick-roll": BasketballPickRollExplainer,
+  "curling-house-hammer": CurlingHouseHammerExplainer,
+  "fencing-priority": FencingPriorityExplainer,
+  "f1-undercut-drs": F1UndercutDrsExplainer,
+  "climbing-grades-energy": ClimbingGradesEnergyExplainer,
+  "compound-interest": CompoundInterestExplainer,
+  "three-statements": ThreeStatementsExplainer,
+  "yield-curve": YieldCurveExplainer,
+  "bond-price-yield": BondPriceYieldExplainer,
+  "risk-return-frontier": RiskReturnFrontierExplainer,
+  "option-payoff": OptionPayoffExplainer,
+  "central-bank-transmission": CentralBankTransmissionExplainer,
+  "valuation-multiples": ValuationMultiplesExplainer,
+  "drug-half-life": DrugHalfLifeExplainer,
+  "immune-response": ImmuneResponseExplainer,
+  "diagnostic-matrix": DiagnosticMatrixExplainer,
+  "cardiac-cycle": CardiacCycleExplainer,
+  "glucose-insulin-curve": GlucoseInsulinCurveExplainer,
+  "sleep-architecture": SleepArchitectureExplainer,
+  "clinical-trial-funnel": ClinicalTrialFunnelExplainer,
+  "oxygen-hemoglobin": OxygenHemoglobinExplainer,
+  "visual-hierarchy": VisualHierarchyExplainer,
+  "grid-spacing-system": GridSpacingSystemExplainer,
+  "typography-anatomy": TypographyAnatomyExplainer,
+  "color-contrast-wcag": ColorContrastWcagExplainer,
+  "gestalt-principles": GestaltPrinciplesExplainer,
+  "ux-laws-fitts-hick": UxLawsFittsHickExplainer,
+  "motion-easing-curves": MotionEasingCurvesExplainer,
+  "architectural-section-light": ArchitecturalSectionLightExplainer,
+  "unit-economics-ltv-cac": UnitEconomicsLtvCacExplainer,
+  "funnel-vs-growth-loop": FunnelVsGrowthLoopExplainer,
+  "retention-cohort-curve": RetentionCohortCurveExplainer,
+  "rice-prioritization": RicePrioritizationExplainer,
+  "okr-cascade-alignment": OkrCascadeAlignmentExplainer,
+  "cap-table-vesting-cliff": CapTableVestingCliffExplainer,
+  "supply-chain-bullwhip": SupplyChainBullwhipExplainer,
+  "negotiation-zopa-batna": NegotiationZopaBatnaExplainer,
   none: null,
 };
 

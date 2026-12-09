@@ -1,21 +1,51 @@
 import type { InterviewField, InterviewQuestion } from "../schema";
+import { glossaryTerms } from "../glossary";
 import { frontendInterview } from "./frontend";
 import { backendInterview } from "./backend";
 import { devopsInterview } from "./devops-cloud";
 import { aiMlInterview } from "./ai-ml";
 import { cybersecurityInterview } from "./cybersecurity";
+import { qaTestingInterview } from "./qa-testing";
+import { dataEngineeringInterview } from "./data-engineering";
+import { systemsOsInterview } from "./systems-os";
+import { gameDevInterview } from "./game-dev";
+import { embeddedIotInterview } from "./embedded-iot";
+import { blockchainWeb3Interview } from "./blockchain-web3";
+import { pythonInterview } from "./python";
+import { golangInterview } from "./golang";
+import { javaSpringInterview } from "./java-spring";
+import { csharpDotnetInterview } from "./csharp-dotnet";
+import {
+  extraCybersecurityQuestions,
+  extraFrontendQuestions,
+  extraDevopsQuestions,
+} from "./extra-existing-1";
+import {
+  extraBackendQuestions,
+  extraAiMlQuestions,
+  extraSystemDesignQuestions,
+  extraMobileQuestions,
+} from "./extra-existing-2";
+import {
+  extraQaTestingQuestions,
+  extraDataEngineeringQuestions,
+} from "./deepen-new-1";
+import {
+  extraSystemsOsQuestions,
+  extraGameDevQuestions,
+} from "./deepen-new-2";
 
 /**
  * DATA FILE — Interview fields registry. Consumed by: /interview hub page,
  * /interview/[field] pages (generateStaticParams), landing page stats.
  *
  * Two layers:
- *  1. Curated bilingual fields — hand-written questions with step-by-step fa/en answers.
- *  2. The import bank (src/data/interview-bank/*.json): every question extracted,
- *     deduped, categorized and difficulty-sorted from the cloned open-source repos
- *     (greatfrontend, sudheerj, Devinterview-io ×69, system-design-primer,
+ *  1. Curated bilingual fields — hand-written questions with step-by-step fa/en answers,
+ *     follow-ups, and verified sources (plus dedicated expansions filling topical gaps).
+ *  2. The import bank (src/data/interview-bank/*.json): questions extracted,
+ *     deduped, categorized and difficulty-sorted from open-source repos
+ *     (greatfrontend, sudheerj, Devinterview-io, system-design-primer,
  *     tech-interview-handbook). Persian translations live in fa-bank/<slug>.json.
- *     Rebuild: node scripts/build-interview-bank.mjs
  */
 import bankJsJson from "../interview-bank/javascript.json";
 import bankReactJson from "../interview-bank/react.json";
@@ -63,6 +93,30 @@ const curatedBySlug: Record<string, InterviewField> = {
   "devops-cloud": devopsInterview,
   "ai-ml": aiMlInterview,
   cybersecurity: cybersecurityInterview,
+  "qa-testing": qaTestingInterview,
+  "data-engineering": dataEngineeringInterview,
+  "systems-os": systemsOsInterview,
+  "game-dev": gameDevInterview,
+  "embedded-iot": embeddedIotInterview,
+  "blockchain-web3": blockchainWeb3Interview,
+  python: pythonInterview,
+  golang: golangInterview,
+  "java-spring": javaSpringInterview,
+  "csharp-dotnet": csharpDotnetInterview,
+};
+
+const extraCuratedBySlug: Record<string, InterviewQuestion[]> = {
+  cybersecurity: extraCybersecurityQuestions,
+  frontend: extraFrontendQuestions,
+  "devops-cloud": extraDevopsQuestions,
+  backend: extraBackendQuestions,
+  "ai-ml": extraAiMlQuestions,
+  "system-design": extraSystemDesignQuestions,
+  mobile: extraMobileQuestions,
+  "qa-testing": extraQaTestingQuestions,
+  "data-engineering": extraDataEngineeringQuestions,
+  "systems-os": extraSystemsOsQuestions,
+  "game-dev": extraGameDevQuestions,
 };
 
 const RANK = { junior: 0, mid: 1, senior: 2 } as const;
@@ -111,14 +165,72 @@ function applyFa(slug: string, qs: InterviewQuestion[]): InterviewQuestion[] {
   });
 }
 
+function dedupeQuestions(qs: InterviewQuestion[]): InterviewQuestion[] {
+  const seen = new Set<string>();
+  const out: InterviewQuestion[] = [];
+  for (const q of qs) {
+    const k = normKey(q.question.en);
+    if (seen.has(k)) continue;
+    seen.add(k);
+    out.push(q);
+  }
+  return out;
+}
+
+function escapeRegex(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+const vocabMatchers = glossaryTerms
+  .map((g) => {
+    const candidates = new Set<string>();
+    const main = g.term.replace(/\s*\([^)]*\)/g, "").trim();
+    if (main.length >= 3) candidates.add(main);
+    const paren = g.term.match(/\(([^)]+)\)/)?.[1]?.trim();
+    if (paren && paren.length >= 3) candidates.add(paren);
+    for (const part of main.split(/\s+(?:vs|&)\s+/i)) {
+      if (part.trim().length >= 4) candidates.add(part.trim());
+    }
+    const regexes = [...candidates].map(
+      (c) => new RegExp(`(?<![a-z0-9])${escapeRegex(c)}(?![a-z0-9])`, "i"),
+    );
+    return { term: g.term, weight: main.length, regexes };
+  })
+  .sort((a, b) => b.weight - a.weight);
+
+function enrichVocab(qs: InterviewQuestion[]): InterviewQuestion[] {
+  return qs.map((q) => {
+    if (q.vocab && q.vocab.length > 0) return q;
+    const haystack = `${q.question.en} ${q.quickAnswer.en} ${q.tags.join(" ")}`;
+    const matched: string[] = [];
+    for (const m of vocabMatchers) {
+      if (m.regexes.some((rx) => rx.test(haystack))) {
+        matched.push(m.term);
+        if (matched.length >= 4) break;
+      }
+    }
+    return matched.length > 0 ? { ...q, vocab: matched } : q;
+  });
+}
+
 const SLUG_ORDER = [
   "frontend",
   "backend",
   "javascript",
   "react",
+  "python",
+  "golang",
+  "java-spring",
+  "csharp-dotnet",
   "devops-cloud",
   "cybersecurity",
   "ai-ml",
+  "data-engineering",
+  "qa-testing",
+  "systems-os",
+  "embedded-iot",
+  "blockchain-web3",
+  "game-dev",
   "system-design",
   "algorithms",
   "mobile",
@@ -127,16 +239,20 @@ const SLUG_ORDER = [
 
 export const interviewFields: InterviewField[] = SLUG_ORDER.map((slug) => {
   const curated = curatedBySlug[slug];
+  const extra = extraCuratedBySlug[slug] ?? [];
   const bank = bankBySlug[slug];
   const meta = (curated ?? bank.meta) as Omit<InterviewField, "questions">;
   return {
     ...meta,
     slug,
-    questions: byDifficulty(
-      applyFa(slug, [
-        ...(curated?.questions ?? []),
-        ...(bank?.questions ?? []),
-      ]),
+    questions: enrichVocab(
+      byDifficulty(
+        dedupeQuestions([
+          ...(curated?.questions ?? []),
+          ...extra,
+          ...applyFa(slug, bank?.questions ?? []),
+        ]),
+      ),
     ),
   };
 });
