@@ -2,7 +2,7 @@
   "meta": {
     "title": "Kaavosh — An atlas to speak, understand, and learn any field",
     "description": "A bilingual knowledge atlas for entering any discipline from zero: plain-language glossaries with everyday analogies, step-by-step roadmaps, real-world Q&A, and visual explainers.",
-    "keywords": "knowledge atlas, jargon glossary, learning paths, interview prep, programming, sports, finance, medicine, design, business"
+    "keywords": "knowledge atlas, jargon glossary, learning paths, interview prep, programming, sports, finance, medicine, design, business, culinary, specialty coffee"
   },
   "nav": {
     "home": "Home",
@@ -32,7 +32,7 @@
     "upcomingBadge": "Planned",
     "preferences": "Appearance",
     "searchPlaceholder": "Search terms, paths, domains, and Q&A tracks…",
-    "searchEmpty": "Type to search across every live domain (Programming, Sports, Finance, Medicine, Design, Business, and the full 9-domain directory).",
+    "searchEmpty": "Type to search across every live domain (Programming, Sports, Finance, Medicine, Design, Business, Culinary, and the full 9-domain directory).",
     "searchNoMatch": "No matches found — try a shorter keyword.",
     "groupDomains": "Knowledge domains",
     "groupPaths": "Learning paths",
@@ -84,7 +84,7 @@
     "titleLine1": "Speak the language",
     "titleLine2": "of any field like",
     "titleLine3": "an insider.",
-    "subtitle": "Whether you know nothing about a discipline yet — from programming and business to sports, finance, medicine, and design — Kaavosh breaks down insider jargon, step-by-step roadmaps, real questions, and visual models.",
+    "subtitle": "Whether you know nothing about a discipline yet — from programming and business to sports, finance, medicine, design, and culinary craft — Kaavosh breaks down insider jargon, step-by-step roadmaps, real questions, and visual models.",
     "ctaPrimary": "Explore the Domain Atlas",
     "ctaSecondary": "Open live Programming domain",
     "translatorLabel": "Live preview — Insider language translator",
@@ -96,7 +96,7 @@
     "domains": {
       "eyebrow": "The Domain Atlas",
       "title": "Live encyclopedic domains & the full atlas ahead",
-      "subtitle": "Programming, Sports, Finance, Medicine, Design, and Business are 100% live today across all four pillars; Culinary, Music, and Engineering plug straight into this shared architecture next.",
+      "subtitle": "Programming, Sports, Finance, Medicine, Design, Business, and Culinary are 100% live today across all four pillars; Music and Engineering plug straight into this shared architecture next.",
       "activeLabel": "Live domain",
       "upcomingTitle": "Upcoming domains in the directory",
       "upcomingSubtitle": "Open any upcoming domain to preview real insider vocabulary and its planned four-pillar syllabus — zero empty pages.",
@@ -139,7 +139,7 @@
     },
     "cta": {
       "title": "Start with the words, or step straight into a roadmap",
-      "subtitle": "Enter a live domain workspace (Programming, Sports, Finance, Medicine, Design, or Business) with the persistent sidebar, or explore the upcoming domain directory.",
+      "subtitle": "Enter a live domain workspace (Programming, Sports, Finance, Medicine, Design, Business, or Culinary) with the persistent sidebar, or explore the upcoming domain directory.",
       "button": "Open the workspace"
     }
   },

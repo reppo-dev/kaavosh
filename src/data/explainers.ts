@@ -1002,6 +1002,102 @@ export const explainerMeta: Record<VisualKind, ExplainerMeta> = {
       en: "B2B sales, pricing, principled negotiation & commercial contracts paths and questions",
     },
   },
+  "maillard-heat-zones": {
+    id: "maillard-heat-zones",
+    title: { fa: "نردبان دما: از بخار ۱۰۰°C تا مایارد، کارامل و سوختن", en: "Thermal cooking ladder: Steaming vs Maillard vs Caramel" },
+    caption: {
+      fa: "ببینید چرا رطوبت دما را روی ۱۰۰ درجه قفل می‌کند و سطح خشک چطور واکنش مایارد (۱۵۵°C) و کارامل را روشن می‌سازد.",
+      en: "See how surface moisture caps pans at 100°C and why dry surfaces unlock 155°C Maillard browning and caramelization.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های کنترل حرارت، سیر معکوس و آشپزی ایرانی",
+      en: "Heat control, reverse searing & Persian tahdig paths and questions",
+    },
+  },
+  "emulsion-stability": {
+    id: "emulsion-stability",
+    title: { fa: "فیزیک امولسیون و نجات ۶۰ ثانیه‌ای سس بُریده", en: "Emulsion stability & 60-second broken sauce rescue" },
+    caption: {
+      fa: "سس بُریده، لایهٔ محافظ امولسیفایر (زرده/خردل/نشاسته) و روش بازسازی امولسیون با یک قاشق آب گرم را ببینید.",
+      en: "Compare coalesced split oil, emulsifier-coated micro-droplets, and rescuing broken sauces drop by drop.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های سس‌ها، وینیگرت، هولندیز، گاناش و هیدروکلوئیدها",
+      en: "Sauces, vinaigrettes, hollandaise, ganache & hydrocolloid tracks",
+    },
+  },
+  "salt-fat-acid-heat": {
+    id: "salt-fat-acid-heat",
+    title: { fa: "ماتریس تعادل طعم: نمک، چربی، اسید و اومامی", en: "Palate balance equalizer: Salt, Fat, Acid & Umami" },
+    caption: {
+      fa: "تشخیص فوری غذای تخت، سنگین یا بیش‌ازحد ترش و انتخاب دقیق‌ترین اصلاح طعمی پیش از سرو.",
+      en: "Diagnose flat, heavy, or overly sharp dishes live and see which seasoning lever restores restaurant balance.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های معماری طعم، هم‌افزایی اومامی و خورشت‌ها",
+      en: "Flavor architecture, umami synergy & global stews paths and questions",
+    },
+  },
+  "gluten-hydration-fermentation": {
+    id: "gluten-hydration-fermentation",
+    title: { fa: "تشخیص مغز نان خمیرترش: هیدراتاسیون و تخمیر", en: "Sourdough crumb diagnostics: Hydration & fermentation" },
+    caption: {
+      fa: "مقایسهٔ بافت ۶۰٪ و ۷۵٪ هیدراتاسیون و تشخیص فوری آندرپروف (Fool's Crumb) از اورپروف روی برش نان.",
+      en: "Compare 60% tight vs 75% open crumb and read under-proofed tunneling versus over-proofed flat loaves.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های نانوایی آرتیزان، خمیرترش و درصد نانوایی",
+      en: "Artisan baking, sourdough & baker's percentage paths and questions",
+    },
+  },
+  "coffee-extraction-chart": {
+    id: "coffee-extraction-chart",
+    title: { fa: "نمودار کنترل دم‌آوری قهوه (EY% در برابر TDS%)", en: "SCA Coffee Brewing Control Chart (EY% vs TDS%)" },
+    caption: {
+      fa: "تفکیک غلظت (TDS) از کیفیت عصاره‌گیری (۱۸–۲۲٪) و دلیل اینکه یک قهوه می‌تواند هم‌زمان رقیق ولی تلخ باشد.",
+      en: "Separate cup strength (TDS) from extraction balance (18–22% EY) and inspect how grind size and ratio move your cup.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های علم عصاره‌گیری، دمی V60 و بای‌پس",
+      en: "Pour-over extraction science, SCA chart & bypass brewing tracks",
+    },
+  },
+  "espresso-dial-in": {
+    id: "espresso-dial-in",
+    title: { fa: "شبیه‌ساز پاک اسپرسو، کانال‌زنی و دایل‌این", en: "Espresso puck flow, channeling & dial-in simulator" },
+    caption: {
+      fa: "مقایسهٔ شات سریع ۱۵ ثانیه‌ای، شکاف کانال‌زنی (ترش+گس هم‌زمان)، جریان عسلی ۲۸ ثانیه‌ای و شات خفه‌شده.",
+      en: "Inspect coarse gushing, puck channeling cracks, balanced 28-second honey flow, and choked over-fine drips.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های عیب‌یابی اسپرسو، WDT و پروفایل فشار",
+      en: "Espresso troubleshooting, puck prep & pressure profiling tracks",
+    },
+  },
+  "coffee-roast-curve": {
+    id: "coffee-roast-curve",
+    title: { fa: "منحنی رُست قهوه: فاز مایارد، ترک اول، RoR و DTR", en: "Coffee roast curve: Drying, Maillard, First Crack & RoR" },
+    caption: {
+      fa: "مقایسهٔ رُست فیلتر لایت (۱۵٪ DTR)، اسپرسو مدیوم (۱۹٪) و عیب سقوط نرخ صعود دما (RoR Crash / Baked).",
+      en: "Compare light filter (15% DTR), medium espresso (19% DTR), and flat 'baked' roasts caused by an RoR crash.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های زراعت، فرآوری و علم رُست قهوهٔ تخصصی",
+      en: "Specialty coffee origins, processing & roast science paths and questions",
+    },
+  },
+  "food-safety-danger-zone": {
+    id: "food-safety-danger-zone",
+    title: { fa: "دماسنج ایمنی غذا: منطقهٔ خطر و پاستوریزاسیون", en: "Food safety thermometer: Danger zone & pasteurization" },
+    caption: {
+      fa: "بازهٔ خطر ۴–۶۰°C (قانون ۲ ساعت)، نگهداری سرد زیر ۴°C و منحنی دما-زمان پاستوریزاسیون سو-وید در برابر ایمنی فوری ۷۴°C.",
+      en: "Compare cold holding (<4°C), the 4–60°C danger zone, 65°C time-temp pasteurization, and instant 74°C poultry safety.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های ایمنی غذا، سو-وید، تخمیر و HACCP",
+      en: "Food safety, sous vide, preservation & HACCP paths and questions",
+    },
+  },
   none: {
     id: "none",
     title: { fa: "بدون انیمیشن", en: "No animation" },

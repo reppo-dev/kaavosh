@@ -122,7 +122,17 @@ export type IconName =
   | 'truck'
   | 'git-branch'
   | 'lightbulb'
-  | 'shield-check';
+  | 'shield-check'
+  | 'coffee'
+  | 'chef-hat'
+  | 'soup'
+  | 'wheat'
+  | 'droplets'
+  | 'clock'
+  | 'bean'
+  | 'leaf'
+  | 'egg'
+  | 'wine';
 
 /** Which built-in animated explainer (pure SVG/CSS, no video files) a stage/question uses. */
 export type VisualKind =
@@ -209,6 +219,14 @@ export type VisualKind =
   | 'cap-table-vesting-cliff'
   | 'supply-chain-bullwhip'
   | 'negotiation-zopa-batna'
+  | 'maillard-heat-zones'
+  | 'emulsion-stability'
+  | 'salt-fat-acid-heat'
+  | 'gluten-hydration-fermentation'
+  | 'coffee-extraction-chart'
+  | 'espresso-dial-in'
+  | 'coffee-roast-curve'
+  | 'food-safety-danger-zone'
   | 'none';
 
 /* ───────────────────────────── Learning Paths ───────────────────────────── */

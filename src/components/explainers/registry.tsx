@@ -83,6 +83,14 @@ import { OkrCascadeAlignmentExplainer } from "./business/OkrCascadeAlignment";
 import { CapTableVestingCliffExplainer } from "./business/CapTableVestingCliff";
 import { SupplyChainBullwhipExplainer } from "./business/SupplyChainBullwhip";
 import { NegotiationZopaBatnaExplainer } from "./business/NegotiationZopaBatna";
+import { MaillardHeatZonesExplainer } from "./culinary/MaillardHeatZones";
+import { EmulsionStabilityExplainer } from "./culinary/EmulsionStability";
+import { FlavorBalanceMatrixExplainer } from "./culinary/FlavorBalanceMatrix";
+import { SourdoughHydrationGlutenExplainer } from "./culinary/SourdoughHydrationGluten";
+import { CoffeeExtractionChartExplainer } from "./culinary/CoffeeExtractionChart";
+import { EspressoDialInExplainer } from "./culinary/EspressoDialIn";
+import { CoffeeRoastCurveExplainer } from "./culinary/CoffeeRoastCurve";
+import { FoodSafetyTempZonesExplainer } from "./culinary/FoodSafetyTempZones";
 
 export const explainerRegistry: Record<VisualKind, React.ComponentType | null> = {
   "http-request": HttpRequestExplainer,
@@ -168,6 +176,14 @@ export const explainerRegistry: Record<VisualKind, React.ComponentType | null> =
   "cap-table-vesting-cliff": CapTableVestingCliffExplainer,
   "supply-chain-bullwhip": SupplyChainBullwhipExplainer,
   "negotiation-zopa-batna": NegotiationZopaBatnaExplainer,
+  "maillard-heat-zones": MaillardHeatZonesExplainer,
+  "emulsion-stability": EmulsionStabilityExplainer,
+  "salt-fat-acid-heat": FlavorBalanceMatrixExplainer,
+  "gluten-hydration-fermentation": SourdoughHydrationGlutenExplainer,
+  "coffee-extraction-chart": CoffeeExtractionChartExplainer,
+  "espresso-dial-in": EspressoDialInExplainer,
+  "coffee-roast-curve": CoffeeRoastCurveExplainer,
+  "food-safety-danger-zone": FoodSafetyTempZonesExplainer,
   none: null,
 };
 

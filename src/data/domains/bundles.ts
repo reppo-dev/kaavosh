@@ -13,6 +13,7 @@ import { financeBundle } from "../finance";
 import { medicineBundle } from "../medicine";
 import { designBundle } from "../design";
 import { businessBundle } from "../business";
+import { culinaryBundle } from "../culinary";
 
 /**
  * DATA FILE — Domain-Scoped Content Bundle Registry.
@@ -128,6 +129,7 @@ export const domainBundles: Record<string, DomainContentBundle> = {
   medicine: medicineBundle,
   design: designBundle,
   business: businessBundle,
+  culinary: culinaryBundle,
 };
 
 export function getDomainBundle(slug: string): DomainContentBundle | undefined {

@@ -5,6 +5,7 @@ import { financeBundle } from "../finance";
 import { medicineBundle } from "../medicine";
 import { designBundle } from "../design";
 import { businessBundle } from "../business";
+import { culinaryBundle } from "../culinary";
 
 /**
  * DATA FILE — Universal Multi-Domain Registry.
@@ -30,6 +31,7 @@ const financeMetrics = getBundleMetrics(financeBundle);
 const medicineMetrics = getBundleMetrics(medicineBundle);
 const designMetrics = getBundleMetrics(designBundle);
 const businessMetrics = getBundleMetrics(businessBundle);
+const culinaryMetrics = getBundleMetrics(culinaryBundle);
 
 export const knowledgeDomains: KnowledgeDomain[] = [
   {
@@ -835,7 +837,7 @@ export const knowledgeDomains: KnowledgeDomain[] = [
   },
   {
     slug: "culinary",
-    status: "upcoming",
+    status: "live",
     cluster: "lifestyle",
     icon: "utensils",
     accent: "amber",
@@ -845,22 +847,24 @@ export const knowledgeDomains: KnowledgeDomain[] = [
     },
     shortTitle: { fa: "آشپزی و قهوه", en: "Culinary" },
     tagline: {
-      fa: "بفهمید سرآشپزها و باریستاها پشت اصطلاحات پخت، بافت و عصاره‌گیری دقیقاً از چه صحبت می‌کنند",
-      en: "Understand the science and kitchen language behind cooking techniques and specialty coffee",
+      fa: "بفهمید سرآشپزها، نانواها و باریستاها پشت اصطلاحات حرارت، تخمیر و عصاره‌گیری دقیقاً از چه صحبت می‌کنند",
+      en: "Understand the food science, kitchen craft, and specialty coffee language behind great cooking and brewing",
     },
     description: {
-      fa: "به‌جای حفظ‌کردن طوطی‌وار دستورها، زبان تکنیک‌ها (واکنش مایارد، امولسیون، کنترل دما و عصاره‌گیری قهوه) را یاد بگیرید.",
-      en: "Move beyond memorizing recipes by learning how chefs and baristas think about heat, emulsions, seasoning balance, and coffee extraction.",
+      fa: "به‌جای حفظ‌کردن طوطی‌وار دستورها، زبان تکنیک‌ها را یاد بگیرید: ۲۱۸ واژهٔ آشپزی، نانوایی، تخمیر و قهوهٔ تخصصی، ۸ مسیر یادگیری مرحله‌به‌مرحله، ۱۲۰ سوال عیب‌یابی واقعی و ۸ تصویرسازی تعاملی.",
+      en: "Move beyond memorizing recipes: 218 culinary, baking, fermentation, and specialty coffee terms, 8 step-by-step learning paths, 120 real troubleshooting questions, and 8 interactive visual explainers.",
     },
     audience: {
-      fa: "علاقه‌مندان آشپزی خانگی، باریستاهای تازه‌کار و هرکسی که می‌خواهد «چرایی» طعم‌ها را بفهمد.",
-      en: "Home cooks, aspiring baristas, and curious eaters wanting to understand why techniques work.",
+      fa: "آشپزان خانگی، باریستاها و علاقه‌مندان قهوهٔ تخصصی، نانواهای خمیرترش و هرکسی که می‌خواهد «چرایی» طعم و بافت را بفهمد.",
+      en: "Home cooks, aspiring baristas, sourdough bakers, and anyone curious about why heat, flavor, and extraction work.",
     },
     subDisciplines: [
-      { fa: "تکنیک‌های پایهٔ آشپزخانه", en: "Core Kitchen Techniques" },
-      { fa: "علم طعم و حرارت", en: "Flavor & Heat Science" },
-      { fa: "قهوهٔ تخصصی و دم‌آوری", en: "Specialty Coffee & Brewing" },
-      { fa: "نانوایی و تخمیر", en: "Baking & Fermentation" },
+      { fa: "کنترل حرارت و مهارت چاقو", en: "Heat Control & Knife Craft" },
+      { fa: "توازن طعم، سس‌ها و امولسیون", en: "Flavor Balance, Sauces & Emulsions" },
+      { fa: "نانوایی، خمیرترش و شیرینی‌پزی", en: "Artisan Baking, Sourdough & Pastry" },
+      { fa: "تخمیر، کوجی و آشپزی ایرانی", en: "Fermentation, Koji & Persian Cuisine" },
+      { fa: "قهوهٔ تخصصی، برشته‌کاری و اسپرسو", en: "Specialty Coffee, Roasting & Espresso" },
+      { fa: "آشپزی مدرن و ایمنی غذایی", en: "Modernist Technique & Food Safety" },
     ],
     samplePhrases: [
       {
@@ -912,54 +916,54 @@ export const knowledgeDomains: KnowledgeDomain[] = [
         },
       },
     ],
-    metrics: { glossaryCount: 0, pathsCount: 0, questionsCount: 0, explainersCount: 0 },
+    metrics: culinaryMetrics,
     plannedPillars: [
       {
         key: "glossary",
-        title: { fa: "واژه‌نامهٔ آشپزی و قهوه", en: "Culinary & Coffee Glossary" },
+        title: { fa: "واژه‌نامهٔ آشپزی، علم غذا و قهوه (۲۱۸ واژه)", en: "Culinary & Coffee Glossary (218 terms)" },
         description: {
-          fa: "تکنیک‌های برش، حرارت، سس‌سازی و اصطلاحات دم‌آوری قهوه.",
-          en: "Cooking techniques, sauce science, and specialty coffee terminology.",
+          fa: "۱۲ دسته از حرارت و چاقو تا سس‌های مادر، نانوایی خمیرترش، تخمیر، آشپزی ایرانی، برشته‌کاری و اسپرسو.",
+          en: "12 categories spanning heat & knife skills, sauces, sourdough baking, fermentation, Persian craft, roasting & espresso.",
         },
         highlights: [
-          { fa: "انواع روش‌های انتقال حرارت", en: "Dry vs moist heat methods" },
-          { fa: "توازن اسیدیته، شیرینی و تلخی در قهوه", en: "Coffee extraction & tasting balance" },
+          { fa: "واکنش مایارد، امولسیون، ژلاتینه‌شدن، درصد نانوا و تخمیر لاکتو", en: "Maillard, emulsions, gelatinization, baker's % & lacto-fermentation" },
+          { fa: "فراوری طبیعی و شسته، کراک اول، TDS، درصد عصاره‌گیری و چنلینگ", en: "Washed vs natural process, first crack, TDS, EY% & channeling" },
         ],
       },
       {
         key: "paths",
-        title: { fa: "مسیرهای یادگیری آشپزی", en: "Culinary Learning Paths" },
+        title: { fa: "۸ مسیر یادگیری (۴۰ مرحلهٔ عملی)", en: "8 Learning Paths (40 practical stages)" },
         description: {
-          fa: "از مهارت چاقو و کنترل حرارت تا سس‌های مادر و دم‌آوری دمی.",
-          en: "From knife skills and heat control to mother sauces and pour-over brewing.",
+          fa: "از پایهٔ آشپزخانه و کنترل حرارت تا سس‌سازی، شیمی غذا، نان خمیرترش، تخمیر، برشته‌کاری و اسپرسوی دقیق.",
+          en: "From kitchen fundamentals and heat control to sauces, food chemistry, sourdough, fermentation, roasting, and espresso.",
         },
         highlights: [
-          { fa: "مسیر آشپزی اصولی بدون وابستگی به دستور", en: "Intuitive cooking without recipes" },
-          { fa: "مسیر دم‌آوری قهوهٔ تخصصی در خانه", en: "Home specialty coffee path" },
+          { fa: "مسیرهای آشپزی اصولی، نانوایی خمیرترش، تخمیر و آشپزی ایرانی", en: "Core cooking, sourdough baking, fermentation & Persian cuisine paths" },
+          { fa: "مسیرهای مبدأ و برشته‌کاری قهوه، اسپرسو و دم‌آوری دمی", en: "Specialty coffee origins, roasting, espresso & pour-over paths" },
         ],
       },
       {
         key: "questions",
-        title: { fa: "سوالات عیب‌یابی در آشپزخانه", en: "Kitchen Troubleshooting Q&A" },
+        title: { fa: "۱۲۰ سوال عیب‌یابی واقعی در ۸ شاخه", en: "120 Real Troubleshooting Q&As (8 tracks)" },
         description: {
-          fa: "چرا سس برید؟ چرا قهوه ترش یا تلخ شد؟ چرا استیک سفت شد؟",
-          en: "Why did my sauce split? Why is my espresso sour? Practical culinary fixes.",
+          fa: "پاسخ‌های علمی و کاربردی به خطاهای رایج آشپزخانه، تنور نانوایی و بار قهوه در سه سطح پایه، کاربردی و تخصصی.",
+          en: "Science-backed fixes for everyday kitchen, bakery, and coffee bar issues across foundational, practical, and advanced levels.",
         },
         highlights: [
-          { fa: "عیب‌یابی طعم در دم‌آوری قهوه", en: "Dialing in sour vs bitter brews" },
-          { fa: "تنظیم نمک و اسید در پایان پخت", en: "Finishing with salt and acid" },
+          { fa: "چرا سس برید؟ چرا استیک سفت شد؟ چرا نان خمیرترش تخت درآمد؟", en: "Why sauces split, steaks toughen, and sourdough flattens" },
+          { fa: "چرا اسپرسو ترش یا گس شد؟ شیمی آب قهوه و ته‍دیگ طلایی", en: "Sour vs bitter espresso dial-in, brewing water & crisp tahdig" },
         ],
       },
       {
         key: "explainers",
-        title: { fa: "تصویرسازی علم پخت و عصاره‌گیری", en: "Food Science Visuals" },
+        title: { fa: "۸ تصویرسازی تعاملی علم غذا و قهوه", en: "8 Interactive Food & Coffee Visuals" },
         description: {
-          fa: "نمودارهای زندهٔ دمای پخت، امولسیون و منحنی عصاره‌گیری قهوه.",
-          en: "Interactive diagrams of heat zones, emulsions, and coffee extraction.",
+          fa: "آزمایشگاه‌های زنده برای دیدن اثر دما، هیدراتاسیون، درجهٔ آسیاب، پروفیل رُست و ایمنی غذایی.",
+          en: "Interactive visual labs for heat zones, emulsions, flavor balance, dough hydration, extraction, roast curves & food safety.",
         },
         highlights: [
-          { fa: "نقشهٔ دما از ۱۰۰ تا ۱۸۰ درجه", en: "Temperature thresholds from boiling to searing" },
-          { fa: "اثر درجهٔ آسیاب بر عصاره‌گیری", en: "Grind size vs extraction speed" },
+          { fa: "مناطق دمایی مایارد، پایداری امولسیون، ماتریس طعم و هیدراتاسیون خمیرترش", en: "Maillard heat zones, emulsion stability, flavor balance & dough hydration" },
+          { fa: "نمودار عصاره‌گیری SCA، تنظیم اسپرسو، منحنی برشته‌کاری و منطقهٔ خطر دما", en: "SCA extraction chart, espresso dial-in, roast curve & danger zone" },
         ],
       },
     ],

@@ -13,7 +13,7 @@ import { explainerMeta } from "../explainers";
 
 test("live domains and bundles stay in exact sync", () => {
   const liveDomains = knowledgeDomains.filter((d) => d.status === "live");
-  assert.equal(liveDomains.length, 6, "Expected programming, sports, finance, medicine, design, and business to be live");
+  assert.equal(liveDomains.length, 7, "Expected programming, sports, finance, medicine, design, business, and culinary to be live");
 
   for (const domain of liveDomains) {
     const bundle = getDomainBundle(domain.slug);
@@ -239,6 +239,48 @@ test("business domain meets full encyclopedic targets and legal disclaimer", () 
   }
 });
 
+test("culinary domain meets full encyclopedic targets", () => {
+  const culinaryDomain = knowledgeDomains.find((d) => d.slug === "culinary");
+  assert.ok(culinaryDomain, "culinary domain entry must exist");
+  assert.equal(culinaryDomain.status, "live");
+  assert.equal(culinaryDomain.disclaimerKind, undefined);
+
+  const culinary = domainBundles.culinary;
+  assert.ok(culinary, "culinary bundle must exist");
+  const metrics = getBundleMetrics(culinary);
+
+  assert.ok(
+    metrics.glossaryCount >= 215,
+    `Expected >= 215 culinary terms, got ${metrics.glossaryCount}`,
+  );
+  assert.equal(metrics.pathsCount, 8, "Expected 8 culinary learning paths");
+  assert.equal(metrics.questionsCount, 120, "Expected 120 culinary real questions");
+  assert.equal(metrics.explainersCount, 8, "Expected 8 culinary interactive explainers");
+  assert.equal(culinary.enableSpotlightFilter, true);
+  assert.ok(culinary.spotlightFilterLabel?.fa && culinary.spotlightFilterLabel?.en);
+  assert.ok(culinary.spotlightBadgeLabel?.fa && culinary.spotlightBadgeLabel?.en);
+
+  for (const path of culinary.learningPaths) {
+    assert.equal(
+      path.stages.length,
+      5,
+      `Path ${path.slug} should have 5 stages, got ${path.stages.length}`,
+    );
+    for (const stage of path.stages) {
+      assert.ok(
+        stage.visual in explainerMeta,
+        `Invalid visual "${stage.visual}" on stage ${stage.id}`,
+      );
+      for (const res of stage.resources) {
+        assert.ok(
+          res.url.startsWith("https://"),
+          `Resource URL must be https on stage ${stage.id}: ${res.url}`,
+        );
+      }
+    }
+  }
+});
+
 test("glossary integrity: unique terms, valid categories, and valid related keys", () => {
   for (const bundle of getAllLiveBundles()) {
     const categoryIds = new Set(bundle.glossaryCategories.map((c) => c.id));
@@ -264,7 +306,8 @@ test("glossary integrity: unique terms, valid categories, and valid related keys
       bundle.domainSlug === "finance" ||
       bundle.domainSlug === "medicine" ||
       bundle.domainSlug === "design" ||
-      bundle.domainSlug === "business"
+      bundle.domainSlug === "business" ||
+      bundle.domainSlug === "culinary"
     ) {
       const brokenRelated: string[] = [];
       for (const entry of bundle.glossaryTerms) {
@@ -525,6 +568,55 @@ test("business questions integrity: 8 tracks x 15 Qs, balanced difficulty, and 1
     missingVocab,
     [],
     `Unresolved vocab keys in business questions: ${missingVocab.join(", ")}`,
+  );
+});
+
+test("culinary questions integrity: 8 tracks x 15 Qs, balanced difficulty, and 100% resolvable vocab", () => {
+  const culinary = domainBundles.culinary;
+  const globalIndex = getGlobalTermIndex();
+  const seenIds = new Set<string>();
+  const missingVocab: string[] = [];
+
+  assert.equal(culinary.questionFields.length, 8);
+
+  for (const field of culinary.questionFields) {
+    assert.equal(
+      field.questions.length,
+      15,
+      `Track ${field.slug} expected 15 questions, got ${field.questions.length}`,
+    );
+
+    const counts = { junior: 0, mid: 0, senior: 0 };
+    for (const q of field.questions) {
+      assert.ok(!seenIds.has(q.id), `Duplicate question id: ${q.id}`);
+      seenIds.add(q.id);
+      counts[q.difficulty] += 1;
+
+      if (q.visual) {
+        assert.ok(
+          q.visual in explainerMeta,
+          `Invalid visual "${q.visual}" on question ${q.id}`,
+        );
+      }
+
+      for (const v of q.vocab ?? []) {
+        if (!globalIndex.has(v)) {
+          missingVocab.push(`${q.id}: "${v}"`);
+        }
+      }
+    }
+
+    assert.deepEqual(
+      counts,
+      { junior: 5, mid: 5, senior: 5 },
+      `Track ${field.slug} difficulty split should be 5/5/5`,
+    );
+  }
+
+  assert.deepEqual(
+    missingVocab,
+    [],
+    `Unresolved vocab keys in culinary questions: ${missingVocab.join(", ")}`,
   );
 });
 
