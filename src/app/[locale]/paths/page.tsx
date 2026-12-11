@@ -4,6 +4,7 @@ import { accents } from "@/lib/theme";
 import { pick, toLocaleNumber, type Locale } from "@/lib/i18n-helpers";
 import { learningPaths } from "@/data/paths";
 import { Link } from "@/i18n/navigation";
+import { PillarDomainBar } from "@/components/domains/PillarDomainBar";
 import { ArrowLeft, ArrowRight, Briefcase, Clock, Layers } from "lucide-react";
 
 /**
@@ -24,6 +25,8 @@ export default async function PathsPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-8 pb-20 sm:px-6 sm:pt-10 sm:pb-24">
+      <PillarDomainBar pillar="paths" activeDomainSlug="programming" locale={locale} />
+
       <header className="mb-8 border-b border-line pb-6 sm:mb-10">
         <p className="text-xs font-semibold tracking-wide text-brand">{t("eyebrow")}</p>
         <h1 className="font-editorial mt-2 text-3xl font-bold tracking-tight text-ink-main sm:text-4xl">

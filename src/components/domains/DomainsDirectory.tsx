@@ -174,7 +174,7 @@ export function DomainsDirectory() {
                     <div className="flex shrink-0 flex-wrap items-center gap-2.5 lg:flex-col lg:items-stretch">
                       <Link
                         href={`/domains/${domain.slug}`}
-                        className="group inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-white transition hover:opacity-95"
+                        className="group inline-flex items-center justify-center gap-2 rounded-xl border border-brand/30 bg-brand/10 px-5 py-2.5 text-sm font-bold text-brand transition hover:bg-brand hover:text-white"
                       >
                         {td("enterDomain")}
                         <Arrow className="size-4 transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />

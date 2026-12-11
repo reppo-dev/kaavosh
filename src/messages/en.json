@@ -2,7 +2,7 @@
   "meta": {
     "title": "Kaavosh — An atlas to speak, understand, and learn any field",
     "description": "A bilingual knowledge atlas for entering any discipline from zero: plain-language glossaries with everyday analogies, step-by-step roadmaps, real-world Q&A, and visual explainers.",
-    "keywords": "knowledge atlas, jargon glossary, learning paths, interview prep, programming, sports, finance, medicine, design, business, culinary, specialty coffee"
+    "keywords": "knowledge atlas, jargon glossary, learning paths, interview prep, programming, sports, finance, medicine, design, business, culinary, specialty coffee, music theory, audio production, electrical engineering, mechanical engineering, robotics, PCB design"
   },
   "nav": {
     "home": "Home",
@@ -32,7 +32,7 @@
     "upcomingBadge": "Planned",
     "preferences": "Appearance",
     "searchPlaceholder": "Search terms, paths, domains, and Q&A tracks…",
-    "searchEmpty": "Type to search across every live domain (Programming, Sports, Finance, Medicine, Design, Business, Culinary, and the full 9-domain directory).",
+    "searchEmpty": "Type to search simultaneously across all 9 live domains (Programming, Sports, Finance, Medicine, Design, Business, Culinary, Music, and Engineering & Hardware).",
     "searchNoMatch": "No matches found — try a shorter keyword.",
     "groupDomains": "Knowledge domains",
     "groupPaths": "Learning paths",
@@ -84,7 +84,7 @@
     "titleLine1": "Speak the language",
     "titleLine2": "of any field like",
     "titleLine3": "an insider.",
-    "subtitle": "Whether you know nothing about a discipline yet — from programming and business to sports, finance, medicine, design, and culinary craft — Kaavosh breaks down insider jargon, step-by-step roadmaps, real questions, and visual models.",
+    "subtitle": "Whether you know nothing about a discipline yet — from programming and hardware engineering to sports, finance, medicine, design, business, culinary craft, and music — Kaavosh breaks down insider jargon, step-by-step roadmaps, real questions, and visual models.",
     "ctaPrimary": "Explore the Domain Atlas",
     "ctaSecondary": "Open live Programming domain",
     "translatorLabel": "Live preview — Insider language translator",
@@ -95,8 +95,8 @@
   "landing": {
     "domains": {
       "eyebrow": "The Domain Atlas",
-      "title": "Live encyclopedic domains & the full atlas ahead",
-      "subtitle": "Programming, Sports, Finance, Medicine, Design, Business, and Culinary are 100% live today across all four pillars; Music and Engineering plug straight into this shared architecture next.",
+      "title": "All 9 encyclopedic domains — 100% live",
+      "subtitle": "Programming, Sports, Finance, Medicine, Design, Business, Culinary, Music, and Mechanical/Electrical/Hardware Engineering are all live today across every four-pillar workspace.",
       "activeLabel": "Live domain",
       "upcomingTitle": "Upcoming domains in the directory",
       "upcomingSubtitle": "Open any upcoming domain to preview real insider vocabulary and its planned four-pillar syllabus — zero empty pages.",
@@ -139,14 +139,14 @@
     },
     "cta": {
       "title": "Start with the words, or step straight into a roadmap",
-      "subtitle": "Enter a live domain workspace (Programming, Sports, Finance, Medicine, Design, Business, or Culinary) with the persistent sidebar, or explore the upcoming domain directory.",
+      "subtitle": "Enter any of Kaavosh's 9 complete live domain workspaces (Programming, Sports, Finance, Medicine, Design, Business, Culinary, Music, or Engineering & Hardware) and start from zero.",
       "button": "Open the workspace"
     }
   },
   "domainsPage": {
     "eyebrow": "Domain Directory",
     "title": "An atlas of disciplines, crafts, and careers",
-    "subtitle": "Choose an active domain to jump into its four-pillar workspace, or inspect the insider language preview and syllabus of upcoming fields.",
+    "subtitle": "Pick any of the 9 live knowledge domains to enter its four-pillar workspace of plain-language glossaries, roadmaps, real questions, and interactive visuals.",
     "liveSection": "Live & complete domains",
     "upcomingSection": "Upcoming domains on the roadmap",
     "subDisciplines": "Key sub-disciplines",

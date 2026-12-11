@@ -132,7 +132,25 @@ export type IconName =
   | 'bean'
   | 'leaf'
   | 'egg'
-  | 'wine';
+  | 'wine'
+  | 'mic'
+  | 'headphones'
+  | 'sliders-horizontal'
+  | 'audio-waveform'
+  | 'radio'
+  | 'disc-3'
+  | 'volume-2'
+  | 'guitar'
+  | 'drum'
+  | 'speaker'
+  | 'zap'
+  | 'cog'
+  | 'battery-charging'
+  | 'factory'
+  | 'bot'
+  | 'microchip'
+  | 'magnet'
+  | 'fan';
 
 /** Which built-in animated explainer (pure SVG/CSS, no video files) a stage/question uses. */
 export type VisualKind =
@@ -227,6 +245,22 @@ export type VisualKind =
   | 'espresso-dial-in'
   | 'coffee-roast-curve'
   | 'food-safety-danger-zone'
+  | 'circle-of-fifths-harmony'
+  | 'intervals-scales-modes'
+  | 'rhythm-meter-polyrhythm'
+  | 'harmonic-overtones-timbre'
+  | 'adsr-envelope-synthesis'
+  | 'eq-frequency-spectrum'
+  | 'audio-compression-dynamics'
+  | 'stereo-field-lufs-mastering'
+  | 'ohms-law-power-circuit'
+  | 'pwm-duty-cycle-signals'
+  | 'stress-strain-materials'
+  | 'torque-gear-ratio-mechanics'
+  | 'pid-control-loop-response'
+  | 'heat-transfer-thermal-stack'
+  | 'gdt-tolerance-fit-stackup'
+  | 'hardware-evt-dvt-pvt-pipeline'
   | 'none';
 
 /* ───────────────────────────── Learning Paths ───────────────────────────── */

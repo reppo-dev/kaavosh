@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowLeft, ArrowRight, MessagesSquare } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { iconRegistry } from "@/components/icons/registry";
+import { PillarDomainBar } from "@/components/domains/PillarDomainBar";
 import { getDomainBySlug } from "@/data/domains";
 import { getAllLiveBundles, getBundleMetrics, getDomainBundle } from "@/data/domains/bundles";
 import { accents } from "@/lib/theme";
@@ -75,6 +76,8 @@ async function DomainQuestionsContent({
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-8 pb-20 sm:px-6 sm:pt-10 sm:pb-24">
+      <PillarDomainBar pillar="questions" activeDomainSlug={domain.slug} locale={locale} />
+
       <Link
         href={`/domains/${domain.slug}`}
         className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted transition hover:text-ink-main"

@@ -1098,6 +1098,198 @@ export const explainerMeta: Record<VisualKind, ExplainerMeta> = {
       en: "Food safety, sous vide, preservation & HACCP paths and questions",
     },
   },
+  "circle-of-fifths-harmony": {
+    id: "circle-of-fifths-harmony",
+    title: { fa: "دایرهٔ پنجم‌ها، هارمونی کاربردی و توالی آکوردها", en: "Circle of Fifths, functional harmony & chord progressions" },
+    caption: {
+      fa: "توالی پاپ I–V–vi–IV، کادانس جَز ii–V–I، آکورد قرضی iv→I و رابطهٔ مینور نسبی و سرکلیدها را روی چرخ پنجم‌ها ببینید.",
+      en: "Explore I–V–vi–IV pop loops, ii–V–I jazz cadences, borrowed iv→I nostalgia, and relative minor key signatures.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های تئوری موسیقی، هارمونی، آهنگسازی و حقوق نشر",
+      en: "Music theory, harmony, songwriting & music business paths and questions",
+    },
+  },
+  "intervals-scales-modes": {
+    id: "intervals-scales-modes",
+    title: { fa: "کیبورد گام‌ها، مدهای هفت‌گانه و ربع‌پردهٔ کرن ایرانی", en: "Interactive scales, church modes & Persian Koron microtone" },
+    caption: {
+      fa: "تفاوت الگوی ماژور، مینور طبیعی، مد دورین و فاصلهٔ سه‌چهارم‌پرده (کُرُن −۵۰ سنت) در دستگاه شور ایرانی را زنده مقایسه کنید.",
+      en: "Compare Major, Natural Minor, Dorian mode, and the −50-cent quarter-tone Koron defining Persian Shur.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های فواصل، مدها، ردیف ایرانی و تربیت شنوایی",
+      en: "Intervals, modes, Persian Radif & ear-training paths and questions",
+    },
+  },
+  "rhythm-meter-polyrhythm": {
+    id: "rhythm-meter-polyrhythm",
+    title: { fa: "شبکهٔ ریتم: بک‌بیت ۴/۴، ۶/۸ ترکیبی، پلی‌ریتم ۳:۲ و لنگ ۷/۸", en: "Rhythm grid: 4/4 backbeat, 6/8 compound, 3:2 polyrhythm & 7/8" },
+    caption: {
+      fa: "تفاوت گروو سنکوپ‌دار ۴/۴، ضرب‌های گهواره‌ای ۶/۸، تقاطع ۳ بر ۲ و گروه‌بندی ۲+۲+۳ در ریتم لنگ ۷/۸ را روی شبکه ببینید.",
+      en: "Visualize 4/4 syncopation, rolling 6/8 triplets, 3:2 polyrhythmic subdivisions, and asymmetric 2+2+3 in 7/8.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های ریتم، میزان‌نما، درامز و بیت‌سازی DAW",
+      en: "Rhythm, time signatures, grooves & DAW beatmaking tracks",
+    },
+  },
+  "harmonic-overtones-timbre": {
+    id: "harmonic-overtones-timbre",
+    title: { fa: "شکل موج، سری هارمونیک‌ها و رنگ صدای ساز (Timbre)", en: "Waveforms, harmonic overtone series & acoustic timbre" },
+    caption: {
+      fa: "ببینید چرا یک نت ۴۴۰ هرتز در موج سینوسی، دندانه‌اره‌ای، مربعی و ساز آکوستیک (تار/گیتار) طیف هارمونیک کاملاً متفاوتی دارد.",
+      en: "See why the same 440 Hz pitch sounds completely different across Sine, Sawtooth, Square, and acoustic Tar timbres.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های آکوستیک، سینتی‌سایزر، اشباع و سازشناسی",
+      en: "Acoustics, synthesis, harmonic saturation & orchestration tracks",
+    },
+  },
+  "adsr-envelope-synthesis": {
+    id: "adsr-envelope-synthesis",
+    title: { fa: "شکل‌دهی صدا با انولوپ ADSR در سینتی‌سایزر", en: "Sculpting synth sounds with the ADSR envelope" },
+    caption: {
+      fa: "تبدیل یک موج خام به پلاک تیز، پد ابری کشیده، ساب ۸۰۸ کوبنده و سینث بادی گرم تنها با چهار پیچ Attack، Decay، Sustain و Release.",
+      en: "Switch between Pluck, Lush Pad, Punchy 808, and Synth Brass to see how Attack, Decay, Sustain, and Release shape tone.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های سنتز صدا، طراحی صدا، DAW و سمپلینگ",
+      en: "Synthesis, sound design, DAW production & sampling tracks",
+    },
+  },
+  "eq-frequency-spectrum": {
+    id: "eq-frequency-spectrum",
+    title: { fa: "نقشهٔ ۷ باندهٔ طیف فرکانس اکولایزر (۲۰Hz تا ۲۰kHz)", en: "7-band parametric EQ frequency map (20 Hz – 20 kHz)" },
+    caption: {
+      fa: "فیلتر بالاگذر وکال (HPF)، برش گل‌آلودگی ۲۸۰ هرتز، تفکیک کیک و بیس و افزودن حضور و هوای ابریشمی بالای ۱۲kHz را ببینید.",
+      en: "Inspect vocal high-pass cleanup, 280 Hz mud cuts, complementary kick/bass pockets, and silky 12 kHz air shelves.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های میکس، اکولایزر، میکروفن‌گذاری و مهار فیدبک زنده",
+      en: "Mixing, EQ, recording acoustics & live feedback control tracks",
+    },
+  },
+  "audio-compression-dynamics": {
+    id: "audio-compression-dynamics",
+    title: { fa: "منحنی انتقال کمپرسور و کنترل ترنزینت (Attack & Ratio)", en: "Audio compressor transfer curve & transient control" },
+    caption: {
+      fa: "مقایسهٔ بای‌پس ۱:۱، باس چسبندهٔ ۲:۱، پانچ اسنیر با Attack کُند ۲۵ms و لیمیتر دیوارآجری ∞:۱ روی منحنی ورودی-خروجی.",
+      en: "Compare 1:1 bypass, 2:1 mix-bus glue, 25 ms slow-attack snare punch, and ∞:1 brickwall limiting live.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های کمپرسور، فشرده‌سازی موازی، سایدچین و داینامیکس",
+      en: "Compression, parallel drums, sidechain & dynamic control tracks",
+    },
+  },
+  "stereo-field-lufs-mastering": {
+    id: "stereo-field-lufs-mastering",
+    title: { fa: "میدان استریو (Mid/Side)، همبستگی فاز و سنجشگر LUFS", en: "Stereo vectorscope (Mid/Side), phase correlation & LUFS" },
+    caption: {
+      fa: "مقایسهٔ مستر متعادل ‎-14 LUFS، کورس عریض M/S، هشدار لغو فاز مونو (‎-0.4) و افت بلندی مستر بیش‌ازحد فشرده در استریمینگ.",
+      en: "Compare streaming-ready -14 LUFS, wide M/S choruses, mono phase-cancellation danger, and over-limited masters.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های مسترینگ، استریو، سازگاری مونو و سیستم PA",
+      en: "Mastering, stereo width, mono compatibility & live PA tracks",
+    },
+  },
+  "ohms-law-power-circuit": {
+    id: "ohms-law-power-circuit",
+    title: { fa: "قانون اهم (V = I × R) و توان گرمایی در مدار DC", en: "Ohm's Law (V = I × R) & electrical power in DC circuits" },
+    caption: {
+      fa: "مقایسهٔ LED امن با مقاومت ۱۵۰ اهم، تقسیم‌کنندهٔ ولتاژ ADC، بار قدرت ۳۶ واتی و خطای اتصال کوتاه.",
+      en: "Compare safe LED current limiting, ADC voltage dividers, 36 W power loads, and dead-short faults.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های الکتریسیته، مدارها و طراحی الکترونیک",
+      en: "Electricity, DC/AC circuits & electronics design tracks",
+    },
+  },
+  "pwm-duty-cycle-signals": {
+    id: "pwm-duty-cycle-signals",
+    title: { fa: "شکل موج PWM، درصد Duty Cycle و ولتاژ میانگین", en: "PWM duty cycle waveform, average voltage & motor speed" },
+    caption: {
+      fa: "تغییر Duty Cycle از ۱۵٪ تا ۱۰۰٪ و مشاهدهٔ ولتاژ مؤثر، سرعت موتور و تلفات پایین ماسفت.",
+      en: "Switch duty cycle from 15% to 100% to see effective average voltage, motor RPM, and low MOSFET heat.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های الکترونیک قدرت، ماسفت، موتور و میکروکنترلر",
+      en: "Power electronics, MOSFET switching, motors & embedded tracks",
+    },
+  },
+  "stress-strain-materials": {
+    id: "stress-strain-materials",
+    title: { fa: "منحنی تنش-کرنش: فولاد نرم، آلومینیوم، سرامیک ترد و ABS", en: "Stress-Strain curve: ductile steel, aluminum, brittle ceramic & ABS" },
+    caption: {
+      fa: "تفاوت مدول یانگ (صلبیت)، حد تسلیم (Yield) و شکست ناگهانی مواد ترد در برابر خم‌شدگی فلزات نرم.",
+      en: "Compare Young's modulus stiffness, yield strength, ductile warning zones, and sudden brittle fracture.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های علم مواد، تحلیل تنش، خستگی و FEA",
+      en: "Materials science, stress analysis, fatigue & FEA tracks",
+    },
+  },
+  "torque-gear-ratio-mechanics": {
+    id: "torque-gear-ratio-mechanics",
+    title: { fa: "نسبت دنده، تبدیل سرعت به گشتاور و بقای توان (P = τ × ω)", en: "Gear ratio, torque multiplication & mechanical power conservation" },
+    caption: {
+      fa: "مقایسهٔ انتقال مستقیم ۱:۱، کاهندهٔ ۳:۱ و ۵:۱ پرقدرت و افزایندهٔ ۱:۲ سرعتی با حفظ توان مکانیکی.",
+      en: "Compare 1:1 direct drive, 3:1 and 5:1 high-torque reductions, and 1:2 speed overdrive.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های مکانیک، چرخ‌دنده، موتورها و رباتیک",
+      en: "Mechanics, gear trains, motors & robotics tracks",
+    },
+  },
+  "pid-control-loop-response": {
+    id: "pid-control-loop-response",
+    title: { fa: "پاسخ پلهٔ کنترلر PID: خطای ماندگار، Overshoot و زمان نشست", en: "Closed-loop PID step response: offset, overshoot & settling" },
+    caption: {
+      fa: "مقایسهٔ کنترل فقط-P با خطای ماندگار، Kp بیش‌ازحد نوسانی، PID تنظیم‌شده و سیستم بیش‌میرای تنبل.",
+      en: "Compare P-only steady-state error, underdamped ringing, crisp tuned PID, and sluggish overdamping.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های رباتیک، کنترل حلقه-بسته، PID و موتورهای سروو",
+      en: "Robotics, closed-loop control, PID tuning & servo tracks",
+    },
+  },
+  "heat-transfer-thermal-stack": {
+    id: "heat-transfer-thermal-stack",
+    title: { fa: "پشتهٔ مقاومت حرارتی: تراشه ← TIM ← هیت‌سینک ← محیط", en: "Thermal resistance stack: die → TIM → heatsink → ambient" },
+    caption: {
+      fa: "تأثیر خمیر حرارتی، پره‌های بی‌فن، فن اجباری و لولهٔ حرارتی (Heat Pipe) روی دمای هستهٔ سیلیکون (Tj).",
+      en: "See how TIM paste, passive fins, forced airflow, and heat pipes drop silicon junction temperature Tj.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های ترمودینامیک، انتقال حرارت، هیت‌سینک و محفظه‌های IP67",
+      en: "Thermodynamics, cooling design, heatsinks & thermal stacks",
+    },
+  },
+  "gdt-tolerance-fit-stackup": {
+    id: "gdt-tolerance-fit-stackup",
+    title: { fa: "انطباق سوراخ و محور (H7/g6 تا H7/p6) و انباشت تلرانس GD&T", en: "ISO shaft-hole fits (Clearance to Press) & GD&T tolerance stack-up" },
+    caption: {
+      fa: "مقایسهٔ انطباق لقی، انتقالی، پرسی و صرفه‌جویی تحلیل آماری RSS در برابر جمع خطی بدترین حالت.",
+      en: "Compare clearance, transition, and press fits plus how statistical RSS saves CNC cost over Worst-Case.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های طراحی CAD، تلرانس‌گذاری GD&T، CNC و DFM",
+      en: "CAD, GD&T tolerances, CNC machining & DFM tracks",
+    },
+  },
+  "hardware-evt-dvt-pvt-pipeline": {
+    id: "hardware-evt-dvt-pvt-pipeline",
+    title: { fa: "چرخهٔ عرضهٔ محصول سخت‌افزاری: EVT ← DVT ← PVT ← تولید انبوه", en: "Hardware product launch pipeline: EVT → DVT → PVT → MP" },
+    caption: {
+      fa: "تعداد ساخت، آزمون‌های دروازه‌ای (EMC، HALT، جیگ تست) و نرخ بازده هدف در هر مرحله تا خط کارخانه.",
+      en: "Inspect build quantities, exit-gate tests (EMC, HALT, ICT jigs), and target FPY across every stage.",
+    },
+    usedIn: {
+      fa: "مسیر و سوال‌های توسعهٔ محصول سخت‌افزاری، DFT، BOM و کنترل کیفیت",
+      en: "Hardware product development, DFT, supply chain & quality tracks",
+    },
+  },
   none: {
     id: "none",
     title: { fa: "بدون انیمیشن", en: "No animation" },

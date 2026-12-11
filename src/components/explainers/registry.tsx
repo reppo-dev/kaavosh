@@ -91,6 +91,22 @@ import { CoffeeExtractionChartExplainer } from "./culinary/CoffeeExtractionChart
 import { EspressoDialInExplainer } from "./culinary/EspressoDialIn";
 import { CoffeeRoastCurveExplainer } from "./culinary/CoffeeRoastCurve";
 import { FoodSafetyTempZonesExplainer } from "./culinary/FoodSafetyTempZones";
+import { CircleOfFifthsHarmonyExplainer } from "./music/CircleOfFifthsHarmony";
+import { IntervalsScalesModesExplainer } from "./music/IntervalsScalesModes";
+import { RhythmMeterPolyrhythmExplainer } from "./music/RhythmMeterPolyrhythm";
+import { HarmonicOvertonesTimbreExplainer } from "./music/HarmonicOvertonesTimbre";
+import { AdsrEnvelopeSynthesisExplainer } from "./music/AdsrEnvelopeSynthesis";
+import { EqFrequencySpectrumExplainer } from "./music/EqFrequencySpectrum";
+import { AudioCompressionDynamicsExplainer } from "./music/AudioCompressionDynamics";
+import { StereoFieldLufsMasteringExplainer } from "./music/StereoFieldLufsMastering";
+import { OhmsLawPowerCircuitExplainer } from "./engineering/OhmsLawPowerCircuit";
+import { PwmDutyCycleSignalsExplainer } from "./engineering/PwmDutyCycleSignals";
+import { StressStrainMaterialsExplainer } from "./engineering/StressStrainMaterials";
+import { TorqueGearRatioMechanicsExplainer } from "./engineering/TorqueGearRatioMechanics";
+import { PidControlLoopResponseExplainer } from "./engineering/PidControlLoopResponse";
+import { HeatTransferThermalStackExplainer } from "./engineering/HeatTransferThermalStack";
+import { GdtToleranceFitStackupExplainer } from "./engineering/GdtToleranceFitStackup";
+import { HardwareEvtDvtPvtPipelineExplainer } from "./engineering/HardwareEvtDvtPvtPipeline";
 
 export const explainerRegistry: Record<VisualKind, React.ComponentType | null> = {
   "http-request": HttpRequestExplainer,
@@ -184,6 +200,22 @@ export const explainerRegistry: Record<VisualKind, React.ComponentType | null> =
   "espresso-dial-in": EspressoDialInExplainer,
   "coffee-roast-curve": CoffeeRoastCurveExplainer,
   "food-safety-danger-zone": FoodSafetyTempZonesExplainer,
+  "circle-of-fifths-harmony": CircleOfFifthsHarmonyExplainer,
+  "intervals-scales-modes": IntervalsScalesModesExplainer,
+  "rhythm-meter-polyrhythm": RhythmMeterPolyrhythmExplainer,
+  "harmonic-overtones-timbre": HarmonicOvertonesTimbreExplainer,
+  "adsr-envelope-synthesis": AdsrEnvelopeSynthesisExplainer,
+  "eq-frequency-spectrum": EqFrequencySpectrumExplainer,
+  "audio-compression-dynamics": AudioCompressionDynamicsExplainer,
+  "stereo-field-lufs-mastering": StereoFieldLufsMasteringExplainer,
+  "ohms-law-power-circuit": OhmsLawPowerCircuitExplainer,
+  "pwm-duty-cycle-signals": PwmDutyCycleSignalsExplainer,
+  "stress-strain-materials": StressStrainMaterialsExplainer,
+  "torque-gear-ratio-mechanics": TorqueGearRatioMechanicsExplainer,
+  "pid-control-loop-response": PidControlLoopResponseExplainer,
+  "heat-transfer-thermal-stack": HeatTransferThermalStackExplainer,
+  "gdt-tolerance-fit-stackup": GdtToleranceFitStackupExplainer,
+  "hardware-evt-dvt-pvt-pipeline": HardwareEvtDvtPvtPipelineExplainer,
   none: null,
 };
 

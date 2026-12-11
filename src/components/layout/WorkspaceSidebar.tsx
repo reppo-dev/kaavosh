@@ -11,7 +11,6 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Route,
-  Search,
   Sparkles,
   X,
 } from "lucide-react";
@@ -52,7 +51,6 @@ function getServerCollapsedSnapshot(): boolean {
 interface WorkspaceSidebarProps {
   mobileOpen: boolean;
   onCloseMobile: () => void;
-  onOpenSearch: () => void;
 }
 
 /**
@@ -64,7 +62,6 @@ interface WorkspaceSidebarProps {
 export function WorkspaceSidebar({
   mobileOpen,
   onCloseMobile,
-  onOpenSearch,
 }: WorkspaceSidebarProps) {
   const locale = useLocale() as Locale;
   const pathname = usePathname();
@@ -162,25 +159,16 @@ export function WorkspaceSidebar({
     },
   ];
 
-  // Contextual sub-navigation based on active domain & current tool
+  // Contextual sub-navigation scoped strictly to the active domain (never duplicates the 9-domain switcher)
   const contextualLinks: { href: string; label: string; active: boolean }[] = (() => {
-    if (
-      pathname.startsWith(`/domains/${navDomainSlug}/paths`) ||
-      (isProgrammingNav && pathname.startsWith("/paths"))
-    ) {
-      return navBundle.learningPaths.slice(0, 8).map((p) => ({
-        href: `/domains/${navDomainSlug}/paths/${p.slug}`,
-        label: pick(p.title, locale),
-        active:
-          pathname === `/domains/${navDomainSlug}/paths/${p.slug}` ||
-          (isProgrammingNav && pathname === `/paths/${p.slug}`),
-      }));
+    if (pathname === "/domains") {
+      return [];
     }
     if (
       pathname.startsWith(`/domains/${navDomainSlug}/questions`) ||
       (isProgrammingNav && pathname.startsWith("/interview"))
     ) {
-      return navBundle.questionFields.slice(0, 8).map((f) => ({
+      return navBundle.questionFields.slice(0, 6).map((f) => ({
         href: `/domains/${navDomainSlug}/questions/${f.slug}`,
         label: pick(f.title, locale),
         active:
@@ -188,10 +176,12 @@ export function WorkspaceSidebar({
           (isProgrammingNav && pathname === `/interview/${f.slug}`),
       }));
     }
-    return knowledgeDomains.slice(0, 9).map((d) => ({
-      href: `/domains/${d.slug}`,
-      label: pick(d.shortTitle, locale),
-      active: pathname === `/domains/${d.slug}`,
+    return navBundle.learningPaths.slice(0, 6).map((p) => ({
+      href: `/domains/${navDomainSlug}/paths/${p.slug}`,
+      label: pick(p.title, locale),
+      active:
+        pathname === `/domains/${navDomainSlug}/paths/${p.slug}` ||
+        (isProgrammingNav && pathname === `/paths/${p.slug}`),
     }));
   })();
 
@@ -353,31 +343,8 @@ export function WorkspaceSidebar({
             )}
           </div>
 
-          {/* Quick Search button inside sidebar */}
-          <button
-            type="button"
-            onClick={onOpenSearch}
-            aria-label={nav("quickSearch")}
-            title={nav("quickSearch")}
-            className={`mt-3 flex w-full items-center rounded-lg border border-line bg-subtle/60 text-xs text-ink-muted transition hover:border-line-strong hover:text-ink-main ${
-              isCompact
-                ? "justify-center p-2.5"
-                : "justify-between gap-2 px-3 py-2"
-            }`}
-          >
-            <span className="flex items-center gap-2 truncate">
-              <Search className="size-3.5 shrink-0" />
-              {!isCompact && <span className="truncate">{nav("quickSearch")}</span>}
-            </span>
-            {!isCompact && (
-              <span dir="ltr" className="font-mono text-[10px] text-ink-muted">
-                ⌘K
-              </span>
-            )}
-          </button>
-
           {/* 4 Universal Pillars Navigation */}
-          <div className="mt-6">
+          <div className="mt-5">
             {!isCompact && (
               <p className="mb-1.5 px-2 text-[11px] font-medium text-ink-muted">
                 {ws("pillarsTitle")}

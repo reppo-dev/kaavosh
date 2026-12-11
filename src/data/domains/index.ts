@@ -6,6 +6,8 @@ import { medicineBundle } from "../medicine";
 import { designBundle } from "../design";
 import { businessBundle } from "../business";
 import { culinaryBundle } from "../culinary";
+import { musicBundle } from "../music";
+import { engineeringBundle } from "../engineering";
 
 /**
  * DATA FILE — Universal Multi-Domain Registry.
@@ -32,6 +34,8 @@ const medicineMetrics = getBundleMetrics(medicineBundle);
 const designMetrics = getBundleMetrics(designBundle);
 const businessMetrics = getBundleMetrics(businessBundle);
 const culinaryMetrics = getBundleMetrics(culinaryBundle);
+const musicMetrics = getBundleMetrics(musicBundle);
+const engineeringMetrics = getBundleMetrics(engineeringBundle);
 
 export const knowledgeDomains: KnowledgeDomain[] = [
   {
@@ -970,7 +974,7 @@ export const knowledgeDomains: KnowledgeDomain[] = [
   },
   {
     slug: "music",
-    status: "upcoming",
+    status: "live",
     cluster: "creative",
     icon: "music",
     accent: "cyan",
@@ -980,22 +984,22 @@ export const knowledgeDomains: KnowledgeDomain[] = [
     },
     shortTitle: { fa: "موسیقی و صدا", en: "Music" },
     tagline: {
-      fa: "درک ریتم، هارمونی، میکس و اصطلاحات استودیو — برای شنوندگان کنجکاو تا آهنگسازان تازه‌کار",
-      en: "Decode rhythm, harmony, mixing, and studio terminology from scratch",
+      fa: "دایرةالمعارف جامع تئوری موسیقی، ردیف ایرانی، ضبط خانگی، سینتی‌سایزر، میکس و مسترینگ",
+      en: "Complete encyclopedia of music theory, Persian Radif, recording, synthesis, mixing & mastering",
     },
     description: {
-      fa: "از مفهوم گام، آکورد و سنکوپ تا EQ، کمپرسور و دامنهٔ پویایی در ضبط و پادکست — بدون نیاز به خواندن نت از روز اول.",
-      en: "Understand scales, chord progressions, EQ, compression, and dynamic range whether you play an instrument, mix podcasts, or just love music.",
+      fa: "از دایرهٔ پنجم‌ها، گام‌ها، پلی‌ریتم و ردیف و دستگاه‌های موسیقی ایرانی تا آکوستیک اتاق، میکروفن، DAW و MIDI، سنتز ADSR، اکولایزر، کمپرسور، مسترینگ LUFS و حقوق نشر موسیقی — به زبان ساده و کاربردی.",
+      en: "From the Circle of Fifths, modes, polyrhythms, and Persian Radif microtones to room acoustics, microphones, DAW/MIDI, ADSR synthesis, EQ, compression, LUFS mastering, and music rights—decoded without jargon.",
     },
     audience: {
-      fa: "نوازندگان تازه‌کار، سازندگان پادکست و ویدیو، و شنوندگانی که می‌خواهند ساختار موسیقی را بفهمند.",
-      en: "Beginner musicians, podcasters, video creators, and curious listeners.",
+      fa: "نوازندگان و آهنگسازان، صدابرداران و میکس‌من‌های خانگی، سازندگان پادکست و علاقه‌مندان به درک ساختار موسیقی.",
+      en: "Musicians, songwriters, home studio producers, podcasters, audio engineers, and curious listeners.",
     },
     subDisciplines: [
-      { fa: "تئوری کاربردی موسیقی", en: "Practical Music Theory" },
-      { fa: "ریتم و گوش‌سپاری", en: "Rhythm & Ear Training" },
-      { fa: "ضبط و میکس صوت", en: "Recording & Mixing" },
-      { fa: "تولید پادکست و صداگذاری", en: "Podcast & Sound Design" },
+      { fa: "تئوری موسیقی و هارمونی", en: "Music Theory & Harmony" },
+      { fa: "ریتم، مدها و ردیف ایرانی", en: "Rhythm, Modes & Persian Radif" },
+      { fa: "ضبط، میکروفن و DAW", en: "Recording, Mics & DAW" },
+      { fa: "سینتی‌سایزر، میکس و مسترینگ", en: "Synthesis, Mixing & Mastering" },
     ],
     samplePhrases: [
       {
@@ -1047,61 +1051,61 @@ export const knowledgeDomains: KnowledgeDomain[] = [
         },
       },
     ],
-    metrics: { glossaryCount: 0, pathsCount: 0, questionsCount: 0, explainersCount: 0 },
+    metrics: musicMetrics,
     plannedPillars: [
       {
         key: "glossary",
-        title: { fa: "واژه‌نامهٔ موسیقی و استودیو", en: "Music & Audio Glossary" },
+        title: { fa: "واژه‌نامهٔ جامع موسیقی و تولید صوت", en: "Music & Audio Glossary" },
         description: {
-          fa: "اصطلاحات هارمونی، ریتم، آکوستیک و پردازش صدا به زبان ملموس.",
-          en: "Harmony, rhythm, acoustics, and audio processing terms made tangible.",
+          fa: "۲۱۸ اصطلاح دقیق در ۱۲ شاخه از تئوری، ردیف ایرانی و سازشناسی تا آکوستیک، سینتی‌سایزر، میکس، مسترینگ و حقوق نشر.",
+          en: "218 terms across 12 categories from music theory and Persian Radif to microphones, DAWs, synthesis, mixing, mastering, and music rights.",
         },
         highlights: [
-          { fa: "فواصل، آکوردها و مدهای موسیقی", en: "Intervals, chords & modes" },
-          { fa: "زنجیرهٔ پردازش صدا (EQ، کمپرسور، ریورب)", en: "Audio chain (EQ, compression, reverb)" },
+          { fa: "فواصل، مدها، دستگاه‌های ایرانی (کرن/سری) و سازشناسی", en: "Intervals, modes, Persian Radif microtones & instruments" },
+          { fa: "زنجیرهٔ پردازش صدا: EQ، کمپرسور، ریورب، ADSR و LUFS", en: "Audio signal chain: EQ, compression, reverb, ADSR & LUFS" },
         ],
       },
       {
         key: "paths",
-        title: { fa: "مسیرهای یادگیری موسیقی و صدا", en: "Music & Audio Paths" },
+        title: { fa: "۸ مسیر یادگیری از صفر تا استودیو", en: "8 Music & Audio Paths" },
         description: {
-          fa: "شروع تئوری موسیقی، ضبط خانگی تمیز و میکس پایه.",
-          en: "Practical music theory, clean home recording, and mixing fundamentals.",
+          fa: "مسیرهای گام‌به‌گام ۵ مرحله‌ای برای تئوری، ریتم، ردیف ایرانی، ضبط خانگی، بیت‌سازی DAW، طراحی صدا، میکس و مسترینگ.",
+          en: "Structured 5-stage paths spanning harmony, ear training, Persian Radif, home recording, DAW production, synthesis, mixing, and mastering.",
         },
         highlights: [
-          { fa: "تئوری موسیقی برای افراد بدون پیش‌زمینه", en: "Theory for complete beginners" },
-          { fa: "کیفیت صدای حرفه‌ای برای پادکست و ویدیو", en: "Broadcast-grade voice production" },
+          { fa: "تئوری موسیقی و هارمونی از صفر تا آهنگسازی", en: "Practical music theory & songwriting from scratch" },
+          { fa: "ضبط تمیز، میکس شفاف و مسترینگ آمادهٔ استریمینگ", en: "Clean home recording, punchy mixing & streaming masters" },
         ],
       },
       {
         key: "questions",
-        title: { fa: "سوالات واقعی ضبط و آهنگسازی", en: "Studio & Theory Q&A" },
+        title: { fa: "۱۲۰ سوال کاربردی موسیقی و استودیو", en: "120 Music & Studio Q&As" },
         description: {
-          fa: "چرا صدای ضبط‌شده گنگ است؟ تفاوت ماژور و مینور در احساس چیست؟",
-          en: "Why does a mix sound muddy? How do chord tensions resolve? Clear answers.",
+          fa: "۸ محور تخصصی با پاسخ ۳۰ ثانیه‌ای، گام‌های عملی، واژه‌های کلیدی و تصویرسازی تعاملی برای حل چالش‌های واقعی.",
+          en: "8 focused tracks with 30-second answers, actionable steps, linked vocabulary, and interactive visual diagrams.",
         },
         highlights: [
-          { fa: "ترتیب صحیح افکت‌ها روی صدا", en: "Signal chain ordering" },
-          { fa: "حل مشکل نویز و اکو در اتاق معمولی", en: "Taming room echo on a budget" },
+          { fa: "تفکیک کیک و بیس، تنظیم Attack کمپرسور و مهار فیدبک زنده", en: "Kick/bass clarity, compressor attack & live feedback control" },
+          { fa: "دایرهٔ پنجم‌ها، پلی‌ریتم، کوک ربع‌پرده و حقوق مستر و پابلیشینگ", en: "Circle of Fifths, polyrhythms, microtones & music royalties" },
         ],
       },
       {
         key: "explainers",
-        title: { fa: "تصویرسازی موج و طیف فرکانس", en: "Wave & Frequency Visuals" },
+        title: { fa: "۸ تصویرسازی تعاملی موسیقی و صوت", en: "8 Interactive Audio Visuals" },
         description: {
-          fa: "نمایش بصری دامنه، کمپرسور و ساختار فواصل موسیقی.",
-          en: "Visual diagrams of waveforms, compression thresholds, and harmonic intervals.",
+          fa: "شبیه‌ساز زندهٔ دایرهٔ پنجم‌ها، کیبورد مدها و کرن، شبکهٔ پلی‌ریتم، طیف هارمونیک، ADSR، EQ، کمپرسور و وکتوراسکوپ LUFS.",
+          en: "Interactive Circle of Fifths, scales & Koron keyboard, rhythm sequencer, overtone spectrum, ADSR, 7-band EQ, compressor & LUFS scope.",
         },
         highlights: [
-          { fa: "اثر آستانه و نسبت در کمپرسور", en: "Compressor threshold & ratio curve" },
-          { fa: "نقشهٔ فرکانسی سازها و صدای انسان", en: "Frequency spectrum map" },
+          { fa: "دایرهٔ پنجم‌ها، کیبورد ربع‌پرده، شبکهٔ ریتم و هارمونیک‌ها", en: "Circle of Fifths, microtonal keyboard, rhythm grid & harmonics" },
+          { fa: "انولوپ ADSR، نقشهٔ ۷ باندهٔ EQ، منحنی کمپرسور و فاز استریو", en: "ADSR contour, 7-band EQ, transfer curve & Mid/Side LUFS meter" },
         ],
       },
     ],
   },
   {
     slug: "engineering",
-    status: "upcoming",
+    status: "live",
     cluster: "tech",
     icon: "wrench",
     accent: "lime",
@@ -1111,22 +1115,24 @@ export const knowledgeDomains: KnowledgeDomain[] = [
     },
     shortTitle: { fa: "مهندسی و سخت‌افزار", en: "Engineering" },
     tagline: {
-      fa: "زبان مدارهای الکتریکی، رباتیک، طراحی مکانیکی و ساخت محصول فیزیکی برای مبتدیان",
-      en: "Understand circuits, mechanics, manufacturing tolerances, and robotics in plain terms",
+      fa: "زبان مدارهای الکتریکی، PCB، مکانیک، مواد، رباتیک، CNC و ساخت محصول سخت‌افزاری از صفر",
+      en: "Circuits, PCB design, mechanics, materials, robotics, CNC tolerances, and hardware manufacturing in plain terms",
     },
     description: {
-      fa: "پلی میان دنیای نرم‌افزار و دنیای فیزیکی: ولتاژ و جریان، گشتاور و توان، تلرانس ساخت، سنسورها و چرخهٔ طراحی محصول سخت‌افزاری.",
-      en: "Bridge the physical world: voltage vs current, torque vs power, CAD tolerances, actuators, and how hardware products get manufactured.",
+      fa: "حوزهٔ فعال مهندسی و سخت‌افزار کاوش: ۲۱۸ واژهٔ کاربردی در ۱۲ شاخه (برق، PCB، قدرت و باتری، مکانیک، علم مواد، حرارت و سیالات، CAD/GD&T، ساخت CNC و چاپ سه‌بعدی، نهفته، رباتیک، تست و چرخهٔ EVT/DVT/PVT)، ۸ مسیر یادگیری ۴۰ مرحله‌ای، ۱۲۰ سوال مهندسی و ۸ تصویرسازی تعاملی.",
+      en: "Kaavosh's live Engineering & Hardware domain: 218 plain-language terms across 12 categories (circuits, PCBs, power & batteries, mechanics, materials, thermal/fluids, CAD/GD&T, CNC & 3D printing, embedded, robotics, testing, and EVT/DVT/PVT), 8 paths (40 stages), 120 questions, and 8 interactive explainers.",
     },
     audience: {
-      fa: "دانشجویان مهندسی، سازندگان (Makers)، برنامه‌نویسان علاقه‌مند به سخت‌افزار و تیم‌های محصول فیزیکی.",
-      en: "Engineering students, makers, software engineers exploring hardware, and hardware product teams.",
+      fa: "دانشجویان مهندسی برق و مکانیک، سازندگان (Makers)، برنامه‌نویسان علاقه‌مند به رباتیک و سخت‌افزار و تیم‌های محصول فیزیکی.",
+      en: "Electrical and mechanical engineering students, makers, software engineers entering robotics/hardware, and physical product teams.",
     },
     subDisciplines: [
-      { fa: "مبانی برق و الکترونیک", en: "Electrical Fundamentals" },
-      { fa: "مکانیک و طراحی CAD", en: "Mechanics & CAD" },
-      { fa: "رباتیک و کنترل", en: "Robotics & Control" },
-      { fa: "ساخت و تولید (DFM)", en: "Manufacturing (DFM)" },
+      { fa: "برق، الکترونیک و PCB", en: "Circuits & PCB Design" },
+      { fa: "قدرت، موتور و باتری", en: "Power, Motors & Batteries" },
+      { fa: "مکانیک، مواد و حرارت", en: "Mechanics, Materials & Thermal" },
+      { fa: "CAD، تلرانس GD&T و CNC", en: "CAD, GD&T & Manufacturing" },
+      { fa: "سیستم نهفته و رباتیک", en: "Embedded & Robotics" },
+      { fa: "تست EMC و تولید EVT/PVT", en: "EMC Testing & EVT/DVT/PVT" },
     ],
     samplePhrases: [
       {
@@ -1178,54 +1184,54 @@ export const knowledgeDomains: KnowledgeDomain[] = [
         },
       },
     ],
-    metrics: { glossaryCount: 0, pathsCount: 0, questionsCount: 0, explainersCount: 0 },
+    metrics: engineeringMetrics,
     plannedPillars: [
       {
         key: "glossary",
-        title: { fa: "واژه‌نامهٔ برق و مکانیک", en: "Hardware & Mechanics Glossary" },
+        title: { fa: "واژه‌نامهٔ مهندسی و سخت‌افزار (۲۱۸ واژه)", en: "Engineering & Hardware Glossary (218 terms)" },
         description: {
-          fa: "اصطلاحات مدار، مواد، ساخت صنعتی و سیستم‌های کنترل به زبان ساده.",
-          en: "Circuit theory, materials, DFM, and control systems without dense formulas.",
+          fa: "۱۲ شاخهٔ تخصصی از قانون اهم، ماسفت و PCB تا علم مواد، حرارت، GD&T، CNC، نهفته، PID و تولید انبوه.",
+          en: "12 categories spanning Ohm's Law, MOSFETs, PCBs, materials, thermal stacks, GD&T, CNC, embedded buses, PID, and DFM.",
         },
         highlights: [
-          { fa: "مفاهیم کلیدی الکترونیک (ولتاژ، جریان، امپدانس)", en: "Core electronics vocabulary" },
-          { fa: "اصطلاحات تولید (CNC، قالب تزریق، تلرانس)", en: "Manufacturing & CAD terms" },
+          { fa: "۶۴ واژهٔ تخصصی PCB، الکترونیک قدرت، GD&T و تولید محصول", en: "64 spotlight terms for PCB, power, GD&T & hardware DFM" },
+          { fa: "تمثیل روزمره + گفت‌وگوی واقعی آزمایشگاه و کارخانه برای هر واژه", en: "Everyday analogies and lab/factory usage on every entry" },
         ],
       },
       {
         key: "paths",
-        title: { fa: "مسیرهای یادگیری سخت‌افزار", en: "Hardware Learning Paths" },
+        title: { fa: "۸ مسیر یادگیری عملی (۴۰ مرحله)", en: "8 Practical Learning Paths (40 stages)" },
         description: {
-          fa: "از خواندن شماتیک و مولتی‌متر تا طراحی PCB و ساخت نمونهٔ اولیه.",
-          en: "From reading schematics and multimeters to PCB design and prototyping.",
+          fa: "از خواندن شماتیک و KiCad تا طراحی CAD و GD&T، فرز CNC و چاپ سه‌بعدی، میکروکنترلر، رباتیک و عرضهٔ محصول.",
+          en: "From schematics and KiCad to CAD/GD&T, CNC & 3D printing, embedded MCUs, PID robotics, and EVT/DVT/PVT launch.",
         },
         highlights: [
-          { fa: "مسیر الکترونیک عملی از صفر", en: "Practical electronics from zero" },
-          { fa: "طراحی برای تولید (DFM)", en: "Design for manufacturability" },
+          { fa: "الکترونیک، PCB، طراحی مکانیکی، مواد و حرارت و ساخت CNC", en: "Electronics, PCB, CAD/GD&T, thermal/materials & CNC/DFM" },
+          { fa: "سیستم‌های نهفته، کنترل PID رباتیک و چرخهٔ تولید سخت‌افزار", en: "Embedded MCUs, PID robotics & hardware product launch" },
         ],
       },
       {
         key: "questions",
-        title: { fa: "سوالات عملی و مصاحبهٔ سخت‌افزار", en: "Hardware & Engineering Q&A" },
+        title: { fa: "۱۲۰ سوال واقعی و مصاحبهٔ سخت‌افزار", en: "120 Hardware & Engineering Q&As" },
         description: {
-          fa: "انتخاب موتور، خنک‌کاری، ایمنی مدار و تریدآف‌های ساخت.",
-          en: "Actuator sizing, thermal design, circuit protection, and DFM trade-offs.",
+          fa: "۸ شاخهٔ متعادل (پایه، کاربردی و تخصصی) دربارهٔ مدار، ماسفت، باتری، تنش، خنک‌کاری، تلرانس، باس‌ها و تست EMC.",
+          en: "8 balanced tracks covering circuits, MOSFETs, batteries, stress, cooling, GD&T, embedded buses, PID, and EMC/HALT.",
         },
         highlights: [
-          { fa: "چرا مقاومت Pull-up در مدار دیجیتال لازم است؟", en: "Why digital inputs need pull-up resistors" },
-          { fa: "توازن استحکام، وزن و هزینه در انتخاب متریال", en: "Strength, weight & cost trade-offs" },
+          { fa: "پاسخ ۳۰ ثانیه‌ای + گام‌به‌گام + سوالات پیگیری مصاحبه", en: "30-second answers, step-by-step breakdowns & follow-ups" },
+          { fa: "اتصال مستقیم به کارت واژه‌نامه و نمودارهای تعاملی", en: "Cross-linked to glossary cards and interactive diagrams" },
         ],
       },
       {
         key: "explainers",
-        title: { fa: "تصویرسازی مدار و کنترل", en: "Circuit & Control Visuals" },
+        title: { fa: "۸ تصویرسازی تعاملی مهندسی", en: "8 Interactive Engineering Visuals" },
         description: {
-          fa: "انیمیشن‌های زنده برای حلقهٔ PID، تقسیم ولتاژ و دنده‌ها.",
-          en: "Animated diagrams of PID feedback loops, voltage dividers, and gear ratios.",
+          fa: "قانون اهم، شکل موج PWM، منحنی تنش-کرنش، نسبت دنده، پاسخ PID، پشتهٔ حرارتی، انطباق GD&T و خط لولهٔ EVT/DVT/PVT.",
+          en: "Interactive Ohm's Law, PWM duty cycle, Stress-Strain, Gear ratios, PID response, Thermal stack, GD&T fits & EVT/PVT.",
         },
         highlights: [
-          { fa: "پاسخ پلهٔ کنترل‌کنندهٔ PID", en: "PID step-response visual" },
-          { fa: "قیاس هیدرولیکی ولتاژ، جریان و مقاومت", en: "Hydraulic analogy for Ohm's law" },
+          { fa: "آزمایشگاه زندهٔ مدار DC، موج PWM، منحنی مواد و چرخ‌دنده", en: "Live DC circuit, PWM scope, stress-strain & gear ratio labs" },
+          { fa: "پاسخ پلهٔ PID، مقاومت حرارتی، انطباق‌های ISO و مراحل تولید", en: "PID step tuning, thermal stack, ISO fits & EVT/DVT/PVT gates" },
         ],
       },
     ],

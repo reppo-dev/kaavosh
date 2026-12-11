@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowLeft } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { ExplainersGallery } from "@/components/explainers/ExplainersGallery";
+import { PillarDomainBar } from "@/components/domains/PillarDomainBar";
 import { getDomainBySlug } from "@/data/domains";
 import { getAllLiveBundles, getDomainBundle } from "@/data/domains/bundles";
 import { formatNumber, pick, type Locale } from "@/lib/i18n-helpers";
@@ -72,6 +73,8 @@ async function DomainExplainersContent({
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-8 pb-20 sm:px-6 sm:pt-10 sm:pb-24">
+      <PillarDomainBar pillar="explainers" activeDomainSlug={domain.slug} locale={locale} />
+
       <Link
         href={`/domains/${domain.slug}`}
         className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted transition hover:text-ink-main"

@@ -12,7 +12,7 @@ import { LocaleSwitcher } from "@/components/layout/LocaleSwitcher";
 import { accents } from "@/lib/theme";
 import { pick, toLocaleNumber, type Locale } from "@/lib/i18n-helpers";
 
-const FEATURED_SLUGS = ["programming", "sports", "finance", "medicine", "design", "business", "culinary"] as const;
+const FEATURED_SLUGS = ["programming", "sports", "finance", "medicine", "design", "business", "culinary", "music", "engineering"] as const;
 
 /**
  * EDITORIAL HERO — 2-column balanced proposition + Interactive Multi-Domain
@@ -89,10 +89,10 @@ export function Hero() {
                 </Link>
 
                 <Link
-                  href="/domains/culinary"
+                  href="/domains/engineering"
                   className="inline-flex items-center gap-2 rounded-lg border border-line bg-card px-5 py-3 text-sm font-semibold text-ink-main whitespace-nowrap shrink-0 transition hover:border-line-strong hover:bg-subtle"
                 >
-                  {locale === "fa" ? "مرور حوزهٔ آشپزی و قهوه" : "Explore Culinary domain"}
+                  {locale === "fa" ? "مرور حوزهٔ مهندسی و سخت‌افزار" : "Explore Engineering domain"}
                 </Link>
               </div>
             </div>
@@ -146,11 +146,11 @@ export function Hero() {
                 </button>
               </div>
 
-              {/* Domain selector segmented buttons (balanced wrap for 7 live domains) */}
+              {/* Domain selector segmented buttons (exact 3x3 grid for all 9 live domains) */}
               <div
                 role="tablist"
                 aria-label={t("translatorLabel")}
-                className="mt-4 flex flex-wrap justify-center gap-1 rounded-xl bg-subtle p-1"
+                className="mt-4 grid grid-cols-2 gap-1 rounded-xl bg-subtle p-1 sm:grid-cols-3"
               >
                 {featuredDomains.map((d) => {
                   const Icon = iconRegistry[d.icon];
@@ -162,7 +162,7 @@ export function Hero() {
                       type="button"
                       aria-selected={active}
                       onClick={() => selectDomain(d.slug)}
-                      className={`inline-flex grow basis-[calc(50%-0.25rem)] items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-[11px] font-semibold whitespace-nowrap transition sm:basis-[calc(25%-0.25rem)] ${
+                      className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-[11px] font-semibold whitespace-nowrap transition ${
                         active
                           ? "bg-card text-ink-main shadow-xs"
                           : "text-ink-muted hover:text-ink-main"
